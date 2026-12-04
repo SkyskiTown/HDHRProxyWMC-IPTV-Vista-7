@@ -1,6 +1,10 @@
+import base64
 import gzip
+import ipaddress
 import logging
-from typing import Optional
+import urllib.parse
+import urllib.request
+from typing import Dict, Optional
 
 logger = logging.getLogger(__name__)
 
@@ -70,3 +74,63 @@ def decode_http_body(
         return data
     logger.info("Decompressed gzip body from %s", label)
     return decoded
+
+
+_CGNAT_NETWORK = ipaddress.IPv4Network("100.64.0.0/10")
+
+
+def _is_private_or_cgnat_host(hostname: Optional[str]) -> bool:
+    if not hostname:
+        return False
+    lowered = hostname.strip().lower()
+    if lowered in ("localhost", "::1"):
+        return True
+    try:
+        ip = ipaddress.ip_address(lowered)
+    except ValueError:
+        return False
+    if isinstance(ip, ipaddress.IPv4Address) and ip in _CGNAT_NETWORK:
+        return True
+    return ip.is_private or ip.is_loopback or ip.is_link_local
+
+
+def open_http_url(
+    url: str,
+    headers: Optional[Dict[str, str]] = None,
+    timeout: float = 15.0,
+    urlopen_fn=None,
+):
+    """Open HTTP/HTTPS/file URL supporting embedded user:pass and private-IP proxy bypass."""
+    parsed = urllib.parse.urlparse(url or "")
+    req_headers = dict(headers or {})
+    has_creds = parsed.username is not None or parsed.password is not None
+    bypass_proxy = _is_private_or_cgnat_host(parsed.hostname) and bool(urllib.request.getproxies())
+
+    if not has_creds and not bypass_proxy:
+        req = urllib.request.Request(url, headers=req_headers)
+        return (urlopen_fn or urllib.request.urlopen)(req, timeout=timeout)
+
+    target_url = url
+    handlers = []
+    if bypass_proxy:
+        handlers.append(urllib.request.ProxyHandler({}))
+    if has_creds and parsed.scheme.lower() in ("http", "https"):
+        user = urllib.parse.unquote(parsed.username or "")
+        password = urllib.parse.unquote(parsed.password or "")
+        host = parsed.hostname or ""
+        if ":" in host and not host.startswith("["):
+            host = f"[{host}]"
+        netloc = f"{host}:{parsed.port}" if parsed.port else host
+        target_url = urllib.parse.urlunparse(parsed._replace(netloc=netloc))
+        token = base64.b64encode(f"{user}:{password}".encode("utf-8")).decode("ascii")
+        req_headers.setdefault("Authorization", f"Basic {token}")
+        mgr = urllib.request.HTTPPasswordMgrWithDefaultRealm()
+        mgr.add_password(None, f"{parsed.scheme}://{netloc}/", user, password)
+        handlers.extend([
+            urllib.request.HTTPBasicAuthHandler(mgr),
+            urllib.request.HTTPDigestAuthHandler(mgr),
+        ])
+
+    req = urllib.request.Request(target_url, headers=req_headers)
+    opener = urllib.request.build_opener(*handlers)
+    return opener.open(req, timeout=timeout)

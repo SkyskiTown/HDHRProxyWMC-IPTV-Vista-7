@@ -37,3 +37,9 @@ AGENTS.md
 
 # Your own config file, don't publish this
 config.json
+config.tvh-dvbt-mheg5.json
+tvh_mheg5_sample.m3u
+
+# Local debug scripts
+_live_verify.py
+_test_black_screen_fix.py

@@ -31,6 +31,7 @@ from hdhr_proxy.tuner_types import DVBT, normalize_tuner_type
 from hdhr_proxy.m3u_parser import M3UParser, build_lineup
 from hdhr_proxy.discovery import DiscoveryServer, normalize_device_id
 from hdhr_proxy.http_server import HDHRHTTPServer
+from hdhr_proxy.ts_probe import probe_lineup_mpegts
 from hdhr_proxy.parent_watchdog import install_parent_watchdog
 from hdhr_proxy.guide_match import (
     GUIDE_MATCH_CSV_PATH,
@@ -449,6 +450,9 @@ def run_proxy(cfg: Config):
         dvb_bandwidth=cfg.dvb_bandwidth,
         dvb_start_frequency=cfg.dvb_start_frequency,
     )
+    if cfg.probe_ts_on_startup:
+        probed_count = probe_lineup_mpegts(lineup, channel_map)
+        logger.info("TS PSI startup probe updated %s/%s lineup channels", probed_count, len(lineup))
     xmltv_data = load_xmltv(cfg.xmltv_file, cfg.xmltv_url, channel_map)
     xmltv_is_fresh = True
     if xmltv_data:
@@ -623,6 +627,7 @@ def run_proxy(cfg: Config):
         lineup=lineup,
         ffmpeg_path=cfg.ffmpeg_path,
         ffmpeg_enabled=cfg.ffmpeg_enabled,
+        raw_ts_passthrough=bool(getattr(cfg, "raw_ts_passthrough", False)),
         output_codec=cfg.ffmpeg_output_codec,
         audio_codec=cfg.ffmpeg_audio_codec,
         bitrate=cfg.ffmpeg_bitrate,
@@ -761,6 +766,16 @@ Examples:
     # Transcoding
     parser.add_argument("--ffmpeg", default=None, help="Path to ffmpeg (empty=disable)")
     parser.add_argument("--no-ffmpeg", action="store_true", help="Disable ffmpeg transcoding")
+    parser.add_argument(
+        "--raw-ts-passthrough",
+        action="store_true",
+        help="Experimental: stream MPEG-TS HTTP/file URLs directly over HDHR UDP/RTP without ffmpeg, preserving DSM-CC/MHEG-5 data PIDs",
+    )
+    parser.add_argument(
+        "--probe-ts",
+        action="store_true",
+        help="Experimental: probe MPEG-TS streams on startup to populate real ProgramNumber/PMT/AV/DSM-CC PIDs",
+    )
     parser.add_argument("--output-codec", default=None, help="ffmpeg output video codec (default: from config or mpeg2video)")
     parser.add_argument("--audio-codec", default=None, help="ffmpeg output audio codec (default: from config or ac3)")
     parser.add_argument("--bitrate", default=None, help="ffmpeg output bitrate (default: from config or 4000k)")
@@ -865,6 +880,10 @@ Examples:
         cfg.ffmpeg_path = args.ffmpeg
     if args.no_ffmpeg:
         cfg.ffmpeg_enabled = False
+    if args.raw_ts_passthrough:
+        cfg.raw_ts_passthrough = True
+    if args.probe_ts:
+        cfg.probe_ts_on_startup = True
     if args.output_codec is not None:
         cfg.ffmpeg_output_codec = args.output_codec
     if args.audio_codec is not None:

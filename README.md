@@ -1,5 +1,9 @@
 # Virtual HDHomeRun Proxy for IPTV and Windows Media Center
 
+**English** | [简体中文](README.zh-CN.md)
+
+> **Tvheadend + MHEG-5 Fork (`akra3523/HDHRProxyWMC-IPTV-Vista-7`)**: Built on top of `jns630/HDHRProxyWMC-IPTV-Vista-7`, this fork adds raw MPEG-TS passthrough (`raw_ts_passthrough: true`) for Tvheadend `?profile=pass` DVB-T streams, live `PAT`/`PMT`/`NIT`/`SDT`/`EIT` rewriting (`original-network-id` / `program-number` alignment), DSM-CC (`stream_type=0x0B`) preservation, and on-the-fly Hong Kong MHEG-5 `InputEventRegister` rewriting (`0x0E -> 0x04`, `0x0D -> 0x05`) for Windows Media Center interactive TV. See [config.tvh-mheg5.example.json](config.tvh-mheg5.example.json) and [playlists/tvh_mheg5.example.m3u](playlists/tvh_mheg5.example.m3u).
+
 Virtual HDHomeRun Proxy presents an IPTV or HLS playlist as a SiliconDust-style HDHomeRun tuner. It is designed for Windows Media Center workflows, including older Vista-era systems, while also exposing standard HDHomeRun-compatible HTTP lineup endpoints for tools that can discover or consume network tuners.
 
 The proxy reads channels from an M3U/M3U8 playlist, advertises a virtual tuner on the local network, serves HDHomeRun discovery and lineup metadata, and uses ffmpeg to transcode streams into an MPEG-TS shape that Windows Media Center can tune more reliably.
@@ -74,6 +78,9 @@ These fixes were added specifically to prevent wrong-channel playback, black scr
 ### Current working build
 
 - Added opt-in DVB-T tuner support (`tuner_type: "dvbt"`, `--tuner-type dvbt`) with DVB-T frequencies, `eu-bcast`/`dvbt` discovery values, `dvbt` lineup modulation, minimal DVB SI (PAT/PMT/SDT) during scans, and DVB-T registry/discovery model names. ATSC remains the default and is unchanged.
+- Added raw MPEG-TS passthrough mode (`raw_ts_passthrough: true`, `--raw-ts-passthrough`) for Tvheadend `?profile=pass` streams: preserves DSM-CC (`stream_type=0x0B`, `data_broadcast_id=0x0106`) and subtitle/EIT PIDs while aligning live SI (`PAT`/`PMT`/`NIT`/`SDT`/`EIT`) `TSID`/`ONID`/`SID` to the virtual RF (`original-network-id` / `program-number` M3U attributes, plus optional `probe_ts_on_startup` PSI probing).
+- Added on-the-fly DSM-CC MHEG-5 `InputEventRegister` compatibility mapping (`hdhr_proxy/dsmcc.py`: maps HK `0x0E -> 0x04` and `0x0D -> 0x05` with matching `DII` sizes and `CRC-32`) so WMC `MhegVM.dll` accepts numeric keypad/keyboard `0–9` input on HK interactive TV portals (use English/half-width IME in WMC).
+- Added sanitized Tvheadend + MHEG-5 example templates: `config.tvh-mheg5.example.json` and `playlists/tvh_mheg5.example.m3u`.
 
 - Configuration files are now validated at startup: missing/malformed JSON and out-of-range values produce a clear error and exit code `2` instead of a traceback.
 - Command-line options now override `config.json` only when explicitly supplied. Previously, argparse defaults for `--port`, `--tuners`, `--device-id`, `--device-name`, `--model`, `--listen-ip`, codec, and bitrate silently replaced the config file's values.

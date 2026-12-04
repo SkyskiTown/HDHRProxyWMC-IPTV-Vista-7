@@ -39,6 +39,8 @@ DEFAULT_CONFIG = {
     "max_physical_channel": 59,
     "ffmpeg_path": "ffmpeg",
     "ffmpeg_enabled": True,
+    "raw_ts_passthrough": False,
+    "probe_ts_on_startup": False,
     "ffmpeg_output_codec": "mpeg2video",
     "ffmpeg_audio_codec": "ac3",
     "ffmpeg_bitrate": "4000k",
@@ -78,6 +80,8 @@ _BOOL_SETTINGS = (
     "include_unmatched_channels",
     "force_vista_mode",
     "ffmpeg_enabled",
+    "raw_ts_passthrough",
+    "probe_ts_on_startup",
 )
 
 

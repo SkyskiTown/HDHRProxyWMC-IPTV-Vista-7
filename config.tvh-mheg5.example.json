@@ -1,0 +1,17 @@
+{
+  "device_id": "104FFFF1",
+  "device_name": "TVH MHEG5 Proxy",
+  "model_number": "HDHR4-2DT",
+  "tuner_count": 1,
+  "tuner_type": "dvbt",
+  "dvb_first_channel": 76,
+  "dvb_last_channel": 99,
+  "dvb_bandwidth": 8,
+  "dvb_start_frequency": 474000000,
+  "http_port": 5004,
+  "listen_ip": "0.0.0.0",
+  "ffmpeg_enabled": false,
+  "raw_ts_passthrough": true,
+  "probe_ts_on_startup": false,
+  "m3u_file": "playlists/tvh_mheg5.example.m3u"
+}

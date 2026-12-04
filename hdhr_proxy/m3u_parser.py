@@ -6,7 +6,7 @@ import logging
 import os
 from typing import List, Dict, Optional, Tuple
 
-from .http_utils import decode_http_body
+from .http_utils import decode_http_body, open_http_url
 from .tuner_types import FrequencyPlan
 
 logger = logging.getLogger(__name__)
@@ -46,16 +46,17 @@ class M3UParser:
     @classmethod
     def parse_url(cls, url: str) -> List[M3UChannel]:
         logger.info(f"Fetching M3U playlist from URL: {url}")
-        req = urllib.request.Request(
-            url,
-            headers={
-                "User-Agent": "VLC/3.0.20 LibVLC/3.0.20",
-                "Accept": "*/*",
-                "Accept-Encoding": "gzip",
-            },
-        )
         try:
-            with urllib.request.urlopen(req, timeout=60) as resp:
+            with open_http_url(
+                url,
+                headers={
+                    "User-Agent": "VLC/3.0.20 LibVLC/3.0.20",
+                    "Accept": "*/*",
+                    "Accept-Encoding": "gzip",
+                },
+                timeout=60,
+                urlopen_fn=urllib.request.urlopen,
+            ) as resp:
                 data = resp.read()
                 headers = resp.headers
         except urllib.error.HTTPError as exc:
@@ -290,10 +291,40 @@ class M3UParser:
         return max(variants, key=score)[0]
 
 
+def _parse_optional_int(value: object) -> Optional[int]:
+    if value is None or value == "":
+        return None
+    try:
+        return int(str(value).strip(), 0)
+    except (TypeError, ValueError):
+        return None
+
+
+def _parse_extra_pids(value: object, excluded: Tuple[int, ...]) -> List[int]:
+    if value is None or value == "":
+        return []
+    raw_items = value if isinstance(value, (list, tuple, set)) else re.split(r"[,;\s]+", str(value).strip())
+    result: List[int] = []
+    seen = set(excluded)
+    for raw in raw_items:
+        pid = _parse_optional_int(raw)
+        if pid is not None and 1 <= pid <= 0x1FFE and pid not in seen:
+            seen.add(pid)
+            result.append(pid)
+    return result
+
+
+def _channel_metadata_override(ch: M3UChannel, mapping: Dict) -> Dict:
+    entry = mapping.get(ch.name)
+    if isinstance(entry, dict):
+        return entry
+    return {}
+
+
 def build_lineup(
     channels: List[M3UChannel],
     base_url: str,
-    channel_mapping: Optional[Dict[str, str]] = None,
+    channel_mapping: Optional[Dict[str, object]] = None,
     tuner_count: int = 2,
     max_physical_channel: int = US_BCAST_LAST_PHYSICAL_CHANNEL,
     programs_per_physical: Optional[int] = None,
@@ -360,15 +391,41 @@ def build_lineup(
             physical_channel, virtual_minor = _virtual_rf_assignment_for_index(
                 i, len(channels), last_physical, first_physical
             )
-        program_number = VIRTUAL_FIRST_PROGRAM_NUMBER + virtual_minor - 1
+        meta = _channel_metadata_override(ch, mapping)
+        explicit_physical = _parse_optional_int(
+            meta.get("physical_channel") or meta.get("PhysicalChannel") or ch.ext.get("physical-channel")
+        )
+        if explicit_physical is not None and 1 <= explicit_physical <= 999:
+            physical_channel = explicit_physical
+        mapped_guide = meta.get("guide_number") or meta.get("GuideNumber")
+        if mapped_guide is None and isinstance(mapping.get(ch.name), str):
+            mapped_guide = mapping.get(ch.name, "")
+        program_number = (
+            _parse_optional_int(meta.get("program") or meta.get("ProgramNumber") or ch.ext.get("program-number"))
+            or (VIRTUAL_FIRST_PROGRAM_NUMBER + virtual_minor - 1)
+        )
+        original_network_id = _parse_optional_int(
+            meta.get("onid")
+            or meta.get("original_network_id")
+            or meta.get("OriginalNetworkID")
+            or ch.ext.get("original-network-id")
+        )
         virtual_major = _virtual_major_for_physical_channel(physical_channel, first_physical)
-        guide_number = ch.tvg_chno or mapping.get(ch.name, "") or f"{virtual_major}.{virtual_minor}"
+        guide_number = ch.tvg_chno or (str(mapped_guide) if mapped_guide else "") or f"{virtual_major}.{virtual_minor}"
         frequency = plan.frequency_for_physical_channel(physical_channel)
         low_freq = plan.low_frequency_for_physical_channel(physical_channel)
         high_freq = plan.high_frequency_for_physical_channel(physical_channel)
-        pmt_pid, video_pid, audio_pid = _mpegts_pids_for_program(program_number)
+        default_pmt, default_video, default_audio = _mpegts_pids_for_program(program_number)
+        pmt_pid = _parse_optional_int(meta.get("pmt_pid") or meta.get("PMTPID") or ch.ext.get("pmt-pid")) or default_pmt
+        video_pid = _parse_optional_int(meta.get("video_pid") or meta.get("VideoPID") or ch.ext.get("video-pid")) or default_video
+        audio_pid = _parse_optional_int(meta.get("audio_pid") or meta.get("AudioPID") or ch.ext.get("audio-pid")) or default_audio
+        extra_pids = _parse_extra_pids(
+            meta.get("extra_pids") if "extra_pids" in meta else (meta.get("ExtraPIDs") or ch.ext.get("extra-pids")),
+            (pmt_pid, video_pid, audio_pid),
+        )
         scanned_call_sign = _atsc_scanned_call_sign(physical_channel, virtual_minor)
-        program_pids = f"0,16,17,{pmt_pid},{video_pid},{audio_pid}"
+        pid_list = [0, 16, 17, pmt_pid, video_pid, audio_pid] + extra_pids
+        program_pids = ",".join(str(pid) for pid in pid_list)
         program_table = (
             f"[{program_number}:{pmt_pid}:{scanned_call_sign}:{program_pids}]"
             f"[tsid=0x{physical_channel:04x}]"
@@ -383,7 +440,7 @@ def build_lineup(
         else:
             seen_guide_numbers.add(guide_number)
         url = f"{base_url}/stream/{guide_number}"
-        lineup.append({
+        lineup_entry = {
             "GuideNumber": guide_number,
             "GuideName": ch.name,
             "CallSign": ch.name,
@@ -400,13 +457,17 @@ def build_lineup(
             "PMTPID": pmt_pid,
             "VideoPID": video_pid,
             "AudioPID": audio_pid,
+            "ExtraPIDs": extra_pids,
             "ProgramPIDs": program_pids,
             "ProgramTable": program_table,
             "SignalStrength": 95,
             "SignalQuality": 95,
             "SymbolQuality": 100,
             "NetworkRate": 8000000,
-        })
+        }
+        if original_network_id is not None and 1 <= original_network_id <= 0xFFFF:
+            lineup_entry["OriginalNetworkID"] = original_network_id
+        lineup.append(lineup_entry)
 
     return lineup, ch_map
 

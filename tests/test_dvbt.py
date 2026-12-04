@@ -239,6 +239,7 @@ class DvbDiscoveryTests(unittest.TestCase):
         sections = server._build_dvb_si_sections(server._rf_channels[0])
         table_ids = [(pid, section[0]) for pid, section in sections]
         self.assertIn((0x0000, 0x00), table_ids)
+        self.assertIn((0x0010, 0x40), table_ids)
         self.assertIn((0x0011, 0x42), table_ids)
         self.assertTrue(any(pid != 0x0000 and table == 0x02 for pid, table in table_ids))
         for _, section in sections:

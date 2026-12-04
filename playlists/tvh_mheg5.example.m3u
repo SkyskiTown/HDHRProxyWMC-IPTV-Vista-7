@@ -1,0 +1,13 @@
+#EXTM3U
+# Example Tvheadend (?profile=pass) playlist for DVB-T raw MPEG-TS passthrough + MHEG-5 in WMC.
+# Replace USER, PASSWORD, TVH_HOST, and CHANNEL_ID with values from your own Tvheadend server.
+#EXTINF:-1 tvg-id="channel_81" tvg-chno="81" physical-channel="81" original-network-id="0x7ffe" program-number="81" pmt-pid="810" video-pid="811" audio-pid="812" extra-pids="813;814;815;816;817",翡翠台
+http://USER:PASSWORD@TVH_HOST:9981/stream/channelid/CHANNEL_ID_81?profile=pass
+#EXTINF:-1 tvg-id="channel_82" tvg-chno="82" physical-channel="82" original-network-id="0x7ffe" program-number="82" pmt-pid="820" video-pid="821" audio-pid="822" extra-pids="823;825;1001",TVB Plus
+http://USER:PASSWORD@TVH_HOST:9981/stream/channelid/CHANNEL_ID_82?profile=pass
+#EXTINF:-1 tvg-id="channel_83" tvg-chno="83" physical-channel="83" original-network-id="0x7ffe" program-number="83" pmt-pid="830" video-pid="831" audio-pid="832" extra-pids="833;834;1001",無綫新聞台
+http://USER:PASSWORD@TVH_HOST:9981/stream/channelid/CHANNEL_ID_83?profile=pass
+#EXTINF:-1 tvg-id="channel_84" tvg-chno="84" physical-channel="84" original-network-id="0x7ffe" program-number="84" pmt-pid="840" video-pid="841" audio-pid="842" extra-pids="843;845;846",明珠台
+http://USER:PASSWORD@TVH_HOST:9981/stream/channelid/CHANNEL_ID_84?profile=pass
+#EXTINF:-1 tvg-id="channel_85" tvg-chno="85" physical-channel="85" original-network-id="0x7ffe" program-number="85" pmt-pid="850" video-pid="851" audio-pid="852" extra-pids="853",鳳凰衛視香港台
+http://USER:PASSWORD@TVH_HOST:9981/stream/channelid/CHANNEL_ID_85?profile=pass
