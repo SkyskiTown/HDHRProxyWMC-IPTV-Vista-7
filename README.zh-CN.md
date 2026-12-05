@@ -10,8 +10,9 @@
 
 - **DVB-T 原生 TS 直传（`raw_ts_passthrough: true`）**
   - 配合 Tvheadend `?profile=pass` 输出，不经 `ffmpeg` 转码，直接保留原始音视频、字幕、EIT 节目信息以及 DSM-CC 数据广播 PID（`stream_type=0x0B`，`data_broadcast_id=0x0106`）。
-- **直播流 SI/PSI 实时对齐与扫台支持**
+- **直播流 SI/PSI 实时对齐与 DVB-T EIT (`PID 0x0012`) 注入（[dvb_eit.py](hdhr_proxy/dvb_eit.py)）**
   - 在虚拟 RF 频点分配与透传过程中实时对齐 `PAT`、`PMT`、`NIT`、`SDT`、`EIT` 中的 `TSID`、`OriginalNetworkID`（如 `0x7ffe`）与 `ProgramNumber`（SID），确保 WMC 扫台、EPG 匹配及 `dvb://<onid>..<sid>` 互动服务定位正常。
+  - 当配置了 `xmltv_url` / `xmltv_file`（如 Tvheadend 的 `/xmltv/channels`）时，代理自动拉取并定时刷新 XMLTV 节目单，按标准 DVB-T `EIT`（`0x4E/0x50/0x51` 现播与节目表 + `0x4F/0x60/0x61` 跨台节目表，UTF-16BE `\x11` 编码）注入 `PID 0x0012`，即使 TVH `?profile=pass` 单频道流未携带广播 EIT 也能在 WMC 中实时看到 EPG（可用 `"dvb_eit_enabled": false` 或 `--no-dvb-eit` 关闭）。
 - **MHEG-5 香港按键寄存器兼容映射（[dsmcc.py](hdhr_proxy/dsmcc.py)）**
   - WMC 自带 `MhegVM.dll` 仅按英国 Freeview 规范识别 `InputEventRegister = 3 / 4 / 5`；遇到香港互动电视常用的 `14 (0x0e)` / `13 (0x0d)` 会导致数字与导航键被拒收。
   - 代理自动从 `PMT` 识别 `stream_type=0x0B` PID，并在透传 DSM-CC `DII`/`DDB` 时实时将 `[C51]` 映射为 `0x0e -> 0x04`、`0x0d -> 0x05`，同步重算 `DII` 模块长度与段 `CRC-32`。
@@ -44,6 +45,8 @@
      "ffmpeg_enabled": false,
      "raw_ts_passthrough": true,
      "probe_ts_on_startup": false,
+     "dvb_eit_enabled": true,
+     "xmltv_url": "http://USER:PASSWORD@TVH_HOST:9981/xmltv/channels",
      "m3u_file": "playlists/tvh_mheg5.example.m3u"
    }
    ```

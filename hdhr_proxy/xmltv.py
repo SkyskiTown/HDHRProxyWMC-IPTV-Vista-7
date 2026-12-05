@@ -6,7 +6,7 @@ import urllib.request
 import xml.etree.ElementTree as ET
 from typing import Dict, Iterable, Optional, Set, Tuple
 
-from .http_utils import decode_http_body
+from .http_utils import decode_http_body, open_http_url
 from .m3u_parser import M3UChannel
 
 logger = logging.getLogger(__name__)
@@ -38,25 +38,22 @@ def load_xmltv(xmltv_file: Optional[str], xmltv_url: Optional[str], channel_map:
 
 def _fetch_xmltv_url(url: str) -> str:
     logger.info("Fetching XMLTV guide from URL: %s", url)
-    req = urllib.request.Request(
-        url,
-        headers={
-            "User-Agent": "VirtualHDHR/1.0",
-            "Accept": "application/xml,text/xml,*/*",
-            "Accept-Encoding": "gzip",
-        },
-    )
+    headers = {
+        "User-Agent": "VirtualHDHR/1.0",
+        "Accept": "application/xml,text/xml,*/*",
+        "Accept-Encoding": "gzip",
+    }
     try:
-        with urllib.request.urlopen(req, timeout=60) as resp:
+        with open_http_url(url, headers=headers, timeout=60, urlopen_fn=urllib.request.urlopen) as resp:
             data = resp.read()
-            headers = resp.headers
+            resp_headers = resp.headers
     except urllib.error.HTTPError as exc:
         logger.error("XMLTV guide fetch failed (HTTP %s) for URL: %s", exc.code, url)
         raise
     except urllib.error.URLError as exc:
         logger.error("XMLTV guide fetch failed (%s) for URL: %s", exc.reason, url)
         raise
-    return decode_http_body(data, headers=headers, name=url, context="remote XMLTV guide").decode(
+    return decode_http_body(data, headers=resp_headers, name=url, context="remote XMLTV guide").decode(
         "utf-8-sig", errors="replace"
     )
 

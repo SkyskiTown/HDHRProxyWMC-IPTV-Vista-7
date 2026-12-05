@@ -13,5 +13,7 @@
   "ffmpeg_enabled": false,
   "raw_ts_passthrough": true,
   "probe_ts_on_startup": false,
+  "dvb_eit_enabled": true,
+  "xmltv_url": "http://USER:PASSWORD@TVH_HOST:9981/xmltv/channels",
   "m3u_file": "playlists/tvh_mheg5.example.m3u"
 }

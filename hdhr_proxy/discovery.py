@@ -25,6 +25,7 @@ from socketserver import ThreadingMixIn
 from typing import Callable, Dict, List, Optional, Tuple
 
 from .dsmcc import DsmccMhegInputRegisterRewriter
+from .dvb_eit import DVB_EIT_PID, DvbEitCarousel, DvbEitService
 from .hardware import hw_decode_args, hw_encoder_args, select_hw_encoder
 from .http_utils import open_http_url
 from .m3u_parser import M3UParser
@@ -352,6 +353,8 @@ class DiscoveryServer:
         dvb_bandwidth: int = 8,
         dvb_start_frequency: int = 474000000,
         max_physical_channel: int = 59,
+        eit_service: Optional[DvbEitService] = None,
+        dvb_eit_enabled: bool = True,
     ):
         self.device_id = device_id
         self.base_url = base_url
@@ -408,6 +411,10 @@ class DiscoveryServer:
         self._vista_hls_ssl_context = ssl._create_unverified_context() if force_vista_mode else None
         self._state_lock = threading.Lock()
         self._rf_channels = self._build_rf_channel_map()
+        self.eit_service = eit_service
+        self.dvb_eit_enabled = bool(dvb_eit_enabled)
+        if self.eit_service is not None:
+            self.eit_service.set_rf_channels(self._rf_channels)
         self._udp_discovery_bound = threading.Event()
         self._tcp_control_bound = threading.Event()
         self._tuner_state = {
@@ -2450,6 +2457,7 @@ class DiscoveryServer:
                 target_onid,
                 target_program,
                 target_pmt_pid,
+                rf,
             ),
             daemon=True,
             name=f"hdhr-rawts-{tuner_idx}",
@@ -2701,6 +2709,7 @@ class DiscoveryServer:
         target_onid: int = 0,
         target_program: int = 0,
         target_pmt_pid: int = 0,
+        rf: Optional[Dict] = None,
     ):
         bytes_sent = 0
         started_at = time.monotonic()
@@ -2763,6 +2772,11 @@ class DiscoveryServer:
                 target_program=target_program,
                 target_pmt_pid=target_pmt_pid,
             )
+            eit_carousel = (
+                DvbEitCarousel(self.eit_service, rf, crc32_fn=self._mpeg_crc32)
+                if (self.frequency_plan.is_dvbt and self.dvb_eit_enabled and self.eit_service is not None and rf)
+                else None
+            )
             read_fn = http_resp.read1 if hasattr(http_resp, "read1") else http_resp.read
             chunk_size = TS_PACKET_SIZE * 21
             win_started = time.monotonic()
@@ -2775,6 +2789,7 @@ class DiscoveryServer:
                     ts_buf.extend(chunk)
                     now_r = time.monotonic()
                     pkt_count = 0
+                    eit_active = bool(eit_carousel and eit_carousel.active)
                     for pkt in iter_ts_packets(ts_buf):
                         pkt_count += 1
                         if not psi_logged:
@@ -2794,8 +2809,18 @@ class DiscoveryServer:
                                 except Exception:
                                     pass
                                 logger.info(msg.strip())
+                        if eit_active and (((pkt[1] & 0x1F) << 8) | pkt[2]) == DVB_EIT_PID:
+                            continue
                         for out_pkt in rewrite_si(pkt):
                             out_buf.extend(out_pkt)
+                        while len(out_buf) >= datagram_size:
+                            block = bytes(out_buf[:datagram_size])
+                            del out_buf[:datagram_size]
+                            if not enqueue_block(block):
+                                return
+                    if eit_carousel is not None:
+                        for eit_pkt in eit_carousel.pop_due_packets(now_r):
+                            out_buf.extend(eit_pkt)
                         while len(out_buf) >= datagram_size:
                             block = bytes(out_buf[:datagram_size])
                             del out_buf[:datagram_size]
