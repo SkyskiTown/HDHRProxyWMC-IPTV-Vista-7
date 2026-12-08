@@ -3193,7 +3193,9 @@ class DiscoveryServer:
         output_args = [
             "-map", video_map,
             "-map", audio_map,
-            "-fps_mode", "passthrough" if copy_video else "cfr",
+            *(["-fps_mode", "passthrough" if copy_video else "cfr"]
+              if "-fps_mode" in self._ffmpeg_help_text(self.ffmpeg_path)
+              else ["-vsync", "0" if copy_video else "1"]),
             "-dn",
             "-sn",
         ]

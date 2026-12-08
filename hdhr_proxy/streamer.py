@@ -384,7 +384,8 @@ def ffmpeg_transcode_stream(
         "-i", source_url,
         "-map", "0:v:0?",
         "-map", "0:a:0?",
-        "-fps_mode", "passthrough",
+        *(["-fps_mode", "passthrough"] if "-fps_mode" in _ffmpeg_help_text(ffmpeg_path)
+          else ["-vsync", "0"]),
         "-dn",
         "-sn",
     ])
@@ -406,8 +407,8 @@ def ffmpeg_transcode_stream(
         "-mpegts_pmt_start_pid", "48",
         "-mpegts_service_id", "3",
         "-mpegts_service_type", "digital_tv",
-        "-streamid", "v:0:49",
-        "-streamid", "a:0:50",
+        "-streamid", "0:49",
+        "-streamid", "1:50",
         "-metadata", "service_provider=VirtualHDHR",
         "-metadata", "service_name=VirtualHDHR",
         "-muxrate", "19392658",

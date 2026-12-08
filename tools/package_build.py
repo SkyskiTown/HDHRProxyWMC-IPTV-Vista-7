@@ -4,7 +4,7 @@
 The zip contains:
   config.json                 (copied from config.example.json)
   <binary name>               (the Nuitka onefile executable)
-  playlists/                  (the example playlist directory)
+  playlists/README.txt        (instructions only; never copy local playlists)
 
 This script is intentionally Python 3.6 compatible because the Vista build
 runs it under Python 3.6.
@@ -38,11 +38,6 @@ def main():
         print("config.example.json not found: %s" % config_example, file=sys.stderr)
         return 1
 
-    playlists = os.path.join(project_root, "playlists")
-    if not os.path.isdir(playlists):
-        print("playlists directory not found: %s" % playlists, file=sys.stderr)
-        return 1
-
     stage_dir = args.stage_dir or os.path.join(args.output_dir, "stage-%s" % args.label)
     stage_dir = os.path.abspath(stage_dir)
     if os.path.isdir(stage_dir):
@@ -51,7 +46,9 @@ def main():
 
     shutil.copy2(binary, os.path.join(stage_dir, args.binary_name))
     shutil.copy2(config_example, os.path.join(stage_dir, "config.json"))
-    shutil.copytree(playlists, os.path.join(stage_dir, "playlists"))
+    os.makedirs(os.path.join(stage_dir, "playlists"))
+    with open(os.path.join(stage_dir, "playlists", "README.txt"), "w", encoding="utf-8") as handle:
+        handle.write("Place your own authorized M3U/M3U8 playlist here. No sources are included.\n")
 
     output_dir = os.path.abspath(args.output_dir)
     if not os.path.isdir(output_dir):
