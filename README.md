@@ -37,7 +37,17 @@ python main.py --m3u-file playlists/channels.m3u --xmltv-file guide.xml --write-
 
 本仓库不提供任何个人使用的 IPTV 源、M3U 列表、EPG 源地址、频道对应表或预设匹配规则。用户自行选择有权使用的播放列表和节目单。
 
-通用对齐工具及脱敏增强功能正在独立开发分支验证，当前 main 尚未包含该工具。现有代理可使用用户自己的 XMLTV 文件进行节目单匹配。
+使用通用离线对齐工具：
+
+```cmd
+python epg/align_m3u.py input.m3u guide.xml aligned.m3u
+```
+
+优先保留能匹配 XMLTV 的已有 tvg-id；否则按 tvg-name 或频道名称进行唯一匹配。遇到无法匹配或名称歧义时保留原记录并输出统计。添加 --strict 可要求全部匹配。工具不改写频道编号、排序、直播地址或原始文件，不联网，不使用预设频道规则。输出文件已存在时拒绝覆盖。支持普通 XMLTV 和 gzip 压缩 XMLTV。
+
+```cmd
+python main.py --m3u-file aligned.m3u --xmltv-file guide.xml --write-auto-match-mxf
+```
 
 ## 兼容性与安全
 
@@ -50,4 +60,4 @@ python main.py --m3u-file playlists/channels.m3u --xmltv-file guide.xml --write-
 
 ## 开发状态
 
-main 当前保留上游基础版本。个人增强功能在 [sanitized-migration](https://github.com/SkyskiTown/HDHRProxyWMC-IPTV-Vista-7/tree/sanitized-migration) 分支进行验证，尚未正式合并或发布。
+本仓库包含脱敏后的核心代理改进、稳定频道编号、频道目录生成和通用对齐工具。不包含依赖个人规则的 EPG 自动下载、导入调度及一体化安装。Windows Server 2022 与 Ubuntu 22.04 的 Python 3.9 自动回归测试已通过（[测试记录](https://github.com/SkyskiTown/HDHRProxyWMC-IPTV-Vista-7/actions/runs/47984928221)）。尚未完成 WMC 实机验证；暂不提供自动发布的二进制安装包。

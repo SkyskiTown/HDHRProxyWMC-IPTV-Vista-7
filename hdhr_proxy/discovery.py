@@ -903,11 +903,27 @@ class DiscoveryServer:
                     state["lockkey"] = value or "none"
             return state.get(field, "none")
 
+    def _wait_for_unique_subchannel(self, state):
+        # ATSC_TUNE_WAIT_V1: program 0 is not a unique ATSC subchannel.
+        if str(state.get("program") or "").strip() != "0":
+            return False
+        if self.frequency_plan.is_dvbt or not self._is_scan_like_tune(state.get("channel")):
+            return False
+        rf = state.get("rf") or {}
+        if not rf.get("physical") or len(self._rf_group_for_physical(rf)) < 2:
+            return False
+        return not self._select_channel_for_filter_pids(state)[0]
+
     def _retune_running_target_if_needed_locked(self, tuner_idx: int, state: Dict):
         target = state.get("target")
         if target in (None, "", "none"):
             return
 
+        if self._wait_for_unique_subchannel(state):
+            # A broad filter update must not restart a running stream, or repeatedly restart PSIP.
+            if not state.get("process") and not state.get("psip_stop"):
+                self._set_tuner_target_locked(tuner_idx, target)
+            return
         pid_channel_id, pid_rf = self._select_channel_for_filter_pids(state)
         program_requests_stream = (
             self._program_requests_specific_program(state.get("program"))
@@ -1421,7 +1437,10 @@ class DiscoveryServer:
             or str(state.get("program") or "").strip() == "0"
         )
         rf_key = self._rf_stream_key(state.get("rf") or {})
-        if state.get("target_norm") == ffmpeg_target and state.get("stream_rf_key") == rf_key and proc and proc.poll() is None:
+        subchannel_wait = self._wait_for_unique_subchannel(state)
+        if subchannel_wait and not proc and state.get("psip_stop") and state.get("target") == target and state.get("stream_rf_key") == rf_key:
+            return
+        if not subchannel_wait and state.get("target_norm") == ffmpeg_target and state.get("stream_rf_key") == rf_key and proc and proc.poll() is None:
             # WMC repeats target/filter/status commands while it waits for data. Do not
             # restart ffmpeg on each repeat or WMC will only ever see stream startup.
             self._refresh_tuner_status(tuner_idx)
@@ -1430,10 +1449,12 @@ class DiscoveryServer:
         self._stop_tuner_process_locked(state)
 
         pid_channel_id, pid_rf = self._select_channel_for_filter_pids(state)
-        if not pid_channel_id and program_requests_stream and state.get("rf"):
+        if not subchannel_wait and not pid_channel_id and program_requests_stream and state.get("rf"):
             pid_channel_id = state["rf"].get("channel_id")
             pid_rf = state["rf"]
-        if self._should_hold_scan_psip_only(state) and not pid_channel_id:
+        if (subchannel_wait or self._should_hold_scan_psip_only(state)) and not pid_channel_id:
+            if subchannel_wait:
+                logger.info("ATSC: tuner%s program=0, waiting for unique ATSC subchannel PID selection", tuner_idx)
             inferred_rf = self._representative_rf_for_filter(state) or state.get("rf")
             if inferred_rf:
                 state["channel_id"] = inferred_rf.get("channel_id")
@@ -3122,6 +3143,11 @@ class DiscoveryServer:
         if self._is_network_media_source(source_url):
             input_args.extend(["-rw_timeout", "15000000"])
             reconnect_args = self._ffmpeg_reconnect_args(self.ffmpeg_path)
+            # EOF compatibility handling
+            reconnect_args = list(reconnect_args)
+            if "-reconnect_at_eof" in reconnect_args:
+                eof_index = reconnect_args.index("-reconnect_at_eof")
+                reconnect_args[eof_index + 1] = "0"
             input_args.extend(reconnect_args)
             input_args.extend(["-user_agent", "VLC/3.0.20 LibVLC/3.0.20"])
             parsed = urllib.parse.urlparse(source_url or "")
@@ -3280,6 +3306,11 @@ class DiscoveryServer:
         if not vista_mode:
             common.extend(["-maxrate:v", effective_bitrate, "-bufsize:v", video_bufsize])
         if codec in ("h264", "libx264", "mpeg4_h264", "mpeg4-avc", "avc"):
+            # With CFR and no explicit -r, FFmpeg selects the source nominal rate.
+            # Keep the legacy MPEG-2/Vista path unchanged.
+            if not vista_mode:
+                idx = common.index("-r")
+                del common[idx:idx+2]
             hw_encoder = self._resolve_hw_encoder() if not vista_mode else None
             if hw_encoder:
                 return hw_encoder_args(
@@ -3288,15 +3319,16 @@ class DiscoveryServer:
                     frame_size,
                     video_bufsize,
                     profile="high",
-                    level="4.0",
+                    level="4.2",
+                    source_rate=True,
                 )
             return [
                 "-c:v", "libx264",
-                "-preset", "ultrafast",
+                "-preset", "veryfast" if not vista_mode else "ultrafast",
                 "-tune", "zerolatency",
                 "-x264-params", "nal-hrd=cbr:force-cfr=1",
                 "-profile:v", "high",
-                "-level:v", "5.1",
+                "-level:v", "4.2" if not vista_mode else "5.1",
             ] + common
         args = [
             "-c:v", "mpeg2video",

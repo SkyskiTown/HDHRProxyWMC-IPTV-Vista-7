@@ -331,9 +331,11 @@ def hw_encoder_args(
     bufsize: str,
     profile: str = "high",
     level: str = "4.0",
+    source_rate: bool = False,
 ) -> List[str]:
     """Build WMC-friendly CBR H.264 args for a hardware encoder."""
     family = _ENCODER_TO_FAMILY.get(encoder)
+    rate_args = [] if source_rate else ["-r", "30000/1001"]
     if family == "vaapi":
         device = vaapi_device()
         if not device:
@@ -342,7 +344,7 @@ def hw_encoder_args(
             "-vaapi_device", device,
             "-c:v", encoder,
             "-vf", "format=nv12,hwupload",
-            "-r", "30000/1001",
+            *rate_args,
             "-s", frame_size,
             "-aspect", "16:9",
             "-b:v", bitrate,
@@ -357,7 +359,7 @@ def hw_encoder_args(
     common = [
         "-c:v", encoder,
         "-pix_fmt", "yuv420p",
-        "-r", "30000/1001",
+        *rate_args,
         "-s", frame_size,
         "-aspect", "16:9",
         "-b:v", bitrate,
@@ -370,7 +372,7 @@ def hw_encoder_args(
     ]
     if family == "nvenc":
         common.extend([
-            "-preset", "p1",
+            "-preset", "p3" if source_rate else "p1",
             "-tune", "ll",
             "-rc", "cbr",
             "-zerolatency", "1",
@@ -378,13 +380,13 @@ def hw_encoder_args(
         ])
     elif family == "qsv":
         common.extend([
-            "-preset", "veryfast",
+            "-preset", "fast" if source_rate else "veryfast",
             "-look_ahead", "0",
         ])
     elif family == "amf":
         common.extend([
             "-usage", "lowlatency",
-            "-quality", "speed",
+            "-quality", "balanced" if source_rate else "speed",
         ])
     elif family == "videotoolbox":
         common.extend([

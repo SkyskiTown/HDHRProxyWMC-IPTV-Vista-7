@@ -37,3 +37,70 @@ AGENTS.md
 
 # Your own config file, don't publish this
 config.json
+
+# Local subscriptions and generated output
+*.m3u
+*.m3u8
+*.mxf
+*.zip
+*.bak
+*.bak.*
+*.py.local-*.bak
+*.exe
+!vista_helper/bin/HDHRProxyWMC-VistaGuideImport.exe
+dist/
+epg_archive_*/
+epg/guide*.xml
+epg/mce_v*/
+epg/last_success.json
+epg/published_matches.csv
+epg/match_report.csv
+epg/*_v[0-9]*.csv
+epg/*_v[0-9]*.json
+epg/cache/
+epg/downloads/
+epg/*.xml.gz
+.env
+.env.*
+epg/auto_epg_state.json
+epg/auto_epg_state.*.tmp
+epg/auto_epg.lock
+epg/auto_epg_previous_task.xml
+.local-upgrade-backups/
+
+channel_layout.json
+channel_layout.json.*
+.layout-*.tmp
+MCE_Stable_Layout_Report.zip
+epg/mxf_service_ids.json
+epg/mxf_service_ids.json.*
+epg/backup_name_fix_*/
+PACKAGE_SHA256.json
+
+# Unified runtime and source-health local state
+unified_runtime.json
+unified_runtime.lock
+unified_ready.json
+unified_stop.json
+unified_*.json.*
+epg/source_health.json
+epg/source_health.json.tmp
+backup_full_v*/
+backup_unified_*/
+
+# Local printable channel directory (never commit generated channel data)
+channel_list/ChannelList-*.docx
+channel_list/current.json
+channel_list/View_Channel_List.cmd
+channel_list/Print_Channel_List.cmd
+channel_list/.channel-list-*.tmp
+
+# Keep all user-provided EPG mapping data private
+/epg/*.csv
+/epg/*_targets.json
+/epg/verified_backups.json
+/epg/source_preferences.csv
+/epg/sources.local.json
+/playlists/*.m3u
+/playlists/*.m3u8
+/config.local.json

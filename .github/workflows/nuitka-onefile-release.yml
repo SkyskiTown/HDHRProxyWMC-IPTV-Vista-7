@@ -1,9 +1,6 @@
 name: Nuitka Onefile Release
 
 on:
-  schedule:
-    # Daily source-update check. GitHub uses the latest commit on the default branch.
-    - cron: "17 3 * * *"
   workflow_dispatch:
     inputs:
       force:

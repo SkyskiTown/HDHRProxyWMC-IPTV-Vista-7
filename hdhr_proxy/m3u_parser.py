@@ -302,6 +302,8 @@ def build_lineup(
     dvb_last_channel: int = 69,
     dvb_bandwidth: int = 8,
     dvb_start_frequency: int = 474000000,
+    stable_layout_path: Optional[str] = None,
+    stable_device_id: str = "",
 ) -> Tuple[List[Dict], Dict[str, M3UChannel]]:
     plan = FrequencyPlan(
         tuner_type=tuner_type,
@@ -350,19 +352,28 @@ def build_lineup(
         last_physical,
     )
 
-    for i, ch in enumerate(channels, start=1):
+    def initial_slot(i):
         if fixed_programs_per_physical:
-            physical_channel = _physical_channel_for_index(
-                i, fixed_programs_per_physical, last_physical, first_physical
-            )
-            virtual_minor = _virtual_minor_for_index(i, fixed_programs_per_physical)
+            return (_physical_channel_for_index(i, fixed_programs_per_physical, last_physical, first_physical),
+                    _virtual_minor_for_index(i, fixed_programs_per_physical))
+        return _virtual_rf_assignment_for_index(i, len(channels), last_physical, first_physical)
+
+    assignments = None
+    if stable_layout_path and not plan.is_dvbt:
+        from .channel_layout import resolve_layout
+        assignments = resolve_layout(channels, [initial_slot(i) for i in range(1, len(channels)+1)],
+                                     plan, mapping, stable_layout_path, stable_device_id)
+    ordered = list(enumerate(channels, start=1))
+    if assignments is not None:
+        ordered.sort(key=lambda pair: assignments[pair[0]-1][:2])
+    for i, ch in ordered:
+        if assignments is None:
+            physical_channel, virtual_minor = initial_slot(i)
         else:
-            physical_channel, virtual_minor = _virtual_rf_assignment_for_index(
-                i, len(channels), last_physical, first_physical
-            )
+            physical_channel, virtual_minor, stable_guide = assignments[i-1]
         program_number = VIRTUAL_FIRST_PROGRAM_NUMBER + virtual_minor - 1
         virtual_major = _virtual_major_for_physical_channel(physical_channel, first_physical)
-        guide_number = ch.tvg_chno or mapping.get(ch.name, "") or f"{virtual_major}.{virtual_minor}"
+        guide_number = stable_guide if assignments is not None else (ch.tvg_chno or mapping.get(ch.name, "") or f"{virtual_major}.{virtual_minor}")
         frequency = plan.frequency_for_physical_channel(physical_channel)
         low_freq = plan.low_frequency_for_physical_channel(physical_channel)
         high_freq = plan.high_frequency_for_physical_channel(physical_channel)
