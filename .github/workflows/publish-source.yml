@@ -1,0 +1,85 @@
+name: Publish Python source deployment
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/publish-source.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: source-preview-003
+  cancel-in-progress: false
+jobs:
+  validate:
+    if: github.repository == 'SkyskiTown/HDHRProxyWMC-IPTV-Vista-7' && github.ref == 'refs/heads/main'
+    runs-on: windows-2022
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        python: ['3.6.8','3.8.10']
+        arch: [x86,x64]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+          architecture: ${{ matrix.arch }}
+      - name: Regression suite
+        run: python -m unittest discover -s tests -v
+      - name: Build and extract source package
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          python tools/package_source.py --output release-assets/HDHRProxyWMC-IPTV-Source.zip
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          $dir = Join-Path $env:RUNNER_TEMP 'source deployment test'
+          Expand-Archive release-assets/HDHRProxyWMC-IPTV-Source.zip -DestinationPath $dir
+          Push-Location $dir
+          try {
+            & cmd.exe /d /c install.cmd
+            if ($LASTEXITCODE -ne 0) { throw 'Install failed' }
+            Add-Content config.json ' '
+            $modified = Get-Content config.json -Raw
+            & cmd.exe /d /c install.cmd
+            if ($LASTEXITCODE -ne 0 -or (Get-Content config.json -Raw) -ne $modified) { throw 'Config overwritten' }
+            python main.py --help
+            if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+            python epg/align_m3u.py --help
+            if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          } finally { Pop-Location }
+      - uses: actions/upload-artifact@v4
+        if: matrix.python == '3.6.8' && matrix.arch == 'x86'
+        with:
+          name: source-deployment
+          path: release-assets/HDHRProxyWMC-IPTV-Source.zip
+          if-no-files-found: error
+  publish:
+    needs: validate
+    runs-on: ubuntu-22.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: source-deployment
+          path: release-assets
+      - name: Publish source only and retire obsolete proxy EXE releases
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: v0.1.0-preview.3
+        run: |
+          set -euo pipefail
+          cd release-assets
+          test -s HDHRProxyWMC-IPTV-Source.zip
+          sha256sum HDHRProxyWMC-IPTV-Source.zip > SHA256SUMS.txt
+          if ! gh release view "$TAG" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            gh release create "$TAG" HDHRProxyWMC-IPTV-Source.zip SHA256SUMS.txt --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --prerelease --title "v0.1.0-preview.3 - Python 源码部署版" --notes-file ../docs/RELEASE-v0.1.0-preview.3.zh-CN.md
+          fi
+          for old in v0.1.0-preview.1 v0.1.0-preview.2; do
+            if gh release view "$old" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+              gh release delete "$old" --repo "$GITHUB_REPOSITORY" --yes
+            fi
+          done

@@ -4,66 +4,49 @@
 >
 > 本仓库是 [jns630/HDHRProxyWMC-IPTV-Vista-7](https://github.com/jns630/HDHRProxyWMC-IPTV-Vista-7) 的个人 Fork，并非原作者的官方发布版本。
 
-## 项目简介
+## 下载与安装
 
-通过虚拟 HDHomeRun 网络电视调谐器，将 IPTV 播放列表接入 Windows Media Center（WMC）。支持 M3U/M3U8、XMLTV 节目单、FFmpeg 转码及 WMC MXF 节目单生成。
+[前往 Releases 下载 Python 源码部署包](https://github.com/SkyskiTown/HDHRProxyWMC-IPTV-Vista-7/releases)。
 
-## 安装与使用
+不再提供编译成 EXE 的代理程序。四种系统及 x86/x64 共用同一个源码包，根据系统和位数安装 Python。
 
-1. 安装适合当前操作系统的 Python 和 FFmpeg。旧版 Windows 需要选择兼容版本；Vista 的上游方案使用 Python 3.6。
-2. 下载本仓库源码，将自己合法取得的 M3U/M3U8 播放列表放在本地。
-3. 将 config.example.json 复制为 config.json，填写自己的播放列表路径、设备标识及 FFmpeg 路径。
-4. 在项目目录运行：
+| 系统 | 建议测试的 Python |
+| --- | --- |
+| Vista SP2 x86/x64 | 3.6.8 |
+| Windows 7 SP1 x86/x64 | 3.8.10 |
+| Windows 8 x86/x64 | 3.8.10 |
+| Windows 8.1 x86/x64 | 3.8.10 或 3.12.10 |
+
+以上是测试目标，不是旧系统实机兼容保证。自行安装与系统兼容的 FFmpeg/FFprobe。
+
+1. 解压到独立目录，运行 install.cmd 初始化配置及播放列表目录，不覆盖已有 config.json，不修改系统注册表或安装服务。
+2. 将自己的合法 M3U 文件放入 playlists，编辑 config.json，填写播放列表、设备标识及 FFmpeg/FFprobe 路径。
+3. Vista 运行 run_proxy_vista_py36.bat；Windows 7/8/8.1 可在 CMD 中执行：
 
 ```cmd
 python main.py --config config.json
 ```
 
-也可直接指定播放列表和本地 XMLTV：
-
-```cmd
-python main.py --m3u-file playlists/channels.m3u --xmltv-file guide.xml
-```
-
-需要生成与当前频道列表匹配的 WMC MXF 时：
-
-```cmd
-python main.py --m3u-file playlists/channels.m3u --xmltv-file guide.xml --write-auto-match-mxf
-```
-
-先在 WMC 内完成调谐器识别和频道扫描，核对频道编号及节目单对应关系，再进行导入。不同 Windows 版本的导入方式不同，请参考原作者说明。导入前备份 WMC 数据。
+可设置 HDHR_PYTHON 指定批处理所用解释器。run_proxy_wmc.bat 启用 WMC 指南映射参数，请先备份 WMC 数据。Vista 可添加 --vista 强制 Vista 模式。
 
 ## EPG 与频道对齐
 
-本仓库不提供任何个人使用的 IPTV 源、M3U 列表、EPG 源地址、频道对应表或预设匹配规则。用户自行选择有权使用的播放列表和节目单。
-
-使用通用离线对齐工具：
-
 ```cmd
 python epg/align_m3u.py input.m3u guide.xml aligned.m3u
-```
-
-优先保留能匹配 XMLTV 的已有 tvg-id；否则按 tvg-name 或频道名称进行唯一匹配。遇到无法匹配或名称歧义时保留原记录并输出统计。添加 --strict 可要求全部匹配。工具不改写频道编号、排序、直播地址或原始文件，不联网，不使用预设频道规则。输出文件已存在时拒绝覆盖。支持普通 XMLTV 和 gzip 压缩 XMLTV。
-
-```cmd
 python main.py --m3u-file aligned.m3u --xmltv-file guide.xml --write-auto-match-mxf
 ```
 
+优先保留有效 tvg-id，否则按名称唯一匹配。不修改原文件、频道编号、排序或直播地址。支持普通及 gzip XMLTV，--strict 要求全部匹配。无私人来源或匹配规则。
+
 ## 兼容性与安全
 
-- 旧系统与不同 FFmpeg 版本的完整播放、录制及节目单导入需分别实机验证。
-- 不要把调谐器端口直接暴露到互联网。
-- 不要提交实际播放列表、订阅地址、config.json、生成的节目单、日志或本地频道映射数据。
-- 原作者尚未提供明确的项目许可证；请勿将公开 Fork 视为获得额外的再分发授权。
+- Vista EPG 导入依赖原有 C# 辅助程序 HDHRProxyWMC-VistaGuideImport.exe；它不是编译的代理程序。保留辅助程序及源码，避免破坏 Vista 导入功能。
+- 旧系统的 WMC 播放、录制、注册表、BDA 和 EPG 导入仍需实机验证。不要未经核对直接执行注册表脚本。
+- 不要将调谐器端口暴露至互联网，不要提交实际配置、日志、订阅地址和生成的节目单。
+- 原作者尚未提供明确许可证；公开 Fork 不构成额外再分发授权。
 
-详细的原始功能、命令行参数及系统兼容说明见[原作者 README](https://github.com/jns630/HDHRProxyWMC-IPTV-Vista-7#readme)。
+## 测试记录
 
-## 开发状态
+[Python](https://github.com/SkyskiTown/HDHRProxyWMC-IPTV-Vista-7/actions/runs/47993135931)；[Windows 脚本](https://github.com/SkyskiTown/HDHRProxyWMC-IPTV-Vista-7/actions/runs/47988199810)；[真实 FFmpeg](https://github.com/SkyskiTown/HDHRProxyWMC-IPTV-Vista-7/actions/runs/47989287485)。均在现代托管运行器执行；历史代理 EXE 构建不再用于发布。
 
-本仓库包含脱敏后的核心代理改进、稳定频道编号、频道目录生成和通用对齐工具。不包含依赖个人规则的 EPG 自动下载、导入调度及一体化安装。Windows Server 2022 与 Ubuntu 22.04 的 Python 3.9 自动回归测试已通过（[测试记录](https://github.com/SkyskiTown/HDHRProxyWMC-IPTV-Vista-7/actions/runs/47989287499)）。尚未完成 WMC 实机验证。测试版构建包含 Python 3.6.8 x86、Python 3.6.8 x64（Vista 原生 64 位）以及 Python 3.8.10 x64 三种方案，发布状态以 [Releases](https://github.com/SkyskiTown/HDHRProxyWMC-IPTV-Vista-7/releases) 为准。
-
-## 测试版下载
-
-[前往 Releases](https://github.com/SkyskiTown/HDHRProxyWMC-IPTV-Vista-7/releases)。旧系统实际运行仍需验证；压缩包仅包含程序、空白来源配置和播放列表说明，不附带 FFmpeg 或订阅。EPG 对齐工具请使用源代码中的 epg/align_m3u.py。
-
-Vista x64 应优先选择 Windows-Vista-x64.zip，而不是基于 Python 3.8 的 Windows-x64.zip。新版发布需通过编译、PE 架构检查及现代 Windows 启动测试；不代表 Vista 实机已验证。
+不包含私密版的个人 EPG 自动下载、导入调度及统一任务。详细 WMC 功能见[原作者说明](https://github.com/jns630/HDHRProxyWMC-IPTV-Vista-7#readme)。

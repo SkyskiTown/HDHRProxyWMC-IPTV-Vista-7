@@ -23,7 +23,7 @@ jobs:
           $ErrorActionPreference = 'Stop'
           if ($PSVersionTable.PSVersion.Major -ne 5) { throw 'Expected Windows PowerShell 5.1' }
           $files = @(Get-ChildItem -Path . -Filter '*.ps1' -File -Recurse)
-          if ($files.Count -lt 6) { throw 'Missing scripts' }
+          if ($files.Count -lt 5) { throw 'Missing scripts' }
           foreach ($file in $files) {
             $tokens = $null
             $errors = $null
