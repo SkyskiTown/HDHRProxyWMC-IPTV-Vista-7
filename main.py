@@ -447,7 +447,10 @@ def run_proxy(cfg: Config):
         dvb_last_channel=cfg.dvb_last_channel,
         dvb_bandwidth=cfg.dvb_bandwidth,
         dvb_start_frequency=cfg.dvb_start_frequency,
+        stable_layout_path=os.path.join(os.path.dirname(os.path.abspath(cfg.get("config_file") or __file__)), "channel_layout.json"),
+        stable_device_id=cfg.device_id,
     )
+    logger.info("Stable layout patch V1 active; source entry point: %s", os.path.abspath(__file__))
     xmltv_data = load_xmltv(cfg.xmltv_file, cfg.xmltv_url, channel_map)
     xmltv_is_fresh = True
     if xmltv_data:
@@ -650,6 +653,22 @@ def run_proxy(cfg: Config):
     install_parent_watchdog(nuitka_onefile, _watchdog_shutdown)
 
     logger.info("Proxy running. Press Ctrl+C to stop.")
+    ready_token = os.environ.get("HDHR_READY_TOKEN")
+    if ready_token:
+        from runtime_common import atomic
+        from pathlib import Path
+        atomic(Path(__file__).resolve().parent / "unified_ready.json", {"pid": os.getpid(), "token": ready_token})
+
+
+    # The directory uses this exact published lineup and the already parsed M3U
+    # metadata. No separate download, scheduler, or changes to tuner identities.
+    try:
+        from hdhr_proxy.channel_directory import generate_directory
+        directory_root = os.path.dirname(os.path.abspath(cfg.get("config_file") or __file__))
+        directory_path, changed = generate_directory(directory_root, lineup, channel_map, channels, cfg.tuner_type)
+        logger.info("Printable channel directory %s: %s", "updated" if changed else "unchanged", directory_path)
+    except Exception:
+        logger.exception("Printable channel directory generation failed; playback remains available")
 
     # Wait for shutdown
     shutdown_event = threading.Event()
@@ -665,13 +684,24 @@ def run_proxy(cfg: Config):
     signal.signal(signal.SIGTERM, handle_signal)
 
     try:
-        shutdown_event.wait()
+        if ready_token:
+            from runtime_common import read
+            while not shutdown_event.wait(1):
+                if read(Path(__file__).resolve().parent / "proxy_stop.json").get("token") == ready_token:
+                    break
+        else:
+            shutdown_event.wait()
     except KeyboardInterrupt:
         pass
 
     stop_event.set()
     discovery.stop()
     http_server.stop()
+    if ready_token:
+        from runtime_common import read
+        marker_path = Path(__file__).resolve().parent / "unified_ready.json"
+        if read(marker_path).get("token") == ready_token:
+            marker_path.unlink(missing_ok=True)
     logger.info("Proxy stopped.")
 
 
@@ -753,7 +783,7 @@ Examples:
     parser.add_argument("--no-ffmpeg", action="store_true", help="Disable ffmpeg transcoding")
     parser.add_argument("--output-codec", default=None, help="ffmpeg output video codec (default: from config or mpeg2video)")
     parser.add_argument("--audio-codec", default=None, help="ffmpeg output audio codec (default: from config or ac3)")
-    parser.add_argument("--bitrate", default=None, help="ffmpeg output bitrate (default: from config or 4000k)")
+    parser.add_argument("--bitrate", default=None, help="ffmpeg output bitrate (default: from config or 8000k)")
     parser.add_argument(
         "--hw-accel",
         default=None,

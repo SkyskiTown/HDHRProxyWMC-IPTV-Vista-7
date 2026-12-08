@@ -41,7 +41,7 @@ DEFAULT_CONFIG = {
     "ffmpeg_enabled": True,
     "ffmpeg_output_codec": "mpeg2video",
     "ffmpeg_audio_codec": "ac3",
-    "ffmpeg_bitrate": "4000k",
+    "ffmpeg_bitrate": "8000k",
     "ffmpeg_hw_accel": "auto",
     "ffmpeg_hw_decode": "off",
     "ffmpeg_copy_video": "auto",
