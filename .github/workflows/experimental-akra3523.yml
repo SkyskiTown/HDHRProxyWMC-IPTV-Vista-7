@@ -1,0 +1,64 @@
+name: Experimental akra3523 legacy regression
+on:
+  push:
+    branches: ['experimental/akra3523-integration']
+    paths:
+      - '**.py'
+      - '.github/workflows/experimental-akra3523.yml'
+      - 'requirements.txt'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  legacy:
+    name: Python ${{ matrix.python }} / ${{ matrix.arch }} (Windows host)
+    runs-on: windows-2022
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        python: ['3.6.8', '3.8.10', '3.12.10']
+        arch: [win32, amd64]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download exact official CPython embedded distribution
+        shell: pwsh
+        env:
+          PYTHON_VERSION: ${{ matrix.python }}
+          PYTHON_ARCH: ${{ matrix.arch }}
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $dir = Join-Path $env:RUNNER_TEMP 'legacy-python'
+          $zip = Join-Path $env:RUNNER_TEMP 'legacy-python.zip'
+          $url = "https://www.python.org/ftp/python/$env:PYTHON_VERSION/python-$env:PYTHON_VERSION-embed-$env:PYTHON_ARCH.zip"
+          Invoke-WebRequest -Uri $url -OutFile $zip
+          Expand-Archive -Path $zip -DestinationPath $dir
+          $pth = Get-ChildItem $dir -Filter 'python*._pth' | Select-Object -First 1
+          if (-not $pth) { throw 'Missing embedded Python path configuration' }
+          Add-Content -LiteralPath $pth.FullName -Value $env:GITHUB_WORKSPACE -Encoding ascii
+          "LEGACY_PYTHON=$dir\python.exe" >> $env:GITHUB_ENV
+      - name: Verify interpreter version and bitness
+        shell: pwsh
+        env:
+          EXPECTED_VERSION: ${{ matrix.python }}
+          EXPECTED_ARCH: ${{ matrix.arch }}
+        run: |
+          & $env:LEGACY_PYTHON -c "import os,sys,struct; print(sys.version, struct.calcsize('P')*8); assert '.'.join(map(str,sys.version_info[:3]))==os.environ['EXPECTED_VERSION']; assert struct.calcsize('P')*8==(32 if os.environ['EXPECTED_ARCH']=='win32' else 64)"
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: Compile source and tests using target interpreter
+        shell: pwsh
+        run: |
+          & $env:LEGACY_PYTHON -m compileall -q main.py runtime_common.py hdhr_proxy epg tests
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: Run complete regression suite
+        shell: pwsh
+        run: |
+          & $env:LEGACY_PYTHON -m unittest discover -s tests -v
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: Check both command-line entry points
+        shell: pwsh
+        run: |
+          & $env:LEGACY_PYTHON main.py --help
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          & $env:LEGACY_PYTHON epg/align_m3u.py --help
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }

@@ -307,6 +307,7 @@ class HDHRRequestHandler(BaseHTTPRequestHandler):
                 hw_accel=self.config.get("ffmpeg_hw_accel", "auto"),
                 hw_decode=self.config.get("ffmpeg_hw_decode", "off"),
                 vista_mode=bool(getattr(self.config, "force_vista_mode", False)),
+                raw_ts_passthrough=bool(getattr(self.config, "raw_ts_passthrough", False)),
             )
 
             self._send_stream_headers()

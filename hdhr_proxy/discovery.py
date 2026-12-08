@@ -24,9 +24,13 @@ from http.server import BaseHTTPRequestHandler, HTTPServer
 from socketserver import ThreadingMixIn
 from typing import Callable, Dict, List, Optional, Tuple
 
+from .dsmcc import DsmccMhegInputRegisterRewriter
+from .dvb_eit import DVB_EIT_PID, DvbEitCarousel, DvbEitService
 from .hardware import hw_decode_args, hw_encoder_args, select_hw_encoder
+from .http_utils import open_http_url, safe_url_origin
 from .m3u_parser import M3UParser
 from .probe import is_wmc_compatible_h264, probe_stream, resolve_ffprobe_path
+from .ts_probe import TS_PACKET_SIZE, TsPsiCollector, iter_ts_packets
 from .tuner_types import (
     ATSC_FREQUENCIES,
     ATSC_PROGRAM_NUMBER,
@@ -334,6 +338,7 @@ class DiscoveryServer:
         lineup: Optional[List[Dict]] = None,
         ffmpeg_path: str = "ffmpeg",
         ffmpeg_enabled: bool = True,
+        raw_ts_passthrough: bool = False,
         output_codec: str = "mpeg2video",
         audio_codec: str = "ac3",
         bitrate: str = "4000k",
@@ -348,6 +353,8 @@ class DiscoveryServer:
         dvb_bandwidth: int = 8,
         dvb_start_frequency: int = 474000000,
         max_physical_channel: int = 59,
+        eit_service: Optional[DvbEitService] = None,
+        dvb_eit_enabled: bool = False,
     ):
         self.device_id = device_id
         self.base_url = base_url
@@ -362,6 +369,7 @@ class DiscoveryServer:
         self.lineup = lineup or []
         self.ffmpeg_path = self._resolve_ffmpeg_path(ffmpeg_path)
         self.ffmpeg_enabled = ffmpeg_enabled
+        self.raw_ts_passthrough = bool(raw_ts_passthrough)
         self.output_codec = output_codec
         self.audio_codec = audio_codec
         self.bitrate = bitrate
@@ -403,6 +411,10 @@ class DiscoveryServer:
         self._vista_hls_ssl_context = ssl._create_unverified_context() if force_vista_mode else None
         self._state_lock = threading.Lock()
         self._rf_channels = self._build_rf_channel_map()
+        self.eit_service = eit_service
+        self.dvb_eit_enabled = bool(dvb_eit_enabled)
+        if self.eit_service is not None:
+            self.eit_service.set_rf_channels(self._rf_channels)
         self._udp_discovery_bound = threading.Event()
         self._tcp_control_bound = threading.Event()
         self._tuner_state = {
@@ -417,6 +429,8 @@ class DiscoveryServer:
                 "streaminfo": "none",
                 "rf": None,
                 "process": None,
+                "raw_stream": False,
+                "raw_response": None,
                 "log_file": None,
                 "stream_stop": None,
                 "stream_thread": None,
@@ -894,7 +908,9 @@ class DiscoveryServer:
                 if self._filter_requests_playback_pids(state) and not self._should_hold_scan_psip_only(state):
                     self._stop_psip_sender_locked(state)
                 self._refresh_tuner_status(tuner_idx)
-                if self._filter_looks_specific(state.get("filter")):
+                if self._filter_looks_specific(state.get("filter")) or (
+                    self.raw_ts_passthrough and self._filter_requests_playback_pids(state)
+                ):
                     self._retune_running_target_if_needed_locked(tuner_idx, state)
             elif field == "lockkey":
                 if value == "force":
@@ -932,7 +948,8 @@ class DiscoveryServer:
         if not pid_channel_id and program_requests_stream and state.get("rf"):
             pid_channel_id = state["rf"].get("channel_id")
             pid_rf = state["rf"]
-        if state.get("process") and not pid_channel_id and not self._program_requests_specific_program(state.get("program")):
+        stream_active = bool(state.get("process") or state.get("raw_stream"))
+        if stream_active and not pid_channel_id and not self._program_requests_specific_program(state.get("program")):
             return
         if pid_channel_id and pid_rf:
             desired_channel_id = pid_channel_id
@@ -942,13 +959,13 @@ class DiscoveryServer:
             desired_rf = state.get("rf")
 
         if not desired_channel_id or not desired_rf:
-            if not state.get("process"):
+            if not stream_active:
                 self._set_tuner_target_locked(tuner_idx, target)
             return
 
         desired_key = self._rf_stream_key(desired_rf)
         current_key = state.get("stream_rf_key") or (0, 0)
-        if state.get("process") and desired_key != current_key:
+        if stream_active and desired_key != current_key:
             state["channel_id"] = desired_channel_id
             state["rf"] = desired_rf
             logger.info(
@@ -960,7 +977,7 @@ class DiscoveryServer:
             self._set_tuner_target_locked(tuner_idx, target)
             return
 
-        if not state.get("process"):
+        if not stream_active:
             self._set_tuner_target_locked(tuner_idx, target)
 
     def _select_channel_id(self, hint: str) -> Optional[str]:
@@ -1010,7 +1027,12 @@ class DiscoveryServer:
                 original_audio_pid,
                 program_number,
             )
-            program_pids = f"0,16,17,{pmt_pid},{video_pid},{audio_pid}"
+            extra_pids = [
+                int(pid)
+                for pid in (item.get("ExtraPIDs") or [])
+                if 1 <= int(pid) <= 0x1FFE and int(pid) not in (pmt_pid, video_pid, audio_pid)
+            ]
+            program_pids = ",".join(str(pid) for pid in [0, 16, 17, pmt_pid, video_pid, audio_pid] + extra_pids)
             program_table = item.get("ProgramTable") or ""
             if not program_table or (
                 original_pmt_pid != pmt_pid
@@ -1032,10 +1054,12 @@ class DiscoveryServer:
                 "minor": minor,
                 "name": str(item.get("GuideName") or getattr(channel, "name", f"CH{major}-{minor}")).strip(),
                 "guide_name": str(item.get("GuideName") or getattr(channel, "name", "")).strip(),
+                "onid": int(item.get("OriginalNetworkID") or 0x0001) & 0xFFFF,
                 "program": program_number,
                 "pmt_pid": pmt_pid,
                 "video_pid": video_pid,
                 "audio_pid": audio_pid,
+                "extra_pids": extra_pids,
                 "program_pids": program_pids,
                 "program_table": program_table,
                 "ss": int(item.get("SignalStrength") or 95),
@@ -1214,14 +1238,20 @@ class DiscoveryServer:
         channel = state.get("channel") or "auto:virtual"
         rf = state.get("rf")
         if rf and (state.get("channel_id") or self._is_scan_like_tune(channel)):
+            bps = int(state.get("raw_stream_bps") or 0) if state.get("raw_stream") else 0
+            if bps <= 0:
+                bps = int(rf["bps"])
             state["status"] = (
                 f"ch={channel} lock={self.frequency_plan.modulation} ss={rf['ss']} snq={rf['snq']} "
-                f"seq={rf['seq']} bps={rf['bps']} pps={rf['bps'] // 188}"
+                f"seq={rf['seq']} bps={bps} pps={bps // 188}"
             )
         elif state.get("target") not in (None, "", "none") and rf:
+            bps = int(state.get("raw_stream_bps") or 0) if state.get("raw_stream") else 0
+            if bps <= 0:
+                bps = int(rf["bps"])
             state["status"] = (
                 f"ch={channel} lock={self.frequency_plan.modulation} ss=90 snq=90 seq=100 "
-                f"bps={rf['bps']} pps={rf['bps'] // 188} tuning=1"
+                f"bps={bps} pps={bps // 188} tuning=1"
             )
             state["streaminfo"] = self._format_streaminfo_for_physical(rf)
         else:
@@ -1432,6 +1462,8 @@ class DiscoveryServer:
             return
 
         proc = state.get("process")
+        stream_thread = state.get("stream_thread")
+        raw_alive = bool(state.get("raw_stream") and stream_thread and stream_thread.is_alive())
         program_requests_stream = (
             self._program_requests_specific_program(state.get("program"))
             or str(state.get("program") or "").strip() == "0"
@@ -1440,7 +1472,7 @@ class DiscoveryServer:
         subchannel_wait = self._wait_for_unique_subchannel(state)
         if subchannel_wait and not proc and state.get("psip_stop") and state.get("target") == target and state.get("stream_rf_key") == rf_key:
             return
-        if not subchannel_wait and state.get("target_norm") == ffmpeg_target and state.get("stream_rf_key") == rf_key and proc and proc.poll() is None:
+        if not subchannel_wait and state.get("target_norm") == ffmpeg_target and state.get("stream_rf_key") == rf_key and ((proc and proc.poll() is None) or raw_alive):
             # WMC repeats target/filter/status commands while it waits for data. Do not
             # restart ffmpeg on each repeat or WMC will only ever see stream startup.
             self._refresh_tuner_status(tuner_idx)
@@ -1513,6 +1545,29 @@ class DiscoveryServer:
             logger.warning("Channel %s has no source URL", channel_id)
             return
         original_source_url = source_url
+        if self._should_use_raw_ts_passthrough(original_source_url):
+            if self._should_hold_raw_ts_scan_psip(state):
+                state["target"] = target
+                state["target_norm"] = ffmpeg_target
+                state["stream_rf_key"] = self._rf_stream_key(state.get("rf") or {})
+                self._refresh_tuner_status(tuner_idx)
+                self._start_psip_sender_locked(state, stream_target)
+                logger.info(
+                    "Holding tuner%s scan target %s on DVB SI until playback PIDs/program are selected",
+                    tuner_idx,
+                    target,
+                )
+                return
+            self._start_raw_ts_stream_locked(
+                tuner_idx=tuner_idx,
+                state=state,
+                channel_id=channel_id,
+                source_url=original_source_url,
+                target=target,
+                stream_target=stream_target,
+                ffmpeg_target=ffmpeg_target,
+            )
+            return
         source_url, temp_source_path = self._prepare_ffmpeg_input_source(source_url)
         missing_variants = getattr(channel, "ext", {}).get("hls_missing_variants") if channel else None
         if missing_variants:
@@ -2082,8 +2137,9 @@ class DiscoveryServer:
         rf = state.get("rf") or {}
         video_pid = int(rf.get("video_pid") or 0x41)
         audio_pid = int(rf.get("audio_pid") or 0x51)
+        playback_pids = {video_pid, audio_pid} | {int(pid) for pid in (rf.get("extra_pids") or ())}
         requested = self._literal_filter_pids(state.get("filter"))
-        return video_pid in requested or audio_pid in requested
+        return any(pid in requested for pid in playback_pids)
 
     def _filter_looks_specific(self, filter_value: object) -> bool:
         text = str(filter_value or "").strip().lower()
@@ -2102,6 +2158,7 @@ class DiscoveryServer:
             rf for rf in self._rf_channels
             if int(rf.get("video_pid") or 0) in requested
             or int(rf.get("audio_pid") or 0) in requested
+            or any(int(pid) in requested for pid in (rf.get("extra_pids") or ()))
         ]
         pmt_matches = [
             rf for rf in self._rf_channels
@@ -2271,6 +2328,11 @@ class DiscoveryServer:
         if psip_stop:
             psip_stop.set()
 
+        state["raw_stream"] = False
+        state["raw_stream_bps"] = 0
+        raw_resp = state.get("raw_response")
+        state["raw_response"] = None
+
         temp_source_path = state.get("temp_source_path")
         source_url = state.get("source_url")
         state["temp_source_path"] = None
@@ -2286,6 +2348,11 @@ class DiscoveryServer:
         state["stream_thread"] = None
         if stream_stop:
             stream_stop.set()
+        if raw_resp is not None:
+            try:
+                raw_resp.close()
+            except Exception:
+                pass
         log_file = state.get("log_file")
         state["log_file"] = None
         if not proc or proc.poll() is not None:
@@ -2349,6 +2416,692 @@ class DiscoveryServer:
         if not parsed.hostname or not parsed.port:
             return None
         return parsed.hostname, int(parsed.port)
+
+    def _should_hold_raw_ts_scan_psip(self, state: Dict) -> bool:
+        if self._program_requests_specific_program(state.get("program")):
+            return False
+        if not self._is_scan_like_tune(state.get("channel")):
+            return False
+        if self._filter_requests_playback_pids(state):
+            return False
+        return str(state.get("program") or "").strip() in ("", "none", "0")
+
+    def _should_use_raw_ts_passthrough(self, source_url: str) -> bool:
+        if not self.raw_ts_passthrough or not source_url:
+            return False
+        parsed = urllib.parse.urlparse(source_url)
+        scheme = parsed.scheme.lower()
+        if scheme not in ("http", "https", "file"):
+            return False
+        if parsed.path.lower().endswith((".m3u8", ".m3u")):
+            return False
+        return True
+
+    def _start_raw_ts_stream_locked(
+        self,
+        tuner_idx: int,
+        state: Dict,
+        channel_id: str,
+        source_url: str,
+        target: str,
+        stream_target: str,
+        ffmpeg_target: str,
+    ):
+        udp_addr = self._target_to_udp_addr(stream_target)
+        if not udp_addr:
+            logger.warning("Unsupported raw TS target %s", stream_target)
+            return
+        log_path = os.path.abspath(f"hdhr_ffmpeg_tuner{tuner_idx}.log")
+        log_file = _open_tuner_log(log_path)
+        log_file.write(
+            (
+                f"\n=== {time.strftime('%Y-%m-%d %H:%M:%S')} tuner{tuner_idx} RAW TS passthrough -> "
+                f"{stream_target} | source={source_url} ===\n"
+            ).encode("utf-8", errors="replace")
+        )
+        stream_stop = threading.Event()
+        rf = state.get("rf") or {}
+        target_tsid = int(rf.get("physical") or 0)
+        target_onid = int(rf.get("onid") or 0)
+        target_program = int(rf.get("program") or 0)
+        target_pmt_pid = int(rf.get("pmt_pid") or 0)
+        stream_thread = threading.Thread(
+            target=self._udp_bridge_from_raw_ts,
+            args=(
+                source_url,
+                udp_addr,
+                stream_target.lower().startswith("rtp://"),
+                stream_stop,
+                log_file,
+                tuner_idx,
+                target_tsid,
+                target_onid,
+                target_program,
+                target_pmt_pid,
+                rf,
+            ),
+            daemon=True,
+            name=f"hdhr-rawts-{tuner_idx}",
+        )
+        state["target"] = target
+        state["target_norm"] = ffmpeg_target
+        state["stream_rf_key"] = self._rf_stream_key(rf)
+        state["process"] = None
+        state["raw_stream"] = True
+        state["raw_response"] = None
+        state["startup_thread"] = None
+        state["log_file"] = log_file
+        state["stream_stop"] = stream_stop
+        state["stream_thread"] = stream_thread
+        state["source_url"] = source_url
+        state["temp_source_path"] = None
+        state["stream_announced"] = False
+        self._start_psip_sender_locked(state, stream_target)
+        stream_thread.start()
+        logger.info("Raw TS passthrough started for channel %s to %s (log: %s)", channel_id, target, log_path)
+
+    def _rewrite_si_section_tsid(
+        self,
+        pid: int,
+        section: bytes,
+        target_tsid: int,
+        target_onid: int = 0,
+        target_program: int = 0,
+        target_pmt_pid: int = 0,
+    ) -> bytes:
+        """Align single-program TSID/ONID/SID in live SI (PAT/PMT/NIT/SDT/EIT) with the virtual RF."""
+        if (target_tsid <= 0 and target_onid <= 0 and target_program <= 0) or len(section) < 12 or (section[1] & 0x80) == 0:
+            return section
+        if self._mpeg_crc32(section) != 0:
+            return section
+        table_id = section[0]
+        tsid_bytes = (target_tsid & 0xFFFF).to_bytes(2, "big") if target_tsid > 0 else b""
+        onid_bytes = (target_onid & 0xFFFF).to_bytes(2, "big") if target_onid > 0 else b""
+        prog_bytes = (target_program & 0xFFFF).to_bytes(2, "big") if target_program > 0 else b""
+        buf = bytearray(section[:-4])
+        changed = False
+        if pid == 0x0000 and table_id == 0x00 and len(buf) >= 8:
+            if tsid_bytes and buf[3:5] != tsid_bytes:
+                buf[3:5] = tsid_bytes
+                changed = True
+            if prog_bytes:
+                pos = 8
+                while pos + 4 <= len(buf):
+                    prog = (buf[pos] << 8) | buf[pos + 1]
+                    if prog != 0 and prog != target_program:
+                        buf[pos:pos + 2] = prog_bytes
+                        changed = True
+                    pos += 4
+        elif table_id == 0x02 and len(buf) >= 12 and (target_pmt_pid <= 0 or pid == target_pmt_pid):
+            if prog_bytes and buf[3:5] != prog_bytes:
+                buf[3:5] = prog_bytes
+                changed = True
+        elif pid == 0x0011 and table_id == 0x42 and len(buf) >= 11:
+            if tsid_bytes and buf[3:5] != tsid_bytes:
+                buf[3:5] = tsid_bytes
+                changed = True
+            if onid_bytes and buf[8:10] != onid_bytes:
+                buf[8:10] = onid_bytes
+                changed = True
+            if prog_bytes:
+                pos = 11
+                while pos + 5 <= len(buf):
+                    sid = (buf[pos] << 8) | buf[pos + 1]
+                    desc_len = ((buf[pos + 3] & 0x0F) << 8) | buf[pos + 4]
+                    if sid == 1 and target_program != 1:
+                        buf[pos:pos + 2] = prog_bytes
+                        changed = True
+                    pos += 5 + desc_len
+        elif pid == 0x0012 and (table_id == 0x4E or 0x50 <= table_id <= 0x5F) and len(buf) >= 14:
+            if prog_bytes and buf[3:5] != prog_bytes:
+                buf[3:5] = prog_bytes
+                changed = True
+            if tsid_bytes and buf[8:10] != tsid_bytes:
+                buf[8:10] = tsid_bytes
+                changed = True
+            if onid_bytes and buf[10:12] != onid_bytes:
+                buf[10:12] = onid_bytes
+                changed = True
+        elif pid == 0x0010 and table_id == 0x40 and len(buf) >= 12:
+            net_dlen = ((buf[8] & 0x0F) << 8) | buf[9]
+            loop_len_pos = 10 + net_dlen
+            if loop_len_pos + 2 <= len(buf):
+                ts_loop_len = ((buf[loop_len_pos] & 0x0F) << 8) | buf[loop_len_pos + 1]
+                pos = loop_len_pos + 2
+                loop_end = min(len(buf), pos + ts_loop_len)
+                while pos + 6 <= loop_end:
+                    if tsid_bytes and buf[pos:pos + 2] == b"\x00\x01" and target_tsid != 1:
+                        buf[pos:pos + 2] = tsid_bytes
+                        changed = True
+                    if onid_bytes and buf[pos + 2:pos + 4] == b"\x00\x01" and target_onid != 1:
+                        buf[pos + 2:pos + 4] = onid_bytes
+                        changed = True
+                    ts_dlen = ((buf[pos + 4] & 0x0F) << 8) | buf[pos + 5]
+                    dpos = pos + 6
+                    dend = min(loop_end, dpos + ts_dlen)
+                    while prog_bytes and dpos + 2 <= dend:
+                        dtag = buf[dpos]
+                        dlen = buf[dpos + 1]
+                        ddata = dpos + 2
+                        dnext = min(dend, ddata + dlen)
+                        if dtag == 0x41:
+                            spos = ddata
+                            while spos + 3 <= dnext:
+                                if buf[spos:spos + 2] == b"\x00\x01" and target_program != 1:
+                                    buf[spos:spos + 2] = prog_bytes
+                                    changed = True
+                                spos += 3
+                        elif dtag == 0x83:
+                            spos = ddata
+                            while spos + 4 <= dnext:
+                                if buf[spos:spos + 2] == b"\x00\x01" and target_program != 1:
+                                    buf[spos:spos + 2] = prog_bytes
+                                    changed = True
+                                spos += 4
+                        dpos = dnext
+                    pos += 6 + ts_dlen
+        if not changed:
+            return section
+        raw = bytes(buf)
+        return raw + self._mpeg_crc32(raw).to_bytes(4, "big")
+
+    def _make_si_tsid_rewriter(
+        self,
+        target_tsid: int,
+        target_onid: int = 0,
+        target_program: int = 0,
+        target_pmt_pid: int = 0,
+        rewrite_dsmcc_mheg: bool = True,
+    ):
+        sec_bufs: Dict[int, bytearray] = {pid: bytearray() for pid in (0x0000, 0x0010, 0x0011, 0x0012)}
+        if 0x0020 <= target_pmt_pid <= 0x1FFE:
+            sec_bufs[target_pmt_pid] = bytearray()
+        cc_map: Dict[int, int] = {}
+        dsmcc_rewriters: Dict[int, DsmccMhegInputRegisterRewriter] = {}
+        active_pmt_pid = target_pmt_pid
+
+        def process_packet(pkt: bytes) -> List[bytes]:
+            if (not rewrite_dsmcc_mheg and target_tsid <= 0 and target_onid <= 0 and target_program <= 0) or len(pkt) != TS_PACKET_SIZE or pkt[0] != 0x47:
+                return [pkt]
+            pid = ((pkt[1] & 0x1F) << 8) | pkt[2]
+            if pid not in sec_bufs:
+                return [pkt]
+            cc_map.setdefault(pid, pkt[3] & 0x0F)
+            afc = (pkt[3] >> 4) & 3
+            if afc in (0, 2):
+                return []
+            off = 4 + (1 + pkt[4] if afc == 3 else 0)
+            if off >= TS_PACKET_SIZE:
+                return []
+            pay = pkt[off:]
+            buf = sec_bufs[pid]
+            pusi = bool(pkt[1] & 0x40)
+            if pusi:
+                if not pay:
+                    buf.clear()
+                    return []
+                ptr = pay[0]
+                cont_end = 1 + ptr
+                if cont_end > len(pay):
+                    buf.clear()
+                    return []
+                out: List[bytes] = []
+                if ptr > 0 and buf:
+                    buf.extend(pay[1:cont_end])
+                    out.extend(drain_sections(pid, buf))
+                buf.clear()
+                buf.extend(pay[cont_end:])
+                out.extend(drain_sections(pid, buf))
+                return out
+            if not buf:
+                return []
+            buf.extend(pay)
+            return drain_sections(pid, buf)
+
+        def drain_sections(pid: int, buf: bytearray) -> List[bytes]:
+            nonlocal active_pmt_pid
+            out: List[bytes] = []
+            cc = cc_map.get(pid, 0)
+            while len(buf) >= 3:
+                if buf[0] == 0xFF:
+                    buf.clear()
+                    break
+                sec_len = ((buf[1] & 0x0F) << 8) | buf[2]
+                total = 3 + sec_len
+                if sec_len > 4093:
+                    buf.clear()
+                    break
+                if len(buf) < total:
+                    break
+                section = bytes(buf[:total])
+                del buf[:total]
+                if pid in dsmcc_rewriters:
+                    for rewritten_dsmcc in dsmcc_rewriters[pid].process_section(section):
+                        pkts, cc = self._packetize_psi_section(pid, rewritten_dsmcc, cc)
+                        out.extend(pkts)
+                    continue
+                if pid == 0x0000 and section[0] == 0x00 and (target_program > 0 or rewrite_dsmcc_mheg) and len(section) >= 12:
+                    pos = 8
+                    end = len(section) - 4
+                    while pos + 4 <= end:
+                        prog = (section[pos] << 8) | section[pos + 1]
+                        pmt_cand = ((section[pos + 2] & 0x1F) << 8) | section[pos + 3]
+                        if prog != 0 and 0x0020 <= pmt_cand <= 0x1FFE:
+                            active_pmt_pid = pmt_cand
+                            sec_bufs.setdefault(pmt_cand, bytearray())
+                            break
+                        pos += 4
+                elif section[0] == 0x02 and rewrite_dsmcc_mheg and len(section) >= 16 and (active_pmt_pid <= 0 or pid == active_pmt_pid):
+                    prog_info_len = ((section[10] & 0x0F) << 8) | section[11]
+                    es_pos = 12 + prog_info_len
+                    es_end = len(section) - 4
+                    while es_pos + 5 <= es_end:
+                        st = section[es_pos]
+                        es_pid = ((section[es_pos + 1] & 0x1F) << 8) | section[es_pos + 2]
+                        es_info_len = ((section[es_pos + 3] & 0x0F) << 8) | section[es_pos + 4]
+                        if st == 0x0B and 0x0020 <= es_pid <= 0x1FFE and es_pid not in dsmcc_rewriters:
+                            sec_bufs.setdefault(es_pid, bytearray())
+                            dsmcc_rewriters[es_pid] = DsmccMhegInputRegisterRewriter(crc32_fn=self._mpeg_crc32)
+                        es_pos += 5 + es_info_len
+                rewritten = self._rewrite_si_section_tsid(
+                    pid,
+                    section,
+                    target_tsid,
+                    target_onid=target_onid,
+                    target_program=target_program,
+                    target_pmt_pid=active_pmt_pid,
+                )
+                pkts, cc = self._packetize_psi_section(pid, rewritten, cc)
+                out.extend(pkts)
+            cc_map[pid] = cc
+            return out
+
+        return process_packet
+
+    def _udp_bridge_from_raw_ts(
+        self,
+        source_url: str,
+        addr: Tuple[str, int],
+        use_rtp: bool,
+        stop_event: threading.Event,
+        log_file,
+        tuner_idx: int,
+        target_tsid: int = 0,
+        target_onid: int = 0,
+        target_program: int = 0,
+        target_pmt_pid: int = 0,
+        rf: Optional[Dict] = None,
+    ):
+        bytes_sent = 0
+        started_at = time.monotonic()
+        sock = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
+        resp = None
+        datagram_size = TS_PACKET_SIZE * 7
+        datagram_queue: "queue.Queue[Optional[bytes]]" = queue.Queue(maxsize=2048)
+        reader_stop = threading.Event()
+        rate_lock = threading.Lock()
+        rate_state = {
+            "bps": 5_000_000.0,
+            "first_packet_at": 0.0,
+            "initialized": False,
+        }
+        rtp_seed = f"rawts:{tuner_idx}:{time.time():.6f}:{id(stop_event)}".encode("ascii", errors="ignore")
+        rtp_sequence = zlib.crc32(rtp_seed) & 0xFFFF
+        rtp_timestamp = int(time.time() * 90000) & 0xFFFFFFFF
+        rtp_ssrc = zlib.crc32(b"RAWTS" + rtp_seed) & 0xFFFFFFFF
+
+        def emit_datagram(payload: bytes, datagram_ticks: int) -> bool:
+            nonlocal bytes_sent, rtp_sequence, rtp_timestamp
+            if not payload:
+                return True
+            try:
+                self._notify_stream_bytes(tuner_idx)
+                datagram = (
+                    self._wrap_rtp_mpegts(payload, rtp_sequence, rtp_timestamp, rtp_ssrc)
+                    if use_rtp
+                    else payload
+                )
+                sock.sendto(datagram, addr)
+                bytes_sent += len(datagram)
+                if use_rtp:
+                    rtp_sequence = (rtp_sequence + 1) & 0xFFFF
+                    rtp_timestamp = (rtp_timestamp + max(1, datagram_ticks)) & 0xFFFFFFFF
+                return True
+            except OSError as exc:
+                if not _is_ignorable_udp_error(exc):
+                    logger.warning("Raw TS UDP send failed for tuner%s to %s:%s: %s", tuner_idx, addr[0], addr[1], exc)
+                    return False
+                return True
+
+        def enqueue_block(block: bytes) -> bool:
+            while not stop_event.is_set() and not reader_stop.is_set():
+                try:
+                    datagram_queue.put(block, timeout=0.1)
+                    return True
+                except queue.Full:
+                    continue
+            return False
+
+        def reader(http_resp):
+            ts_buf = bytearray()
+            out_buf = bytearray()
+            collector = TsPsiCollector()
+            psi_logged = False
+            rewrite_si = self._make_si_tsid_rewriter(
+                target_tsid,
+                target_onid=target_onid,
+                target_program=target_program,
+                target_pmt_pid=target_pmt_pid,
+            )
+            eit_carousel = (
+                DvbEitCarousel(self.eit_service, rf, crc32_fn=self._mpeg_crc32)
+                if (self.frequency_plan.is_dvbt and self.dvb_eit_enabled and self.eit_service is not None and rf)
+                else None
+            )
+            read_fn = http_resp.read1 if hasattr(http_resp, "read1") else http_resp.read
+            chunk_size = TS_PACKET_SIZE * 21
+            win_started = time.monotonic()
+            win_bytes = 0
+            try:
+                while not stop_event.is_set() and not reader_stop.is_set():
+                    chunk = read_fn(chunk_size)
+                    if not chunk:
+                        break
+                    ts_buf.extend(chunk)
+                    now_r = time.monotonic()
+                    pkt_count = 0
+                    eit_active = bool(eit_carousel and eit_carousel.active)
+                    for pkt in iter_ts_packets(ts_buf):
+                        pkt_count += 1
+                        if not psi_logged:
+                            collector.feed_packet(pkt)
+                            if collector.programs:
+                                psi_logged = True
+                                summary = []
+                                for prog, info in sorted(collector.programs.items()):
+                                    dsmcc = [s["pid"] for s in info.get("streams", []) if s.get("category") == "dsmcc"]
+                                    summary.append(
+                                        f"prog={prog}(pmt={info.get('pmt_pid')},v={info.get('video_pid')},"
+                                        f"a={info.get('audio_pid')},extra={info.get('extra_pids')},dsmcc={dsmcc})"
+                                    )
+                                msg = f"Raw TS PSI detected for tuner{tuner_idx}: " + "; ".join(summary) + "\n"
+                                try:
+                                    log_file.write(msg.encode("utf-8", errors="replace"))
+                                except Exception:
+                                    pass
+                                logger.info(msg.strip())
+                        if eit_active and (((pkt[1] & 0x1F) << 8) | pkt[2]) == DVB_EIT_PID:
+                            continue
+                        for out_pkt in rewrite_si(pkt):
+                            out_buf.extend(out_pkt)
+                        while len(out_buf) >= datagram_size:
+                            block = bytes(out_buf[:datagram_size])
+                            del out_buf[:datagram_size]
+                            if not enqueue_block(block):
+                                return
+                    if eit_carousel is not None:
+                        for eit_pkt in eit_carousel.pop_due_packets(now_r):
+                            out_buf.extend(eit_pkt)
+                        while len(out_buf) >= datagram_size:
+                            block = bytes(out_buf[:datagram_size])
+                            del out_buf[:datagram_size]
+                            if not enqueue_block(block):
+                                return
+                    if pkt_count:
+                        win_bytes += pkt_count * TS_PACKET_SIZE
+                        with rate_lock:
+                            if not rate_state["first_packet_at"]:
+                                rate_state["first_packet_at"] = now_r
+                                win_started = now_r
+                        win_dt = now_r - win_started
+                        if win_dt >= 0.25 and win_bytes >= datagram_size * 4:
+                            inst_bps = max(500_000.0, min(28_000_000.0, (win_bytes * 8.0) / win_dt))
+                            with rate_lock:
+                                if not rate_state["initialized"]:
+                                    rate_state["bps"] = inst_bps
+                                    rate_state["initialized"] = True
+                                else:
+                                    rate_state["bps"] = 0.75 * rate_state["bps"] + 0.25 * inst_bps
+                            win_started = now_r
+                            win_bytes = 0
+                if out_buf and not stop_event.is_set() and not reader_stop.is_set():
+                    pad_count = (datagram_size - len(out_buf)) // TS_PACKET_SIZE
+                    null_pkt = b"\x47\x1F\xFF\x10" + (b"\xFF" * 184)
+                    out_buf.extend(null_pkt * max(0, pad_count))
+                    enqueue_block(bytes(out_buf[:datagram_size]))
+                    out_buf.clear()
+            except Exception as exc:
+                if not stop_event.is_set() and not reader_stop.is_set():
+                    logger.warning("Raw TS passthrough read error for tuner%s (%s): %s", tuner_idx, safe_url_origin(source_url), type(exc).__name__)
+                    try:
+                        log_file.write(f"Raw TS read error: {type(exc).__name__}\n".encode("utf-8", errors="replace"))
+                    except Exception:
+                        pass
+            finally:
+                try:
+                    datagram_queue.put(None, timeout=0.2)
+                except queue.Full:
+                    pass
+
+        reader_thread = None
+        _set_timer_resolution(True)
+        try:
+            sock.setsockopt(socket.SOL_SOCKET, socket.SO_SNDBUF, 1024 * 1024)
+            if hasattr(socket, "SIO_UDP_CONNRESET"):
+                try:
+                    sock.ioctl(socket.SIO_UDP_CONNRESET, False)
+                except OSError:
+                    pass
+            resp = open_http_url(
+                source_url,
+                headers={
+                    "User-Agent": "VLC/3.0.20 LibVLC/3.0.20",
+                    "Accept": "*/*",
+                },
+                timeout=15,
+                urlopen_fn=urllib.request.urlopen,
+            )
+            with self._state_lock:
+                state = self._tuner_state.get(tuner_idx)
+                if stop_event.is_set() or not state or not state.get("raw_stream"):
+                    try:
+                        resp.close()
+                    except Exception:
+                        pass
+                    return
+                state["raw_response"] = resp
+                state["raw_stream_bps"] = 0
+
+            reader_thread = threading.Thread(
+                target=reader,
+                args=(resp,),
+                daemon=True,
+                name=f"hdhr-rawts-reader-{tuner_idx}",
+            )
+            reader_thread.start()
+
+            prebuffered: List[bytes] = []
+            input_finished = False
+            max_wait_total = started_at + (1.10 if use_rtp else 0.15)
+            post_first_hold = 0.35 if use_rtp else 0.05
+            target_prebuf_packets = 140 if use_rtp else 4
+            while not stop_event.is_set():
+                with rate_lock:
+                    first_at = rate_state["first_packet_at"]
+                now_p = time.monotonic()
+                if len(prebuffered) >= target_prebuf_packets:
+                    break
+                if first_at and now_p >= min(max_wait_total, first_at + post_first_hold):
+                    break
+                if now_p >= max_wait_total and prebuffered:
+                    break
+                try:
+                    block = datagram_queue.get(timeout=0.02)
+                except queue.Empty:
+                    continue
+                if block is None:
+                    input_finished = True
+                    break
+                prebuffered.append(block)
+
+            next_send = time.perf_counter()
+            last_status_bps = 0
+            while not stop_event.is_set():
+                if prebuffered:
+                    block = prebuffered.pop(0)
+                elif input_finished:
+                    break
+                else:
+                    try:
+                        block = datagram_queue.get(timeout=0.1)
+                    except queue.Empty:
+                        next_send = time.perf_counter()
+                        continue
+                    if block is None:
+                        input_finished = True
+                        break
+
+                with rate_lock:
+                    est_bps = rate_state["bps"]
+                if use_rtp:
+                    target_depth = max(24, min(400, int((est_bps * 0.35) / (datagram_size * 8))))
+                    depth_err = (datagram_queue.qsize() + len(prebuffered)) - target_depth
+                    adj = max(0.85, min(1.25, 1.0 + depth_err / max(target_depth * 2.5, 1.0)))
+                    pace_bps = max(500_000.0, min(30_000_000.0, est_bps * adj))
+                    datagram_seconds = (datagram_size * 8) / pace_bps
+                    now_c = time.perf_counter()
+                    if next_send > now_c:
+                        delay = next_send - now_c
+                        if delay > 0.002:
+                            time.sleep(delay - 0.001)
+                        while time.perf_counter() < next_send and not stop_event.is_set():
+                            time.sleep(0)
+                    next_send = max(next_send + datagram_seconds, time.perf_counter() - 0.05)
+                else:
+                    pace_bps = max(500_000.0, est_bps)
+                    datagram_seconds = (datagram_size * 8) / pace_bps
+
+                rounded_bps = int(round(est_bps))
+                if abs(rounded_bps - last_status_bps) >= 250_000:
+                    last_status_bps = rounded_bps
+                    with self._state_lock:
+                        st = self._tuner_state.get(tuner_idx)
+                        if st and st.get("raw_stream"):
+                            st["raw_stream_bps"] = rounded_bps
+                            self._refresh_tuner_status(tuner_idx)
+
+                ticks = max(1, int(round(datagram_seconds * 90000)))
+                if not emit_datagram(block, ticks):
+                    return
+        except Exception as exc:
+            if not stop_event.is_set():
+                logger.warning("Raw TS passthrough error for tuner%s (%s): %s", tuner_idx, safe_url_origin(source_url), type(exc).__name__)
+                try:
+                    log_file.write(f"Raw TS passthrough error: {type(exc).__name__}\n".encode("utf-8", errors="replace"))
+                except Exception:
+                    pass
+        finally:
+            reader_stop.set()
+            _set_timer_resolution(False)
+            if resp is not None:
+                try:
+                    resp.close()
+                except Exception:
+                    pass
+            if reader_thread is not None:
+                reader_thread.join(timeout=1.0)
+            sock.close()
+            elapsed = max(time.monotonic() - started_at, 0.001)
+            msg = f"Raw TS UDP bridge stopped for tuner{tuner_idx}: {bytes_sent} bytes in {elapsed:.1f}s\n"
+            try:
+                log_file.write(msg.encode("utf-8", errors="replace"))
+            except Exception:
+                pass
+            logger.info("Raw TS UDP bridge stopped for tuner%s after %.1fs (%d bytes)", tuner_idx, elapsed, bytes_sent)
+            self._handle_raw_stream_exit(tuner_idx, resp, stop_event, bytes_sent, elapsed)
+
+    def _compute_restart_backoff_locked(self, tuner_idx: int, state: Dict, bytes_sent: int, elapsed: float) -> Tuple[Optional[str], float]:
+        now = time.monotonic()
+        window_started = float(state.get("stream_restart_window_started_at") or 0.0)
+        if not window_started or now - window_started > 60:
+            state["stream_restart_window_started_at"] = now
+            state["stream_restart_failures"] = 0
+
+        if bytes_sent >= 1024 * 1024 and elapsed >= 8.0:
+            state["stream_restart_failures"] = 0
+            return state.get("target"), 0.35
+
+        failures = int(state.get("stream_restart_failures") or 0) + 1
+        state["stream_restart_failures"] = failures
+        if failures > 3:
+            logger.warning(
+                "Not restarting tuner%s stream after %d short failures in %.1fs",
+                tuner_idx,
+                failures,
+                now - float(state.get("stream_restart_window_started_at") or now),
+            )
+            return None, 0.0
+        return state.get("target"), min(2.0, 0.35 * failures)
+
+    def _handle_raw_stream_exit(
+        self,
+        tuner_idx: int,
+        resp,
+        stop_event: threading.Event,
+        bytes_sent: int,
+        elapsed: float,
+    ):
+        restart_target = None
+        restart_delay = 0.0
+        with self._state_lock:
+            state = self._tuner_state.get(tuner_idx)
+            if not state or not state.get("raw_stream"):
+                return
+            if resp is not None and state.get("raw_response") not in (None, resp):
+                return
+            if state.get("raw_response") is resp:
+                state["raw_response"] = None
+            if stop_event.is_set() or str(state.get("target") or "").lower() == "none":
+                return
+
+            log_file = state.get("log_file")
+            state["raw_stream"] = False
+            state["raw_stream_bps"] = 0
+            state["log_file"] = None
+            state["stream_stop"] = None
+            state["stream_thread"] = None
+            state["source_url"] = None
+            state["stream_announced"] = False
+            if log_file:
+                try:
+                    log_file.close()
+                except Exception:
+                    pass
+            restart_target, restart_delay = self._compute_restart_backoff_locked(
+                tuner_idx, state, bytes_sent, elapsed
+            )
+
+        if not restart_target:
+            return
+
+        logger.warning(
+            "Restarting tuner%s raw TS stream for active WMC target %s (%.1fs, %d bytes)",
+            tuner_idx,
+            restart_target,
+            elapsed,
+            bytes_sent,
+        )
+        if restart_delay > 0:
+            time.sleep(restart_delay)
+        with self._state_lock:
+            state = self._tuner_state.get(tuner_idx)
+            if not state:
+                return
+            if str(state.get("target") or "").lower() != str(restart_target).lower():
+                return
+            if state.get("process") is not None or state.get("raw_stream"):
+                return
+            self._set_tuner_target_locked(tuner_idx, restart_target)
 
     def _udp_bridge_from_ffmpeg(
         self,
@@ -2634,29 +3387,9 @@ class DiscoveryServer:
                 except OSError:
                     pass
 
-            now = time.monotonic()
-            window_started = float(state.get("stream_restart_window_started_at") or 0.0)
-            if not window_started or now - window_started > 60:
-                state["stream_restart_window_started_at"] = now
-                state["stream_restart_failures"] = 0
-
-            if bytes_sent >= 1024 * 1024 and elapsed >= 8.0:
-                state["stream_restart_failures"] = 0
-                restart_delay = 0.35
-            else:
-                failures = int(state.get("stream_restart_failures") or 0) + 1
-                state["stream_restart_failures"] = failures
-                if failures > 3:
-                    logger.warning(
-                        "Not restarting tuner%s stream after %d short failures in %.1fs",
-                        tuner_idx,
-                        failures,
-                        now - float(state.get("stream_restart_window_started_at") or now),
-                    )
-                    return
-                restart_delay = min(2.0, 0.35 * failures)
-
-            restart_target = target
+            restart_target, restart_delay = self._compute_restart_backoff_locked(
+                tuner_idx, state, bytes_sent, elapsed
+            )
 
         if not restart_target:
             return
@@ -2685,6 +3418,10 @@ class DiscoveryServer:
             state = self._tuner_state.get(tuner_idx)
             if not state or state.get("stream_announced"):
                 return
+            if state.get("raw_stream"):
+                # Stop synthetic PAT/PMT/SDT so live raw TS tables (and DSM-CC PIDs)
+                # never compete with proxy-generated sections.
+                self._stop_psip_sender_locked(state)
             state["stream_announced"] = True
             state["stream_restart_failures"] = 0
             state["stream_restart_window_started_at"] = 0.0
@@ -2792,18 +3529,58 @@ class DiscoveryServer:
         return sections
 
     def _build_dvb_si_sections(self, rf: Dict) -> List[Tuple[int, bytes]]:
-        """Build minimal DVB-T SI (PAT/PMT/SDT) for one virtual RF.
+        """Build minimal DVB-T SI (PAT/NIT/PMT/SDT) for one virtual RF.
 
         ATSC uses MGT/TVCT for channel discovery; DVB-T clients discover
-        services from the PAT/PMT and the SDT (PID 0x11).
+        services from the PAT/PMT, NIT (PID 0x10, including LCN), and SDT (PID 0x11).
         """
         rf_group = self._rf_group_for_physical(rf)
-        sections = [(0x0000, self._make_pat_section(rf_group))]
+        sections = [
+            (0x0000, self._make_pat_section(rf_group)),
+            (0x0010, self._make_dvb_nit_section(rf_group)),
+        ]
         for item in rf_group:
             sections.append((int(item.get("pmt_pid") or 0x31), self._make_pmt_section(item)))
         for sdt_section in self._make_dvb_sdt_sections(rf_group):
             sections.append((0x0011, sdt_section))
         return sections
+
+    def _make_dvb_nit_section(self, rf_group: List[Dict]) -> bytes:
+        first = rf_group[0] if rf_group else {}
+        transport_stream_id = int(first.get("physical") or 1) & 0xFFFF
+        original_network_id = int(first.get("onid") or 0x0001) & 0xFFFF
+        network_id = 0x0001
+        service_list_entries = bytearray()
+        lcn_entries = bytearray()
+        for item in rf_group:
+            service_id = int(item.get("program") or ATSC_PROGRAM_NUMBER) & 0xFFFF
+            lcn = int(item.get("major") or item.get("physical") or 1) & 0x3FF
+            service_list_entries.extend(service_id.to_bytes(2, "big") + bytes([0x01]))
+            lcn_entries.extend(service_id.to_bytes(2, "big") + ((0xFC00) | lcn).to_bytes(2, "big"))
+        freq_10hz = max(0, int(first.get("frequency") or self.frequency_plan.start_frequency) // 10)
+        bw_code = 0 if self.frequency_plan.bandwidth_hz >= 8000000 else (1 if self.frequency_plan.bandwidth_hz >= 7000000 else 2)
+        terrestrial_desc = (
+            bytes([0x5A, 11])
+            + freq_10hz.to_bytes(4, "big")
+            + bytes([((bw_code & 0x07) << 5) | 0x1F, 0x81, 0x0A, 0xFF, 0xFF, 0xFF, 0xFF])
+        )
+        service_list_desc = bytes([0x41, len(service_list_entries)]) + bytes(service_list_entries)
+        lcn_desc = bytes([0x83, len(lcn_entries)]) + bytes(lcn_entries)
+        ts_descriptors = terrestrial_desc + service_list_desc + lcn_desc
+        ts_entry = (
+            transport_stream_id.to_bytes(2, "big")
+            + original_network_id.to_bytes(2, "big")
+            + (0xF000 | len(ts_descriptors)).to_bytes(2, "big")
+            + ts_descriptors
+        )
+        body = (
+            network_id.to_bytes(2, "big")
+            + bytes([0xC1, 0x00, 0x00])
+            + (0xF000).to_bytes(2, "big")
+            + (0xF000 | len(ts_entry)).to_bytes(2, "big")
+            + ts_entry
+        )
+        return self._make_psip_section(0x40, body)
 
     def _make_dvb_sdt_sections(self, rf_group: List[Dict]) -> List[bytes]:
         entries = [self._make_dvb_sdt_service(rf) for rf in rf_group] or [b""]
@@ -2827,9 +3604,23 @@ class DiscoveryServer:
             for number, chunk in enumerate(chunks)
         ]
 
+    @staticmethod
+    def _encode_dvb_text(text: str, max_bytes: int = 240) -> bytes:
+        """Encode DVB SI text per ETSI EN 300 468 (UTF-16-BE with 0x11 prefix for non-ASCII)."""
+        if all(ord(ch) < 0x80 for ch in text):
+            return text.encode("ascii")[:max_bytes]
+        out = bytearray([0x11])
+        for ch in text:
+            encoded = ch.encode("utf-16-be")
+            if len(out) + len(encoded) > max_bytes:
+                break
+            out.extend(encoded)
+        return bytes(out)
+
     def _make_dvb_sdt_service(self, rf: Dict) -> bytes:
         service_id = int(rf.get("program") or ATSC_PROGRAM_NUMBER) & 0xFFFF
-        name = self._safe_channel_name(rf.get("name") or "VirtualHD")[:32].encode("utf-8")[:255]
+        clean_name = self._safe_channel_name(rf.get("name") or "VirtualHD")[:32]
+        name = self._encode_dvb_text(clean_name)
         provider = b"HDHRProxy"
         service_descriptor = (
             bytes([0x48, 3 + len(provider) + len(name), 0x01, len(provider)])
@@ -2853,10 +3644,11 @@ class DiscoveryServer:
     ) -> bytes:
         first = rf_group[0] if rf_group else {}
         transport_stream_id = int(first.get("physical") or 1) & 0xFFFF
+        original_network_id = int(first.get("onid") or 0x0001) & 0xFFFF
         body = (
             transport_stream_id.to_bytes(2, "big")
             + bytes([0xC1, section_number & 0xFF, last_section_number & 0xFF])
-            + (0x0001).to_bytes(2, "big")  # original_network_id
+            + original_network_id.to_bytes(2, "big")  # original_network_id
             + bytes([0xFF])  # reserved_future_use
             + b"".join(entries)
         )
@@ -2874,7 +3666,7 @@ class DiscoveryServer:
             continuity_by_pid[pid] = continuity
             packets.extend(section_packets)
         null_continuity = continuity_by_pid.get(0x1FFF, 0)
-        for _ in range(8):
+        while len(packets) < 14 or len(packets) % 7 != 0:
             packets.append(bytes([0x47, 0x1F, 0xFF, 0x10 | (null_continuity & 0x0F)]) + (b"\xFF" * 184))
             null_continuity = (null_continuity + 1) & 0x0F
         continuity_by_pid[0x1FFF] = null_continuity
@@ -2906,6 +3698,9 @@ class DiscoveryServer:
             bytes([video_stream_type]) + (0xE000 | video_pid).to_bytes(2, "big") + (0xF000).to_bytes(2, "big")
             + bytes([0x81]) + (0xE000 | audio_pid).to_bytes(2, "big") + (0xF000).to_bytes(2, "big")
         )
+        for extra_pid in rf.get("extra_pids") or ():
+            pid_val = int(extra_pid) & 0x1FFF
+            streams += bytes([0x0B]) + (0xE000 | pid_val).to_bytes(2, "big") + (0xF000).to_bytes(2, "big")
         body = (
             program.to_bytes(2, "big")
             + bytes([0xC1, 0x00, 0x00])

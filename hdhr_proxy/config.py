@@ -18,6 +18,8 @@ DEFAULT_CONFIG = {
     "dvb_last_channel": 69,
     "dvb_bandwidth": 8,
     "dvb_start_frequency": 474000000,
+    "dvb_eit_enabled": False,
+    "dvb_eit_refresh_seconds": 3600,
     "http_port": 5004,
     "listen_ip": "0.0.0.0",
     "m3u_url": None,
@@ -39,6 +41,8 @@ DEFAULT_CONFIG = {
     "max_physical_channel": 59,
     "ffmpeg_path": "ffmpeg",
     "ffmpeg_enabled": True,
+    "raw_ts_passthrough": False,
+    "probe_ts_on_startup": False,
     "ffmpeg_output_codec": "mpeg2video",
     "ffmpeg_audio_codec": "ac3",
     "ffmpeg_bitrate": "8000k",
@@ -64,6 +68,7 @@ _INT_SETTINGS = {
     "dvb_last_channel": (1, 999),
     "dvb_bandwidth": (6, 8),
     "dvb_start_frequency": (100000000, 1000000000),
+    "dvb_eit_refresh_seconds": (60, 86400),
 }
 _OPTIONAL_INT_SETTINGS = {
     "programs_per_physical": (1, 252),
@@ -78,6 +83,9 @@ _BOOL_SETTINGS = (
     "include_unmatched_channels",
     "force_vista_mode",
     "ffmpeg_enabled",
+    "raw_ts_passthrough",
+    "probe_ts_on_startup",
+    "dvb_eit_enabled",
 )
 
 

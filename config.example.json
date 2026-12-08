@@ -22,5 +22,9 @@
   "ffmpeg_audio_codec": "ac3",
   "ffmpeg_bitrate": "8000k",
   "lineup_source": "Antenna",
-  "channel_mapping": {}
+  "channel_mapping": {},
+  "raw_ts_passthrough": false,
+  "probe_ts_on_startup": false,
+  "dvb_eit_enabled": false,
+  "dvb_eit_refresh_seconds": 3600
 }

@@ -31,6 +31,8 @@ from hdhr_proxy.tuner_types import DVBT, normalize_tuner_type
 from hdhr_proxy.m3u_parser import M3UParser, build_lineup
 from hdhr_proxy.discovery import DiscoveryServer, normalize_device_id
 from hdhr_proxy.http_server import HDHRHTTPServer
+from hdhr_proxy.ts_probe import probe_lineup_mpegts
+from hdhr_proxy.dvb_eit import DvbEitService
 from hdhr_proxy.parent_watchdog import install_parent_watchdog
 from hdhr_proxy.guide_match import (
     GUIDE_MATCH_CSV_PATH,
@@ -469,7 +471,21 @@ def run_proxy(cfg: Config):
         stable_device_id=cfg.device_id,
     )
     logger.info("Stable layout patch V1 active; source entry point: %s", os.path.abspath(__file__))
-    xmltv_data = load_xmltv(cfg.xmltv_file, cfg.xmltv_url, channel_map)
+    if cfg.probe_ts_on_startup:
+        probed_count = probe_lineup_mpegts(lineup, channel_map)
+        logger.info("TS PSI startup probe updated %s/%s lineup channels", probed_count, len(lineup))
+    xmltv_data = None
+    if cfg.xmltv_file or cfg.xmltv_url:
+        try:
+            xmltv_data = load_xmltv(cfg.xmltv_file, cfg.xmltv_url, channel_map)
+        except Exception as exc:
+            if (not cfg.dvb_eit_enabled or normalize_tuner_type(cfg.tuner_type) != DVBT
+                    or cfg.write_mxf or cfg.import_mxf or cfg.write_auto_match_mxf or cfg.import_auto_match_mxf):
+                raise
+            logger.warning(
+                "Initial XMLTV load failed (%s); continuing startup and retrying in background for DVB-T EIT.",
+                type(exc).__name__,
+            )
     xmltv_is_fresh = True
     if xmltv_data:
         latest_end = latest_programme_end(xmltv_data.filtered_xml)
@@ -612,6 +628,18 @@ def run_proxy(cfg: Config):
     def get_lineup():
         return lineup
 
+    dvb_eit_enabled = bool(getattr(cfg, "dvb_eit_enabled", False))
+    eit_service = None
+    if dvb_eit_enabled and normalize_tuner_type(cfg.tuner_type) == DVBT and (xmltv_data or cfg.xmltv_url or cfg.xmltv_file):
+        eit_service = DvbEitService(
+            lineup=lineup,
+            channel_map=channel_map,
+            xmltv_data=xmltv_data,
+            xmltv_file=cfg.xmltv_file,
+            xmltv_url=cfg.xmltv_url,
+            refresh_interval_seconds=int(getattr(cfg, "dvb_eit_refresh_seconds", 3600)),
+        )
+
     discovery = DiscoveryServer(
         device_id=cfg.device_id,
         base_url=base_url,
@@ -626,6 +654,7 @@ def run_proxy(cfg: Config):
         lineup=lineup,
         ffmpeg_path=cfg.ffmpeg_path,
         ffmpeg_enabled=cfg.ffmpeg_enabled,
+        raw_ts_passthrough=bool(getattr(cfg, "raw_ts_passthrough", False)),
         output_codec=cfg.ffmpeg_output_codec,
         audio_codec=cfg.ffmpeg_audio_codec,
         bitrate=cfg.ffmpeg_bitrate,
@@ -640,6 +669,8 @@ def run_proxy(cfg: Config):
         dvb_bandwidth=cfg.dvb_bandwidth,
         dvb_start_frequency=cfg.dvb_start_frequency,
         max_physical_channel=cfg.get("max_physical_channel", 59),
+        eit_service=eit_service,
+        dvb_eit_enabled=dvb_eit_enabled,
     )
     discovery.start()
 
@@ -786,6 +817,8 @@ Examples:
     parser.add_argument("--dvb-last-channel", type=int, default=None, help="Last DVB-T physical channel (default: 69)")
     parser.add_argument("--dvb-bandwidth", type=int, default=None, help="DVB-T channel bandwidth in MHz: 6, 7 or 8 (default: 8)")
     parser.add_argument("--dvb-start-frequency", type=int, default=None, help="DVB-T centre frequency for the first channel in Hz (default: 474000000)")
+    parser.add_argument("--dvb-eit", action="store_true", help="Enable experimental DVB-T EIT injection")
+    parser.add_argument("--no-dvb-eit", action="store_true", help="Disable live DVB-T EIT (PID 0x0012) injection from XMLTV")
 
     # Network
     parser.add_argument("--port", type=int, default=None, help="HTTP server port (default: from config or 5004)")
@@ -794,6 +827,16 @@ Examples:
     # Transcoding
     parser.add_argument("--ffmpeg", default=None, help="Path to ffmpeg (empty=disable)")
     parser.add_argument("--no-ffmpeg", action="store_true", help="Disable ffmpeg transcoding")
+    parser.add_argument(
+        "--raw-ts-passthrough",
+        action="store_true",
+        help="Experimental: stream MPEG-TS HTTP/file URLs directly over HDHR UDP/RTP without ffmpeg, preserving DSM-CC/MHEG-5 data PIDs",
+    )
+    parser.add_argument(
+        "--probe-ts",
+        action="store_true",
+        help="Experimental: probe MPEG-TS streams on startup to populate real ProgramNumber/PMT/AV/DSM-CC PIDs",
+    )
     parser.add_argument("--output-codec", default=None, help="ffmpeg output video codec (default: from config or mpeg2video)")
     parser.add_argument("--audio-codec", default=None, help="ffmpeg output audio codec (default: from config or ac3)")
     parser.add_argument("--bitrate", default=None, help="ffmpeg output bitrate (default: from config or 8000k)")
@@ -893,11 +936,19 @@ Examples:
         cfg.dvb_bandwidth = args.dvb_bandwidth
     if args.dvb_start_frequency is not None:
         cfg.dvb_start_frequency = args.dvb_start_frequency
+    if args.dvb_eit:
+        cfg.dvb_eit_enabled = True
+    if args.no_dvb_eit:
+        cfg.dvb_eit_enabled = False
 
     if args.ffmpeg is not None:
         cfg.ffmpeg_path = args.ffmpeg
     if args.no_ffmpeg:
         cfg.ffmpeg_enabled = False
+    if args.raw_ts_passthrough:
+        cfg.raw_ts_passthrough = True
+    if args.probe_ts:
+        cfg.probe_ts_on_startup = True
     if args.output_codec is not None:
         cfg.ffmpeg_output_codec = args.output_codec
     if args.audio_codec is not None:
