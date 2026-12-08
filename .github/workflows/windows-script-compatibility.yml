@@ -1,0 +1,98 @@
+name: Windows script compatibility
+on:
+  push:
+    branches: [main]
+    paths:
+      - '**.ps1'
+      - '**.bat'
+      - '**.cmd'
+      - 'vista_helper/**'
+      - '.github/workflows/windows-script-compatibility.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  scripts:
+    runs-on: windows-2022
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Parse all PowerShell scripts with Windows PowerShell 5.1
+        shell: powershell
+        run: |
+          $ErrorActionPreference = 'Stop'
+          if ($PSVersionTable.PSVersion.Major -ne 5) { throw 'Expected Windows PowerShell 5.1' }
+          $files = @(Get-ChildItem -Path . -Filter '*.ps1' -File -Recurse)
+          if ($files.Count -lt 6) { throw 'Missing scripts' }
+          foreach ($file in $files) {
+            $tokens = $null
+            $errors = $null
+            $null = [System.Management.Automation.Language.Parser]::ParseFile($file.FullName, [ref]$tokens, [ref]$errors)
+            if ($errors.Count) { throw ($errors | Out-String) }
+            Write-Host "Parsed $($file.Name)"
+          }
+      - name: Download CPython 3.6.8 for launcher tests
+        shell: powershell
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $dir = Join-Path $env:RUNNER_TEMP 'script-python'
+          $zip = Join-Path $env:RUNNER_TEMP 'script-python.zip'
+          Invoke-WebRequest -UseBasicParsing -Uri 'https://www.python.org/ftp/python/3.6.8/python-3.6.8-embed-win32.zip' -OutFile $zip
+          Expand-Archive $zip $dir
+          "HDHR_PYTHON=$dir\python.exe" | Out-File -FilePath $env:GITHUB_ENV -Encoding utf8 -Append
+      - name: Execute CMD launchers against a synthetic local project
+        shell: powershell
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $dir = Join-Path $env:RUNNER_TEMP 'HDHR script test with spaces'
+          New-Item -ItemType Directory -Path $dir -Force | Out-Null
+          Copy-Item run_proxy_vista_py36.bat,run_proxy_wmc.bat $dir
+          Push-Location $dir
+          try {
+            foreach ($bat in @('run_proxy_vista_py36.bat','run_proxy_wmc.bat')) {
+              & cmd.exe /d /c $bat
+              if ($LASTEXITCODE -ne 2) { throw "Missing config did not fail safely: $bat" }
+            }
+            '{}' | Set-Content config.json -Encoding ascii
+            @'
+          import sys, json, os
+          with open("args.json", "w") as stream:
+              json.dump(sys.argv[1:], stream)
+          sys.exit(int(os.environ.get("STUB_EXIT", "0")))
+          '@ | Set-Content main.py -Encoding ascii
+            foreach ($bat in @('run_proxy_vista_py36.bat','run_proxy_wmc.bat')) {
+              $pth = Get-ChildItem (Split-Path $env:HDHR_PYTHON) -Filter 'python*._pth' | Select-Object -First 1
+              Add-Content -LiteralPath $pth.FullName -Value $dir -Encoding ascii
+              & cmd.exe /d /c $bat
+              if ($LASTEXITCODE -ne 0) { throw "Launcher failed: $bat" }
+              $argsRead = @(Get-Content args.json -Raw | ConvertFrom-Json)
+              $expected = @('--config','config.json')
+              if ($bat -eq 'run_proxy_wmc.bat') { $expected += '--map-guide-wmc' }
+              if (($argsRead -join '|') -ne ($expected -join '|')) { throw "Incorrect arguments: $bat" }
+              $env:STUB_EXIT = '7'
+              & cmd.exe /d /c $bat
+              if ($LASTEXITCODE -ne 7) { throw "Exit code lost: $bat" }
+              Remove-Item Env:STUB_EXIT
+            }
+          } finally { Pop-Location }
+      - name: Compile CSharp helper with CSharp 3 language mode
+        shell: powershell
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $csc = Join-Path $env:WINDIR 'Microsoft.NET\Framework\v4.0.30319\csc.exe'
+          if (-not (Test-Path $csc)) { throw 'Framework compiler missing' }
+          $exe = Join-Path $env:RUNNER_TEMP 'VistaGuideImport-test.exe'
+          & $csc /nologo /langversion:3 /target:exe "/out:$exe" vista_helper\VistaGuideImport.cs
+          if ($LASTEXITCODE -ne 0) { throw 'Compile failed' }
+          $good = Join-Path $env:RUNNER_TEMP 'valid-guide.xml'
+          '<epg_data><copyright/><tuneRequests ct="0"/><categories/><programAttributes/><programRatingAttributes/><scheduleEntryAttributes/><programs ct="0"/><scheduleEntries/><scheduleEntries2/></epg_data>' | Set-Content $good -Encoding utf8
+          & $exe --validate $good
+          if ($LASTEXITCODE -ne 0) { throw 'Valid guide rejected' }
+          $bad = Join-Path $env:RUNNER_TEMP 'invalid-guide.xml'
+          '<epg_data/>' | Set-Content $bad -Encoding utf8
+          & $exe --validate $bad
+          if ($LASTEXITCODE -ne 1) { throw 'Invalid guide was not rejected' }
+      - name: Report scope
+        shell: powershell
+        run: |
+          Write-Host 'Windows Server 2022 host only. PowerShell syntax, real CMD launchers with stub application, CSharp 3 syntax and XML validation on .NET 4.x. No registry or NAT changes, no old OS or WMC import execution.'

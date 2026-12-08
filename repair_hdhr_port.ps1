@@ -2,6 +2,16 @@ param()
 
 $ErrorActionPreference = "Stop"
 
+# WinNAT is not available on Vista, 7, 8 or 8.1.
+if ([Environment]::OSVersion.Version.Major -lt 10) {
+    Write-Host "This WinNAT repair is not supported on this Windows version. No changes made."
+    exit 2
+}
+if (-not (Get-Service -Name winnat -ErrorAction SilentlyContinue)) {
+    Write-Host "WinNAT is not installed. No changes made."
+    exit 2
+}
+
 $principal = New-Object Security.Principal.WindowsPrincipal([Security.Principal.WindowsIdentity]::GetCurrent())
 if (-not $principal.IsInRole([Security.Principal.WindowsBuiltInRole]::Administrator)) {
     Write-Error "Run this script in an elevated PowerShell window."
