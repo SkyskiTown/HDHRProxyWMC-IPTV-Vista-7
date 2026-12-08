@@ -701,7 +701,10 @@ def run_proxy(cfg: Config):
         from runtime_common import read
         marker_path = Path(__file__).resolve().parent / "unified_ready.json"
         if read(marker_path).get("token") == ready_token:
-            marker_path.unlink(missing_ok=True)
+            try:
+                marker_path.unlink()
+            except FileNotFoundError:
+                pass
     logger.info("Proxy stopped.")
 
 
