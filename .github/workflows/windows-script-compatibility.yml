@@ -63,18 +63,20 @@ jobs:
             foreach ($bat in @('run_proxy_vista_py36.bat','run_proxy_wmc.bat')) {
               $pth = Get-ChildItem (Split-Path $env:HDHR_PYTHON) -Filter 'python*._pth' | Select-Object -First 1
               Add-Content -LiteralPath $pth.FullName -Value $dir -Encoding ascii
+              if (Test-Path args.json) { Remove-Item args.json -Force }
               & cmd.exe /d /c $bat
               if ($LASTEXITCODE -ne 0) { throw "Launcher failed: $bat" }
-              $argsRead = @(Get-Content args.json -Raw | ConvertFrom-Json)
-              $expected = @('--config','config.json')
-              if ($bat -eq 'run_proxy_wmc.bat') { $expected += '--map-guide-wmc' }
-              if (($argsRead -join '|') -ne ($expected -join '|')) { throw "Incorrect arguments: $bat" }
+              if (-not (Test-Path args.json)) { throw "Missing captured arguments: $bat" }
+              $env:EXPECTED_LAUNCHER = $bat
+              & $env:HDHR_PYTHON -c "import json,os; actual=json.load(open('args.json')); expected=['--config','config.json']+(['--map-guide-wmc'] if os.environ['EXPECTED_LAUNCHER']=='run_proxy_wmc.bat' else []); print('actual={!r}, expected={!r}'.format(actual,expected)); assert actual==expected"
+              if ($LASTEXITCODE -ne 0) { throw "Incorrect arguments: $bat" }
               $env:STUB_EXIT = '7'
               & cmd.exe /d /c $bat
               if ($LASTEXITCODE -ne 7) { throw "Exit code lost: $bat" }
               Remove-Item Env:STUB_EXIT
             }
           } finally { Pop-Location }
+          exit 0
       - name: Compile CSharp helper with CSharp 3 language mode
         shell: powershell
         run: |
@@ -92,6 +94,7 @@ jobs:
           '<epg_data/>' | Set-Content $bad -Encoding utf8
           & $exe --validate $bad
           if ($LASTEXITCODE -ne 1) { throw 'Invalid guide was not rejected' }
+          exit 0
       - name: Report scope
         shell: powershell
         run: |
