@@ -194,6 +194,11 @@ class HttpApiTests(unittest.TestCase):
                     thread.join(timeout=5)
 
         self.assertEqual(errors, [])
+        self.assertTrue(all(not thread.is_alive() for thread in threads))
+        # Socket EOF can arrive before the server handler's finally block.
+        deadline = time.monotonic() + 5
+        while HDHRRequestHandler.active_streams and time.monotonic() < deadline:
+            time.sleep(0.01)
         self.assertEqual(HDHRRequestHandler.active_streams, {})
 
     def test_xmltv_endpoint_is_404_without_guide_and_serves_filtered_guide(self):
