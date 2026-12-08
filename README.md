@@ -60,4 +60,8 @@ python main.py --m3u-file aligned.m3u --xmltv-file guide.xml --write-auto-match-
 
 ## 开发状态
 
-本仓库包含脱敏后的核心代理改进、稳定频道编号、频道目录生成和通用对齐工具。不包含依赖个人规则的 EPG 自动下载、导入调度及一体化安装。Windows Server 2022 与 Ubuntu 22.04 的 Python 3.9 自动回归测试已通过（[测试记录](https://github.com/SkyskiTown/HDHRProxyWMC-IPTV-Vista-7/actions/runs/47984928221)）。尚未完成 WMC 实机验证；暂不提供自动发布的二进制安装包。
+本仓库包含脱敏后的核心代理改进、稳定频道编号、频道目录生成和通用对齐工具。不包含依赖个人规则的 EPG 自动下载、导入调度及一体化安装。Windows Server 2022 与 Ubuntu 22.04 的 Python 3.9 自动回归测试已通过（[测试记录](https://github.com/SkyskiTown/HDHRProxyWMC-IPTV-Vista-7/actions/runs/47989287499)）。尚未完成 WMC 实机验证。首个测试版使用已验证的 Python 3.6.8 x86 / 3.8.10 x64 打包方案，发布状态以 [Releases](https://github.com/SkyskiTown/HDHRProxyWMC-IPTV-Vista-7/releases) 为准。
+
+## 测试版下载
+
+[前往 Releases](https://github.com/SkyskiTown/HDHRProxyWMC-IPTV-Vista-7/releases)。旧系统实际运行仍需验证；压缩包仅包含程序、空白来源配置和播放列表说明，不附带 FFmpeg 或订阅。EPG 对齐工具请使用源代码中的 epg/align_m3u.py。
