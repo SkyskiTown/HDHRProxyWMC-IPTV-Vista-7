@@ -21,13 +21,9 @@
 
 1. 解压到独立目录，运行 install.cmd 初始化配置及播放列表目录，不覆盖已有 config.json，不修改系统注册表或安装服务。
 2. 将自己的合法 M3U 文件放入 playlists，编辑 config.json，填写播放列表、设备标识及 FFmpeg/FFprobe 路径。
-3. Vista 运行 run_proxy_vista_py36.bat；Windows 7/8/8.1 可在 CMD 中执行：
+3. 配置完成后，直接双击 start.bat 启动代理，不需要手动输入命令。Vista 如果默认 Python 不是 3.6，请双击 run_proxy_vista_py36.bat。
 
-```cmd
-python main.py --config config.json
-```
-
-可设置 HDHR_PYTHON 指定批处理所用解释器。run_proxy_wmc.bat 启用 WMC 指南映射参数，请先备份 WMC 数据。Vista 可添加 --vista 强制 Vista 模式。
+可设置 HDHR_PYTHON 指定批处理所用解释器。普通启动不会主动执行 WMC 指南映射；如需此功能，再使用 run_proxy_wmc.bat，并先备份 WMC 数据。
 
 ## EPG 与频道对齐
 

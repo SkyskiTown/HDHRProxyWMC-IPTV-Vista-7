@@ -12,5 +12,5 @@ if not exist config.json (
 echo Configuration ready. Existing config.json has been preserved.
 echo Install compatible Python and FFmpeg/FFprobe if needed.
 echo Edit config.json and supply your own authorized playlist.
-echo Run run_proxy_vista_py36.bat on Vista, or python main.py --config config.json.
+echo Double-click start.bat to launch. On Vista use run_proxy_vista_py36.bat if needed.
 exit /b 0

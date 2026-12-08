@@ -7,7 +7,7 @@ on:
 permissions:
   contents: read
 concurrency:
-  group: source-preview-003
+  group: source-preview-004
   cancel-in-progress: false
 jobs:
   validate:
@@ -47,7 +47,24 @@ jobs:
             if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
             python epg/align_m3u.py --help
             if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+            $test = Join-Path $dir 'launcher test'
+            New-Item -ItemType Directory -Path $test | Out-Null
+            Copy-Item start.bat $test
+            $env:HDHR_PYTHON = (Get-Command python).Source
+            Push-Location $test
+            try {
+              & cmd.exe /d /c start.bat
+              if ($LASTEXITCODE -ne 2) { throw 'Missing config check failed' }
+              Set-Content config.json '{}'
+              Set-Content main.py 'import sys; assert sys.argv[1:]==["--config","config.json"]; sys.exit(7)'
+              & cmd.exe /d /c start.bat
+              if ($LASTEXITCODE -ne 7) { throw 'Explicit Python or arguments or exit code incorrect' }
+              Remove-Item Env:HDHR_PYTHON
+              & cmd.exe /d /c start.bat
+              if ($LASTEXITCODE -ne 7) { throw 'Default Python launch failed' }
+            } finally { Pop-Location }
           } finally { Pop-Location }
+          exit 0
       - uses: actions/upload-artifact@v4
         if: matrix.python == '3.6.8' && matrix.arch == 'x86'
         with:
@@ -69,14 +86,14 @@ jobs:
         shell: bash
         env:
           GH_TOKEN: ${{ github.token }}
-          TAG: v0.1.0-preview.3
+          TAG: v0.1.0-preview.4
         run: |
           set -euo pipefail
           cd release-assets
           test -s HDHRProxyWMC-IPTV-Source.zip
           sha256sum HDHRProxyWMC-IPTV-Source.zip > SHA256SUMS.txt
           if ! gh release view "$TAG" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
-            gh release create "$TAG" HDHRProxyWMC-IPTV-Source.zip SHA256SUMS.txt --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --prerelease --title "v0.1.0-preview.3 - Python 源码部署版" --notes-file ../docs/RELEASE-v0.1.0-preview.3.zh-CN.md
+            gh release create "$TAG" HDHRProxyWMC-IPTV-Source.zip SHA256SUMS.txt --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --prerelease --title "v0.1.0-preview.4 - Python 源码部署版" --notes-file ../docs/RELEASE-v0.1.0-preview.4.zh-CN.md
           fi
           for old in v0.1.0-preview.1 v0.1.0-preview.2; do
             if gh release view "$old" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then

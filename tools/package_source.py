@@ -6,7 +6,7 @@ import zipfile
 
 FILES = (
     'README.md', 'requirements.txt', 'config.example.json', 'main.py',
-    'runtime_common.py', 'install.cmd', 'run_proxy_vista_py36.bat',
+    'runtime_common.py', 'install.cmd', 'start.bat', 'run_proxy_vista_py36.bat',
     'run_proxy_wmc.bat', 'epg/align_m3u.py', 'channel_list/validate_current.py',
     'add_virtual_wmc_tuners.ps1', 'fix_virtual_hdhr_registry.ps1',
     'prefer_virtual_wmc_tuners.ps1', 'register_virtual_bda_filters.ps1',
