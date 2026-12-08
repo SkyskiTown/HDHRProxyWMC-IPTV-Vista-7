@@ -1,3 +1,11 @@
+> **Personal-use fork / 个人自用 Fork**
+>
+> This fork is maintained for personal use only. No technical support is provided. Issues will not be answered, and continued updates are not guaranteed.
+>
+> 本项目仅供个人自用，不提供技术支持，不回复 Issues，也不保证持续更新。
+>
+> Upstream / 原作者项目: [jns630/HDHRProxyWMC-IPTV-Vista-7](https://github.com/jns630/HDHRProxyWMC-IPTV-Vista-7). This is not an official upstream release. / 本项目并非原作者的官方发布版本。
+
 # Virtual HDHomeRun Proxy for IPTV and Windows Media Center
 
 Virtual HDHomeRun Proxy presents an IPTV or HLS playlist as a SiliconDust-style HDHomeRun tuner. It is designed for Windows Media Center workflows, including older Vista-era systems, while also exposing standard HDHomeRun-compatible HTTP lineup endpoints for tools that can discover or consume network tuners.
