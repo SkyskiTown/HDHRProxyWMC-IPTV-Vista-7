@@ -42,6 +42,7 @@ from hdhr_proxy.guide_match import (
     write_wmc_auto_match_mxf,
 )
 from hdhr_proxy.mxf import (
+    Epg123NoTunersError,
     latest_programme_end,
     write_mxf,
     import_mxf,
@@ -389,6 +390,23 @@ def resolve_listen_ip(cfg: Config) -> str:
     return ip
 
 
+def _import_wmc_auto_match(path):
+    """Only reindex after a successful import; do not retry an empty tuner database."""
+    try:
+        import_and_map_mxf_with_epg123(path)
+    except Epg123NoTunersError:
+        logger.error("Complete WMC TV Setup and channel scan before importing EPG; skipping fallback.")
+        return False
+    except FileNotFoundError:
+        logger.warning("EPG123 client unavailable; importing without automatic channel mapping.")
+        import_mxf(path)
+    except Exception as exc:
+        logger.warning("EPG123 failed (%s); trying loadmxf.", type(exc).__name__)
+        import_mxf(path)
+    run_wmc_post_import_tasks()
+    return True
+
+
 def run_proxy(cfg: Config):
     acquire_single_instance_guard(cfg)
     apply_wmc_video_codec_policy(cfg)
@@ -531,15 +549,7 @@ def run_proxy(cfg: Config):
             elif cfg.import_auto_match_mxf:
                 if use_epg123_map:
                     logger.info("Importing lineup-matched guide into the WMC internal database via EPG123 auto-match when available")
-                    try:
-                        import_and_map_mxf_with_epg123(auto_match_mxf_path)
-                    except FileNotFoundError:
-                        logger.warning("EPG123 client not found; falling back to loadmxf.exe without automatic channel mapping.")
-                        import_mxf(auto_match_mxf_path)
-                    except Exception as exc:
-                        logger.warning("EPG123 auto-match import failed; falling back to loadmxf.exe. %s", exc)
-                        import_mxf(auto_match_mxf_path)
-                    run_wmc_post_import_tasks()
+                    _import_wmc_auto_match(auto_match_mxf_path)
                 else:
                     if vista_mode and not vista_guide_xml_path:
                         vista_guide_xml_path = write_vista_guide_xml(

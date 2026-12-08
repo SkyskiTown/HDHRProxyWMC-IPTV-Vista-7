@@ -24,6 +24,10 @@ MCEPG_PUBLIC_KEY = "002400000480000094000000060200000024000052534131000400000100
 _EPG123_STATION_ID_CACHE: Optional[Dict[str, str]] = None
 _EPG123_INCLUDED_LINEUPS_CACHE: Optional[List[str]] = None
 
+class Epg123NoTunersError(RuntimeError):
+    """WMC TV setup must be completed before a guide can be attached."""
+
+
 ROVI_STYLE_KEYWORDS = [
     ("k1", "Educational"),
     ("k1000", "All"),
@@ -382,7 +386,16 @@ def import_and_map_mxf_with_epg123(output_path: str, verbose: bool = True) -> No
     if verbose:
         cmd.append("-VERBOSE")
     logger.info("Importing and auto-mapping guide with EPG123 client: %s", output_path)
-    subprocess.run(cmd, check=True)
+    result = subprocess.run(cmd, stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
+    output = (result.stdout or b"").decode("utf-8", errors="replace")
+    if result.returncode:
+        diagnostic = output.lower()
+        if "no devices/tuners configured" in diagnostic or "perform wmc tv setup" in diagnostic:
+            raise Epg123NoTunersError(
+                "No WMC tuners configured; complete TV Setup and channel scan before importing EPG."
+            )
+        raise subprocess.CalledProcessError(result.returncode, cmd, output=output)
+    logger.info("EPG123 import completed successfully")
 
 
 def _find_epg123_client() -> Optional[str]:
