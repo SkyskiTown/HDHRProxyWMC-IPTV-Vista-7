@@ -66,3 +66,9 @@ class VistaCompatibilityTests(unittest.TestCase):
                     tree.write(str(legacy),encoding='utf-8')
                     with self.assertRaises(ValueError):
                         validate_vista_xml(legacy,lineup,root)
+
+    @unittest.skipUnless(sys.platform=='win32','Windows NLS API')
+    def test_windows_chinese_conversion_abi(self):
+        import update_epg
+        self.assertEqual(update_epg.simplified('電視臺'),'电视台')
+        self.assertEqual(update_epg.simplified('新聞'),'新闻')

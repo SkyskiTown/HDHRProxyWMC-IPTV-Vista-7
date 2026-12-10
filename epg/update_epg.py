@@ -92,7 +92,7 @@ def simplified(s):
         import ctypes
         from ctypes import wintypes
         api=ctypes.WinDLL('kernel32',use_last_error=True).LCMapStringEx
-        api.argtypes=[wintypes.LPCWSTR,wintypes.DWORD,wintypes.LPCWSTR,ctypes.c_int,wintypes.LPWSTR,ctypes.c_int,ctypes.c_void_p,ctypes.c_void_p,ctypes.c_longlong]
+        api.argtypes=[wintypes.LPCWSTR,wintypes.DWORD,wintypes.LPCWSTR,ctypes.c_int,wintypes.LPWSTR,ctypes.c_int,ctypes.c_void_p,ctypes.c_void_p,ctypes.c_ssize_t]
         api.restype=ctypes.c_int
         # -1 uses null-terminated UTF-16, including supplementary characters correctly.
         size=api('zh-CN',0x02000000,s,-1,None,0,None,None,0)

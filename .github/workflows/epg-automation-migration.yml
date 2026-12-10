@@ -32,6 +32,10 @@ jobs:
       - name: CLI smoke tests
         run: |
           python epg/update_epg.py --help
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           python epg/auto_epg.py --help
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           python epg/align_m3u.py --help
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           python epg/align_m3u_fixed.py --help
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
