@@ -4,6 +4,20 @@
 >
 > 本仓库是 [jns630/HDHRProxyWMC-IPTV-Vista-7](https://github.com/jns630/HDHRProxyWMC-IPTV-Vista-7) 的个人 Fork，并非原作者的官方发布版本。
 
+## 当前分支：main（主分支 / 源码预览版）
+
+这是本 Fork 的默认分支，也是日常使用和源码预览版的发布基线。通过虚拟 HDHomeRun 调谐器将 IPTV 接入 Windows Media Center（WMC），保留稳定频道编号、频道目录生成、M3U/XMLTV 对齐等功能，并在脱敏迁移基线上增加旧系统解释器及启动脚本适配、EPG123 无调谐器处理、XMLTV Basic/Digest challenge 鉴权和 FFmpeg 参数兼容性改进。Digest 服务端 challenge 尚未实测，真实 WMC 环境也仍需验收。此分支不包含 akra3523 的大范围实验性 DVB-T/TS/MHEG-5/EIT 合并。
+
+本分支是相对稳定的日常使用选择，并不意味着已经正式稳定发布。目前公开发行版仍为预览版，最新为 [v0.1.0-preview.4](https://github.com/SkyskiTown/HDHRProxyWMC-IPTV-Vista-7/releases/tag/v0.1.0-preview.4)。
+
+## 分支选择
+
+| 分支 | 用途 | 建议 |
+| --- | --- | --- |
+| [main](https://github.com/SkyskiTown/HDHRProxyWMC-IPTV-Vista-7/tree/main) | 主分支：日常部署、兼容性改进、Python 源码预览版发布 | 优先选择；旧系统仍需实机验证 |
+| [sanitized-migration](https://github.com/SkyskiTown/HDHRProxyWMC-IPTV-Vista-7/tree/sanitized-migration) | 历史脱敏迁移：早期核心增强及通用 EPG 工具的迁移基线 | 仅用于回溯、比较和审查，不建议新部署 |
+| [experimental/akra3523-integration](https://github.com/SkyskiTown/HDHRProxyWMC-IPTV-Vista-7/tree/experimental/akra3523-integration) | 实验集成：Tvheadend、DVB-T、原始 TS、DSM-CC/MHEG-5、EIT | 待实机测试；不要替换日常使用环境 |
+
 ## 下载与安装
 
 [前往 Releases 下载 Python 源码部署包](https://github.com/SkyskiTown/HDHRProxyWMC-IPTV-Vista-7/releases)。
