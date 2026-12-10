@@ -41,7 +41,7 @@
 以上是测试目标，不是旧系统实机兼容保证。自行安装与系统兼容的 FFmpeg/FFprobe。
 
 1. 在独立测试目录准备本分支代码，运行 install.cmd 初始化配置及播放列表目录，不覆盖已有 config.json，不修改系统注册表或安装服务。
-2. 将自己的合法 M3U 文件放入 playlists，编辑 config.json，填写播放列表、设备标识及 FFmpeg/FFprobe 路径。
+2. 将自己的合法 M3U 文件放入 playlists，编辑 config.json，填写播放列表、设备标识及 FFmpeg/FFprobe 路径；如需节目单，按下文配置 XMLTV 来源。
 3. 配置完成后，直接双击 start.bat 启动代理，不需要手动输入命令。Vista 如果默认 Python 不是 3.6，请双击 run_proxy_vista_py36.bat。
 
 可设置 HDHR_PYTHON 指定批处理所用解释器。普通启动不会主动执行 WMC 指南映射；如需此功能，再使用 run_proxy_wmc.bat，并先备份 WMC 数据。
@@ -50,14 +50,100 @@
 
 在独立的 config.json 中，根据测试目标将 tuner_type 设为 dvbt，并按需将 raw_ts_passthrough、probe_ts_on_startup、dvb_eit_enabled 设为 true。建议逐项开启并记录结果，不要在日常 ATSC 配置中直接启用这些功能。使用自己有权使用的 IPTV 及 XMLTV 数据；不要上传凭据。HTTP Basic 不提供传输加密，优先使用 HTTPS。
 
-## EPG 与频道对齐
+## EPG 节目单配置、频道对齐与导入
 
-```cmd
-python epg/align_m3u.py input.m3u guide.xml aligned.m3u
-python main.py --m3u-file aligned.m3u --xmltv-file guide.xml --write-auto-match-mxf
+### 1. 准备 XMLTV 节目单
+
+EPG 节目单与 IPTV 播放列表是两种独立的数据：M3U/M3U8 提供频道及直播地址，XMLTV 提供频道标识、节目名称和播出时间。用户自行准备有权使用的 XMLTV 数据（普通 XML 或 gzip 压缩 XML）。本仓库不提供固定 EPG 服务地址、订阅或个人频道匹配表。
+
+编辑项目目录的 config.json，只修改以下相关字段，保留原有其他设置。以下是配置片段，不是完整的 config.json；example.com 为示例域名，不是可用节目单来源。
+
+在线 XMLTV（启动时从指定 URL 读取）：
+
+```json
+{
+  "m3u_file": "playlists/channels.m3u",
+  "xmltv_url": "https://example.com/guide.xml.gz",
+  "xmltv_file": null,
+  "include_unmatched_channels": true
+}
 ```
 
-优先保留有效 tvg-id，否则按名称唯一匹配。不修改原文件、频道编号、排序或直播地址。支持普通及 gzip XMLTV，--strict 要求全部匹配。无私人来源或匹配规则。
+本地 XMLTV（将 guide.xml 或 guide.xml.gz 放在项目目录）：
+
+```json
+{
+  "m3u_file": "playlists/channels.m3u",
+  "xmltv_url": null,
+  "xmltv_file": "guide.xml",
+  "include_unmatched_channels": true
+}
+```
+
+xmltv_file 虽未列在默认 config.example.json 中，但程序支持该字段。若同时填写 xmltv_url 和 xmltv_file，优先读取在线来源，并不会在在线读取失败时自动切换到本地。两者均为 null 时不加载 XMLTV。不要将实际订阅、凭据或 config.json 提交到仓库。
+
+当前分支支持 XMLTV HTTP Basic/Digest challenge 鉴权。若服务需要账号，可在本地配置使用类似 https://USERNAME:PASSWORD@example.com/guide.xml 的占位格式（实际凭据不得公开，特殊字符应进行 URL 编码）。优先使用 HTTPS；Basic challenge/gzip 有本地测试，Digest 服务端 challenge 尚未实测。
+
+### 2. 频道匹配与输出
+
+M3U 中的 tvg-id 应与 XMLTV 的 channel id 对应，节目记录的 channel 属性也应使用同一标识。可先使用通用离线对齐工具：
+
+```cmd
+python epg/align_m3u.py playlists/channels.m3u guide.xml playlists/aligned.m3u
+```
+
+优先保留有效 tvg-id，否则按名称唯一匹配。添加 --strict 可要求全部匹配；不会改写原文件、频道编号、排序或直播地址，也不会覆盖已存在的输出文件。确认输出无误后，将 config.json 的 m3u_file 改为 playlists/aligned.m3u。使用压缩节目单时将命令中的 guide.xml 替换为实际文件名。
+
+| config.json 字段 | 说明 |
+| --- | --- |
+| xmltv_url / xmltv_file | 在线地址 / 本地文件，选其一 |
+| include_unmatched_channels | true 时在自动匹配 MXF 中保留无节目单匹配的频道；false 时不加入这些未匹配频道 |
+| guide_only_lineup | true 时只向 WMC 提供已匹配节目单的频道；通常保持 false，以免隐藏其他频道 |
+| write_mxf / mxf_file | 生成普通 MXF；默认文件名 guide.mxf |
+| write_auto_match_mxf / auto_match_mxf_file | 生成频道匹配 MXF；默认文件名 HDHRProxyWMC_AutoMatch.generated.mxf；加载 XMLTV 后程序本身也会尝试生成自动匹配 MXF |
+| import_mxf / import_auto_match_mxf | 导入普通 MXF / 自动匹配 MXF，默认均为 false |
+| map_guide_wmc | 配合 import_auto_match_mxf 使用；非 Vista 模式下尝试 EPG123 自动映射 |
+| force_vista_mode | true 时启用 Vista 专用处理；命令行也可使用 --vista |
+
+仅生成节目单、不主动导入时，将 import_mxf、import_auto_match_mxf、map_guide_wmc 保持为 false，然后执行：
+
+```cmd
+python main.py --config config.json --write-auto-match-mxf
+```
+
+该命令会启动代理，并非仅生成文件后自动退出。检查生成的 MXF 和频道对应关系。
+
+### 3. 首次配置 WMC 并导入节目单
+
+先以普通模式启动代理（不要启用自动导入），在实际运行 WMC 的电脑上完成电视信号设置、调谐器识别及频道扫描。确认频道可以播放，并备份 WMC 数据。导入操作针对运行导入命令的本机 WMC 数据库，不会自动写入另一台电脑；若代理与 WMC 分开部署，应在 WMC 电脑上通过适用的工具导入匹配的节目单。按需使用管理员权限。
+
+**Windows 7 / 8 / 8.1（已安装 WMC）**
+
+安装适合该系统的 EPG123 客户端（可参考 [EPG123 官方网站](https://epg123.garyan2.net/)）。程序会在 Program Files 或 Program Files (x86) 下的 epg123 目录查找 epg123Client.exe。如果 EPG123 不可用，可尝试 WMC 自带 loadmxf.exe 导入，但不保证自动映射成功。
+
+```cmd
+python main.py --config config.json --map-guide-wmc
+```
+
+也可双击 run_proxy_wmc.bat（指定解释器时使用 HDHR_PYTHON）。若代理已在同一目录运行，先停止原实例，避免端口冲突。--map-guide-wmc 会启用自动匹配 MXF 导入并尝试 EPG123 映射。若 EPG123 提示未配置调谐器，当前源码会停止回退导入和索引重建，应先完成 WMC 电视设置；本实验分支不单独发行。
+
+**Windows Vista（含 TV Pack 与未安装 TV Pack 的系统）**
+
+Vista 不使用上述 EPG123 自动映射路径。采用适合 Vista 的 Python 3.6 环境并明确启用 Vista 模式：
+
+```cmd
+python main.py --config config.json --vista --import-auto-match-mxf
+```
+
+程序优先尝试 Vista TV Pack 的 loadmxf.exe；如果找不到该工具，则尝试生成并导入旧版 Vista 的 ehepg 指南 XML（依赖原有 Vista 指南导入辅助程序）。应检查日志及实际频道对应关系，不能保证两种 Vista 环境均已实机验收。
+
+### 4. 节目单更新与注意事项
+
+更换本地 XMLTV 文件或等待远程源更新后，重新执行对应导入步骤。普通模式启动仅加载节目单及生成相应输出，不会在默认导入选项关闭时主动写入 WMC。公共分支没有私密版的定时 EPG 下载及 WMC 导入调度；XMLTV 地址配置本身不等于定时更新。程序会拒绝导入已全部过期的匹配节目单，以保护已有 WMC 指南。若频道无节目单，检查 tvg-id、XMLTV 标识、频道扫描结果及日志。
+
+### 5. 实验性 DVB EIT
+
+本分支另有 DVB-T EIT 实时注入实验功能，默认关闭。仅在独立测试配置中将 tuner_type 设为 dvbt，并按需启用 dvb_eit_enabled；该功能不同于 WMC MXF 导入，不能作为已验证的 WMC 定时导入机制。相关实机兼容性仍待测试，参见 [实验集成说明](docs/EXPERIMENTAL-AKRA3523.zh-CN.md)。
 
 ## 兼容性与安全
 
