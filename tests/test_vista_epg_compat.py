@@ -33,3 +33,36 @@ class VistaCompatibilityTests(unittest.TestCase):
             auto.import_pending(state)
             worker.assert_not_called()
             self.assertIn('import_retry_after_slot',state)
+
+    def test_native_mxf_and_ehepg_exports(self):
+        import xml.etree.ElementTree as ET
+        import prepare_mce_v20 as v20
+        from vista_native import validate_vista_xml
+        lineup=[dict(GuideNumber='2.1',GuideName='测试频道',ScannedCallSign='H0201',
+                     VirtualMajor=2,VirtualMinor=1,PhysicalChannel=14),
+                dict(GuideNumber='2.2',GuideName='No guide',ScannedCallSign='H0202',
+                     VirtualMajor=2,VirtualMinor=2,PhysicalChannel=14)]
+        root=ET.fromstring('<tv><channel id="m3u-2.1"><display-name>测试频道</display-name></channel>'
+                           '<channel id="m3u-2.2"><display-name>No guide</display-name></channel>'
+                           '<programme channel="m3u-2.1" start="20300101000000 +0000" stop="20300101003000 +0000"><title>测试节目</title></programme></tv>')
+        for backend in ('vista_tv_pack','vista_ehepg'):
+            with self.subTest(backend=backend), tempfile.TemporaryDirectory() as d:
+                out=pathlib.Path(d); target=out/'test.mxf'
+                with patch.object(v20,'OUT',out):
+                    summary=v20.generate_mxf(root,lineup,target,backend=backend)
+                self.assertTrue(summary['native_guide_validated'])
+                self.assertEqual(summary['mxf_services'],2)
+                self.assertEqual(summary['mxf_dummy_services'],0)
+                self.assertEqual(summary['mxf_schedule_entries'],1)
+                self.assertEqual(summary['guide_backend'],backend)
+                self.assertNotIn('mxf_names_fixed',summary)
+                self.assertTrue(target.exists())
+                if backend=='vista_ehepg':
+                    legacy=out/'TH67_AutoMatch_V20.vista.xml'
+                    self.assertTrue(legacy.exists())
+                    self.assertGreater(validate_vista_xml(legacy,lineup,root),0)
+                    tree=ET.parse(legacy)
+                    tree.find('./scheduleEntries/ses/se').set('d','1')
+                    tree.write(str(legacy),encoding='utf-8')
+                    with self.assertRaises(ValueError):
+                        validate_vista_xml(legacy,lineup,root)

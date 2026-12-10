@@ -6,7 +6,7 @@
 
 ## 当前分支：experimental/epg-automation（EPG 自动化迁移 / 待测试）
 
-基于 main 保留旧版代理和通用 EPG 功能，另迁移多来源 XMLTV 下载、1959 条映射、频道匹配规则、定时更新、MXF 校验和 EPG123 导入保护。仅公开 EPG 数据与代码，不提供任何私人 IPTV 来源、订阅、配置或运行记录。额外自动化需要 Python 3.9+，不适用于旧版解释器的现有兼容性承诺。详细步骤及节目单地址见 [EPG 自动化说明](epg/README.md)。本分支没有独立发行版。
+基于 main 保留旧版代理和通用 EPG 功能，另迁移多来源 XMLTV 下载、1959 条映射、频道匹配规则、定时更新、MXF 校验和 EPG123 导入保护。仅公开 EPG 数据与代码，不提供任何私人 IPTV 来源、订阅、配置或运行记录。额外自动化已针对 Python 3.6.8/3.8.10 进行回移，并新增 Vista 原生导入路径；新版回归及实机验收仍需完成。Vista 自动下载可按时段运行，原生导入暂需人工确认。详细步骤及节目单地址见 [EPG 自动化说明](epg/README.md)。本分支没有独立发行版。
 
 ## 分支选择
 
@@ -15,7 +15,7 @@
 | [main](https://github.com/SkyskiTown/HDHRProxyWMC-IPTV-Vista-7/tree/main) | 主分支：日常部署、兼容性改进、Python 源码预览版发布 | 优先选择；旧系统仍需实机验证 |
 | [sanitized-migration](https://github.com/SkyskiTown/HDHRProxyWMC-IPTV-Vista-7/tree/sanitized-migration) | 历史脱敏迁移：早期核心增强及通用 EPG 工具的迁移基线 | 仅用于回溯、比较和审查，不建议新部署 |
 | [experimental/akra3523-integration](https://github.com/SkyskiTown/HDHRProxyWMC-IPTV-Vista-7/tree/experimental/akra3523-integration) | 实验集成：Tvheadend、DVB-T、原始 TS、DSM-CC/MHEG-5、EIT | 待实机测试；不要替换日常使用环境 |
-| [experimental/epg-automation](https://github.com/SkyskiTown/HDHRProxyWMC-IPTV-Vista-7/tree/experimental/epg-automation) | 多来源 EPG 自动化、频道匹配规则与映射数据 | 待测试；需 Python 3.9+ |
+| [experimental/epg-automation](https://github.com/SkyskiTown/HDHRProxyWMC-IPTV-Vista-7/tree/experimental/epg-automation) | 多来源 EPG 自动化、频道匹配规则与映射数据 | 待测试；Python 3.6.8/3.8.10 兼容目标 |
 
 ## 项目来源、贡献者与成果归属
 

@@ -4,7 +4,7 @@
 
 ## 适用范围
 
-旧版 main 的通用 XMLTV 功能仍适用于原来的解释器测试目标。本分支额外迁移 V17 下载、V20 MXF 审核、V21 EPG123 导入、名称及 UID 持久化与 Unified V3.1 调度。额外自动化需 Python 3.9+、Windows 管理员权限、适用的 EPG123 Client 和能够运行 WMC 的环境；不代表 Vista/7/8/8.1 已支持 Python 3.9 或自动化已实机验收。固定映射针对特定的 1959 个频道号和名称，不能直接用于任意不同的 M3U 列表；任意列表仍可使用 main 的通用对齐工具。不提供该固定列表对应的 IPTV 来源。
+旧版 main 的通用 XMLTV 功能仍适用于原来的解释器测试目标。本分支额外迁移 V17 下载、V20 MXF 审核、V21 EPG123 导入、名称及 UID 持久化与 Unified V3.1 调度。额外自动化已针对 Python 3.6.8（Vista SP2）、3.8.10（Windows 7/8/8.1）做兼容性回移，需 Windows 管理员权限和实际 WMC 环境。Windows 7+ 使用适用版本 EPG123 Client；Vista 使用原生指南导入，不依赖 EPG123。解释器回归测试不等于真实旧系统验收。固定映射针对特定的 1959 个频道号和名称，不能直接用于任意不同的 M3U 列表；任意列表仍可使用 main 的通用对齐工具。不提供该固定列表对应的 IPTV 来源。
 
 ## EPG 来源（仅节目单）
 
@@ -45,17 +45,28 @@
 
 ## 准备与首次导入
 
-1. 在独立目录使用本分支源码，安装 Python 3.9+、与系统兼容的 FFmpeg/FFprobe 和 EPG123 Client。运行根目录 install.cmd 初始化 config.json。放入自己有权使用的 M3U；本固定映射要求相应频道号和频道名称。不要上传实际播放列表、配置或凭据。
+1. 在独立目录使用本分支源码，安装与系统兼容的 Python、FFmpeg/FFprobe；Windows 7+ 安装适用的 EPG123 Client，Vista 不需要。运行根目录 install.cmd 初始化 config.json。放入自己有权使用的 M3U；本固定映射要求相应频道号和频道名称。不要上传实际播放列表、配置或凭据。
 2. 如需对符合固定映射的 M3U 重建 tvg-id，可用 `python epg/align_m3u_fixed.py playlists/channels.m3u playlists/aligned.m3u`，输出必须不存在。检查结果并在 config.json 中引用输出。它与通用 `epg/align_m3u.py` 是不同工具，固定版不能替代通用版。
-3. 保持代理运行，确认 WMC 已完成调谐器识别、频道扫描并能播放。备份 WMC 数据，关闭 MCE、EPG123 Client，确保没有正在进行或即将开始的录制，关闭旧的冲突导入任务。
-4. 以管理员身份运行 epg/enable_auto_epg.cmd，按提示输入 YES 确认首次导入。检查 WMC 的频道名称、节目匹配和时间；关闭 MCE 后仅在正确时输入 OK 批准当前列表的自动导入。不要用 Clean Start 或清空数据库绕过保护。
+3. 保持代理运行，确认 WMC 已完成调谐器识别、频道扫描并能播放。备份 WMC 数据，关闭 MCE、EPG123 Client（若已安装），确保没有正在进行或即将开始的录制，关闭旧的冲突导入任务。
+4. 以管理员身份运行 epg/enable_auto_epg.cmd，按提示输入 YES 确认首次导入。检查 WMC 的频道名称、节目匹配和时间；关闭 MCE 后仅在正确时输入 OK 批准当前列表的自动处理（Vista 只自动下载，数据库写入仍需人工确认）。不要用 Clean Start 或清空数据库绕过保护。
 5. 日常自动化使用 Unified Runtime（见下文）。本迁移分支不包含私密版完整安装包或自动任务注册器，不能声称自动注册了系统计划任务。不要同时运行另一个代理实例。
+
+## Vista SP2 原生节目单导入
+
+实际运行在 Vista 时检测本机 WMC 指南组件，不使用 EPG123 的 DUMMY Service、EPG123 专用 UID 或 -MATCH。
+
+- Vista TV Pack：存在 loadmxf.exe 与 mcepg.dll 时生成、校验原生 MXF，并调用系统 loadmxf。
+- 未安装 TV Pack：存在 ehepg.dll 时另生成并核对 ehepg XML 的频道身份、节目时间、索引及 SHA256，调用现有 Vista C# 辅助程序验证和导入。
+- 找不到相应组件、频道列表变化或校验失败时拒绝写入。导入前检查进程并要求人工确认录制计划，发生不确定数据库写入时保留 inflight，不自动重试或切换其他格式。
+- 现阶段 Vista 自动下载按原时段运行，原生数据库导入仍使用 epg/import_mce.cmd 人工确认。真实录制保护及导入后频道关联尚无 Vista 实机证明，因此不能启用无人值守写入；并未取消节目单或定时下载功能。
+- 原生导入成功返回不代表节目已正确关联，必须检查 MCE 中的频道、节目时间及名称。已存在的 EPG123 UID 注册表不用于 Vista 原生格式。
+- Vista 上 HTTPS 证书/TLS、FFmpeg、任务计划程序的 Job Object 约束还需要真实系统验证；不能通过关闭证书校验、绕过进程保护或强制清空指南来宣称兼容。
 
 ## 自动更新及导入
 
 本机时间 00:15、06:15、12:15、18:15；每个时段最多三次下载尝试，第一次失败后 10 分钟、第二次失败后 20 分钟重试。只在有待导入数据时每 5 分钟检查导入条件。使用文件锁、SHA256 去重、列表身份、进程占用及 inflight 保护。列表改变需重新审核；结果不确定时禁止自动重试。程序运行期间才能调度，不会自动唤醒电脑。
 
-测试运行前，将可合法使用的 ffmpeg.exe、ffprobe.exe 放在项目根目录（原 Unified Runtime 目前要求该位置），并确认管理员命令提示符下 python 是 Python 3.9+。若普通代理正在运行，先安全退出，再运行根目录 start_epg_runtime.cmd。保持此进程运行，首次批准仍由 epg/enable_auto_epg.cmd 完成。停止时用 stop_epg_runtime.cmd，按提示确认；不要强制结束正在执行的导入。需登录自动启动时，在任务计划程序中自行创建当前用户登录触发、最高权限、仅用户登录时运行的任务，操作指向上述启动脚本，并检查工作目录与 Python 路径。本分支未验收该任务配置。
+测试运行前，将可合法使用的 ffmpeg.exe、ffprobe.exe 放在项目根目录（原 Unified Runtime 目前要求该位置），并确认管理员命令提示符下 python 是系统适用版本（Vista SP2 目标 3.6.8）。若普通代理正在运行，先安全退出，再运行根目录 start_epg_runtime.cmd。保持此进程运行，首次批准仍由 epg/enable_auto_epg.cmd 完成。停止时用 stop_epg_runtime.cmd，按提示确认；不要强制结束正在执行的导入。需登录自动启动时，在任务计划程序中自行创建当前用户登录触发、最高权限、仅用户登录时运行的任务，操作指向上述启动脚本，并检查工作目录与 Python 路径。本分支未验收该任务配置。
 
 | 入口 | 功能 |
 | --- | --- |
@@ -68,4 +79,4 @@
 | epg/mxf_names.py | 真实频道名称与 Service/Channel UID 持久化 |
 | epg_schedule.py / unified_runtime.py | 更新时段、重试和统一运行管理 |
 
-保留本地 config.json、channel_layout.json、epg/mxf_service_ids.json、最后已验证的 MXF、状态和摘要文件。不要提交实际生成的节目单、源文件缓存、MXF、日志、诊断报告、实际播放列表及凭据；不要修改 inflight 绕过审核。EPG123 返回 0 不是实际匹配成功的充分证据。当前仍需自动回归与真实 WMC 验收，不进行独立 Release 或代理 EXE 发布。
+保留本地 config.json、channel_layout.json、epg/mxf_service_ids.json、最后已验证的 MXF、状态和摘要文件。不要提交实际生成的节目单、源文件缓存、MXF、日志、诊断报告、实际播放列表及凭据；不要修改 inflight 绕过审核。EPG123 返回 0 不是实际匹配成功的充分证据。当前仍需完成新版自动回归与真实 WMC 验收，不进行独立 Release 或代理 EXE 发布。
