@@ -1,0 +1,1960 @@
+﻿channel_number,channel_name,callsign,region,assigned_name,source_xmltv_id,output_xmltv_id,status,programme_count,candidate_ids
+2.3,CCTV1,H1403,CN,CCTV-1 综合,545932,m3u-2.3,exact_name,204,545932
+2.4,CCTV2,H1404,CN,CCTV-2 财经,545933,m3u-2.4,exact_name,222,545933
+2.5,CCTV3,H1405,CN,CCTV-3 综艺,545934,m3u-2.5,exact_name,118,545934
+2.6,CCTV4,H1406,CN,CCTV-4 (亚洲),545935,m3u-2.6,exact_name,237,545935
+2.7,CCTV5,H1407,CN,CCTV-5 体育,545936,m3u-2.7,exact_name,136,545936
+2.8,CCTV5+,H1408,CN,CCTV-5+ 体育赛事,545937,m3u-2.8,exact_name,102,545937
+2.9,CCTV6,H1409,CN,CCTV-6 电影,545938,m3u-2.9,exact_name,118,545938
+2.10,CCTV7,H1410,CN,CCTV-7 国防军事,545939,m3u-2.10,exact_name,181,545939
+2.11,CCTV8,H1411,CN,CCTV-8 电视剧,545940,m3u-2.11,exact_name,201,545940
+2.12,CCTV9,H1412,CN,CCTV-9 纪录,545941,m3u-2.12,exact_name,154,545941
+2.13,CCTV10,H1413,CN,CCTV-10 科教,545942,m3u-2.13,exact_name,182,545942
+2.14,CCTV11,H1414,CN,CCTV-11 戏曲,545943,m3u-2.14,exact_name,99,545943
+2.15,CCTV12,H1415,CN,CCTV-12 社会与法,545944,m3u-2.15,exact_name,166,545944
+2.16,CCTV13,H1416,CN,CCTV-13 新闻,545945,m3u-2.16,exact_name,223,545945
+2.17,CCTV14,H1417,CN,CCTV-14 少儿,545946,m3u-2.17,exact_name,87,545946
+2.18,CCTV15,H1418,CN,CCTV-15 音乐,545947,m3u-2.18,exact_name,88,545947
+2.19,CCTV16,H1419,CN,CCTV-16 奥林匹克,,m3u-2.19,name_not_found,0,
+2.20,CCTV17,H1420,CN,CCTV-17 农业农村,,m3u-2.20,name_not_found,0,
+2.21,CGTN,H1421,CN,CGTN英语,,m3u-2.21,name_not_found,0,
+2.22,CETV1,H1422,CN,中国教育一套,544414,m3u-2.22,exact_name,35,544414
+2.23,CETV2,H1423,CN,中国教育2台,,m3u-2.23,ambiguous_name,0,544313 | 583692
+2.24,CETV3,H1424,CN,CETV-3,545955,m3u-2.24,exact_name,191,545955
+2.25,CETV4,H1425,CN,中国教育4台,,m3u-2.25,ambiguous_name,0,544267 | 583726
+2.26,PPTV1,H1426,CN,PPTV1,,m3u-2.26,name_not_found,0,
+2.27,北京卫视,H1427,CN,北京卫视,,m3u-2.27,ambiguous_name,0,539726 | 545957 | 572173 | 583654
+2.28,广东卫视,H1428,CN,广东卫视,,m3u-2.28,ambiguous_name,0,539712 | 545964 | 572174 | 583657
+2.29,东方卫视,H1429,CN,东方卫视,,m3u-2.29,ambiguous_name,0,539699 | 545959 | 572176 | 583655
+2.30,云南卫视,H1430,CN,云南卫视,,m3u-2.30,ambiguous_name,0,539641 | 545974 | 572166 | 583680
+2.31,湖北卫视,H1431,CN,湖北卫视,,m3u-2.31,ambiguous_name,0,539692 | 545987 | 583671 | 585467
+2.32,四川卫视,H1432,CN,四川卫视,,m3u-2.32,ambiguous_name,0,539826 | 545980 | 572175 | 583678
+2.33,陕西卫视,H1433,CN,陕西卫视,,m3u-2.33,ambiguous_name,0,539697 | 545978 | 572156 | 583677
+2.34,山西卫视,H1434,CN,山西卫视,,m3u-2.34,ambiguous_name,0,539843 | 545977 | 572155 | 583676
+2.35,厦门卫视,H1435,CN,厦门卫视,,m3u-2.35,ambiguous_name,0,539824 | 545973 | 572178 | 583686
+2.36,江苏卫视,H1436,CN,江苏卫视,,m3u-2.36,ambiguous_name,0,539834 | 545963 | 572161 | 583653
+2.37,青海卫视,H1437,CN,青海卫视,,m3u-2.37,ambiguous_name,0,539730 | 545972 | 572180 | 583681
+2.38,辽宁卫视,H1438,CN,辽宁卫视,,m3u-2.38,ambiguous_name,0,539777 | 545968 | 572153 | 583659
+2.39,宁夏卫视,H1439,CN,宁夏卫视,,m3u-2.39,ambiguous_name,0,539644 | 545971 | 572169 | 583675
+2.40,山东卫视,H1440,CN,山东卫视,,m3u-2.40,ambiguous_name,0,539740 | 545961 | 572158 | 583661
+2.41,湖南卫视,H1441,CN,湖南卫视,,m3u-2.41,ambiguous_name,0,539731 | 545960 | 572162 | 583651
+2.42,深圳卫视,H1442,CN,深圳卫视,,m3u-2.42,ambiguous_name,0,539856 | 545979 | 573148 | 583658
+2.43,天津卫视,H1443,CN,天津卫视,,m3u-2.43,ambiguous_name,0,539703 | 545981 | 572171 | 583662
+2.44,内蒙古卫视,H1444,CN,内蒙古卫视,,m3u-2.44,ambiguous_name,0,539839 | 545970 | 583674
+2.45,重庆卫视,H1445,CN,重庆卫视,,m3u-2.45,ambiguous_name,0,539790 | 545975 | 572172 | 583663
+2.46,浙江卫视,H1446,CN,浙江卫视,,m3u-2.46,ambiguous_name,0,539700 | 545962 | 572160 | 583652
+2.47,海南卫视,H1447,CN,海南卫视,,m3u-2.47,ambiguous_name,0,539659 | 545969
+2.48,河南卫视,H1448,CN,河南卫视,,m3u-2.48,ambiguous_name,0,539838 | 545985 | 572159 | 583670
+2.49,江西卫视,H1449,CN,江西卫视,,m3u-2.49,ambiguous_name,0,539876 | 545976 | 572163 | 583672
+2.50,吉林卫视,H1450,CN,吉林卫视,,m3u-2.50,ambiguous_name,0,539864 | 545988 | 572149 | 583673
+2.51,河北卫视,H1451,CN,河北卫视,,m3u-2.51,ambiguous_name,0,539695 | 545984 | 572154 | 583668
+2.52,贵州卫视,H1452,CN,贵州卫视,,m3u-2.52,ambiguous_name,0,539814 | 545983 | 572164 | 583667
+2.53,广西卫视,H1453,CN,广西卫视,,m3u-2.53,ambiguous_name,0,539698 | 545982 | 583666
+2.54,东南卫视,H1454,CN,东南卫视,,m3u-2.54,ambiguous_name,0,539717 | 545965 | 572168 | 583664
+2.55,甘肃卫视,H1455,CN,甘肃卫视,,m3u-2.55,ambiguous_name,0,539851 | 545967 | 572165 | 583665
+3.1,兵团卫视,H1501,CN,兵团卫视,,m3u-3.1,ambiguous_name,0,539743 | 545992 | 572181 | 583682
+3.2,安徽卫视,H1502,CN,安徽卫视,,m3u-3.2,ambiguous_name,0,539701 | 545966 | 572157 | 583656
+3.3,黑龙江卫视,H1503,CN,黑龙江卫视,,m3u-3.3,ambiguous_name,0,539850 | 545986 | 572152 | 583669
+3.4,新疆卫视,H1504,CN,新疆卫视,,m3u-3.4,ambiguous_name,0,539831 | 545991 | 572170 | 583679
+3.5,西藏卫视,H1505,CN,西藏卫视,,m3u-3.5,ambiguous_name,0,539728 | 545990 | 572167 | 583689
+3.6,CCTV1,H1506,CN,CCTV-1 综合,545932,m3u-3.6,exact_name,204,545932
+3.7,CCTV2,H1507,CN,CCTV-2 财经,545933,m3u-3.7,exact_name,222,545933
+3.8,CCTV3,H1508,CN,CCTV-3 综艺,545934,m3u-3.8,exact_name,118,545934
+3.9,CCTV4,H1509,CN,CCTV-4 (亚洲),545935,m3u-3.9,exact_name,237,545935
+3.10,CCTV5,H1510,CN,CCTV-5 体育,545936,m3u-3.10,exact_name,136,545936
+3.11,CCTV5+,H1511,CN,CCTV-5+ 体育赛事,545937,m3u-3.11,exact_name,102,545937
+3.12,CCTV6,H1512,CN,CCTV-6 电影,545938,m3u-3.12,exact_name,118,545938
+3.13,CCTV7,H1513,CN,CCTV-7 国防军事,545939,m3u-3.13,exact_name,181,545939
+3.14,CCTV8,H1514,CN,CCTV-8 电视剧,545940,m3u-3.14,exact_name,201,545940
+3.15,CCTV9,H1515,CN,CCTV-9 纪录,545941,m3u-3.15,exact_name,154,545941
+3.16,CCTV10,H1516,CN,CCTV-10 科教,545942,m3u-3.16,exact_name,182,545942
+3.17,CCTV11,H1517,CN,CCTV-11 戏曲,545943,m3u-3.17,exact_name,99,545943
+3.18,CCTV12,H1518,CN,CCTV-12 社会与法,545944,m3u-3.18,exact_name,166,545944
+3.19,CCTV13,H1519,CN,CCTV-13 新闻,545945,m3u-3.19,exact_name,223,545945
+3.20,CCTV14,H1520,CN,CCTV-14 少儿,545946,m3u-3.20,exact_name,87,545946
+3.21,CCTV15,H1521,CN,CCTV-15 音乐,545947,m3u-3.21,exact_name,88,545947
+3.22,CCTV16,H1522,CN,CCTV-16 奥林匹克,,m3u-3.22,name_not_found,0,
+3.23,CCTV17,H1523,CN,CCTV-17 农业农村,,m3u-3.23,name_not_found,0,
+3.24,CGTN,H1524,CN,CGTN英语,,m3u-3.24,name_not_found,0,
+3.25,CETV1,H1525,CN,中国教育一套,544414,m3u-3.25,exact_name,35,544414
+3.26,CETV2,H1526,CN,中国教育2台,,m3u-3.26,ambiguous_name,0,544313 | 583692
+3.27,CETV4,H1527,CN,中国教育4台,,m3u-3.27,ambiguous_name,0,544267 | 583726
+3.28,北京卫视,H1528,CN,北京卫视,,m3u-3.28,ambiguous_name,0,539726 | 545957 | 572173 | 583654
+3.30,东方卫视,H1530,CN,东方卫视,,m3u-3.30,ambiguous_name,0,539699 | 545959 | 572176 | 583655
+3.31,江苏卫视,H1531,CN,江苏卫视,,m3u-3.31,ambiguous_name,0,539834 | 545963 | 572161 | 583653
+3.32,浙江卫视,H1532,CN,浙江卫视,,m3u-3.32,ambiguous_name,0,539700 | 545962 | 572160 | 583652
+3.33,广东卫视,H1533,CN,广东卫视,,m3u-3.33,ambiguous_name,0,539712 | 545964 | 572174 | 583657
+3.34,湖南卫视,H1534,CN,湖南卫视,,m3u-3.34,ambiguous_name,0,539731 | 545960 | 572162 | 583651
+3.35,天津卫视,H1535,CN,天津卫视,,m3u-3.35,ambiguous_name,0,539703 | 545981 | 572171 | 583662
+3.36,重庆卫视,H1536,CN,重庆卫视,,m3u-3.36,ambiguous_name,0,539790 | 545975 | 572172 | 583663
+3.37,黑龙江卫视,H1537,CN,黑龙江卫视,,m3u-3.37,ambiguous_name,0,539850 | 545986 | 572152 | 583669
+3.38,吉林卫视,H1538,CN,吉林卫视,,m3u-3.38,ambiguous_name,0,539864 | 545988 | 572149 | 583673
+3.39,辽宁卫视,H1539,CN,辽宁卫视,,m3u-3.39,ambiguous_name,0,539777 | 545968 | 572153 | 583659
+3.40,内蒙古卫视,H1540,CN,内蒙古卫视,,m3u-3.40,ambiguous_name,0,539839 | 545970 | 583674
+3.41,宁夏卫视,H1541,CN,宁夏卫视,,m3u-3.41,ambiguous_name,0,539644 | 545971 | 572169 | 583675
+3.42,甘肃卫视,H1542,CN,甘肃卫视,,m3u-3.42,ambiguous_name,0,539851 | 545967 | 572165 | 583665
+3.43,青海卫视,H1543,CN,青海卫视,,m3u-3.43,ambiguous_name,0,539730 | 545972 | 572180 | 583681
+3.44,陕西卫视,H1544,CN,陕西卫视,,m3u-3.44,ambiguous_name,0,539697 | 545978 | 572156 | 583677
+3.45,河北卫视,H1545,CN,河北卫视,,m3u-3.45,ambiguous_name,0,539695 | 545984 | 572154 | 583668
+3.46,山西卫视,H1546,CN,山西卫视,,m3u-3.46,ambiguous_name,0,539843 | 545977 | 572155 | 583676
+3.47,山东卫视,H1547,CN,山东卫视,,m3u-3.47,ambiguous_name,0,539740 | 545961 | 572158 | 583661
+3.48,安徽卫视,H1548,CN,安徽卫视,,m3u-3.48,ambiguous_name,0,539701 | 545966 | 572157 | 583656
+3.49,河南卫视,H1549,CN,河南卫视,,m3u-3.49,ambiguous_name,0,539838 | 545985 | 572159 | 583670
+3.50,湖北卫视,H1550,CN,湖北卫视,,m3u-3.50,ambiguous_name,0,539692 | 545987 | 583671 | 585467
+3.51,江西卫视,H1551,CN,江西卫视,,m3u-3.51,ambiguous_name,0,539876 | 545976 | 572163 | 583672
+3.52,东南卫视,H1552,CN,东南卫视,,m3u-3.52,ambiguous_name,0,539717 | 545965 | 572168 | 583664
+3.53,深圳卫视,H1553,CN,深圳卫视,,m3u-3.53,ambiguous_name,0,539856 | 545979 | 573148 | 583658
+3.54,广西卫视,H1554,CN,广西卫视,,m3u-3.54,ambiguous_name,0,539698 | 545982 | 583666
+3.55,云南卫视,H1555,CN,云南卫视,,m3u-3.55,ambiguous_name,0,539641 | 545974 | 572166 | 583680
+4.1,贵州卫视,H1601,CN,贵州卫视,,m3u-4.1,ambiguous_name,0,539814 | 545983 | 572164 | 583667
+4.2,四川卫视,H1602,CN,四川卫视,,m3u-4.2,ambiguous_name,0,539826 | 545980 | 572175 | 583678
+4.3,新疆卫视,H1603,CN,新疆卫视,,m3u-4.3,ambiguous_name,0,539831 | 545991 | 572170 | 583679
+4.4,兵团卫视,H1604,CN,兵团卫视,,m3u-4.4,ambiguous_name,0,539743 | 545992 | 572181 | 583682
+4.5,西藏卫视,H1605,CN,西藏卫视,,m3u-4.5,ambiguous_name,0,539728 | 545990 | 572167 | 583689
+4.6,海南卫视,H1606,CN,海南卫视,,m3u-4.6,ambiguous_name,0,539659 | 545969
+4.7,三沙卫视,H1607,CN,三沙卫视,,m3u-4.7,ambiguous_name,0,539632 | 583690
+4.8,卡酷少儿,H1608,CN,BRTV卡酷少儿,545993,m3u-4.8,no_current_programmes,0,545993
+4.9,东方财经,H1609,CN,东方财经,,m3u-4.9,name_not_found,0,
+4.19,CCTV第一剧场,H1619,CN,第一剧场,583699,m3u-4.19,exact_name,34,583699
+4.20,CCTV风云剧场,H1620,CN,风云剧场,583700,m3u-4.20,exact_name,33,583700
+4.21,CCTV怀旧剧场,H1621,CN,怀旧剧场,583702,m3u-4.21,exact_name,30,583702
+4.22,CCTV风云足球,H1622,CN,风云足球,583730,m3u-4.22,exact_name,51,583730
+4.23,CCTV世界地理,H1623,CN,世界地理,583701,m3u-4.23,exact_name,64,583701
+4.24,CCTV高尔夫网球,H1624,CN,高尔夫网球,,m3u-4.24,ambiguous_name,0,539874 | 583705
+4.25,CCTV央视文化精品,H1625,CN,央视精品,583706,m3u-4.25,exact_name,44,583706
+4.26,CCTV央视台球,H1626,CN,央视台球,583712,m3u-4.26,exact_name,38,583712
+4.27,CCTV第一剧场,H1627,CN,第一剧场,583699,m3u-4.27,exact_name,34,583699
+4.28,CCTV风云剧场,H1628,CN,风云剧场,583700,m3u-4.28,exact_name,33,583700
+4.29,CCTV怀旧剧场,H1629,CN,怀旧剧场,583702,m3u-4.29,exact_name,30,583702
+4.30,CCTV风云足球,H1630,CN,风云足球,583730,m3u-4.30,exact_name,51,583730
+4.31,CCTV风云音乐,H1631,CN,风云音乐,583698,m3u-4.31,exact_name,35,583698
+4.32,CCTV世界地理,H1632,CN,世界地理,583701,m3u-4.32,exact_name,64,583701
+4.33,CCTV兵器科技,H1633,CN,兵器科技,583703,m3u-4.33,exact_name,58,583703
+4.34,CCTV高尔夫网球,H1634,CN,高尔夫网球,,m3u-4.34,ambiguous_name,0,539874 | 583705
+4.35,CCTV央视文化精品,H1635,CN,央视精品,583706,m3u-4.35,exact_name,44,583706
+4.36,CCTV女性时尚,H1636,CN,女性时尚,583704,m3u-4.36,exact_name,37,583704
+4.37,CCTV第一剧场,H1637,CN,第一剧场,583699,m3u-4.37,exact_name,34,583699
+4.38,CCTV女性时尚,H1638,CN,女性时尚,583704,m3u-4.38,exact_name,37,583704
+4.40,CHC家庭影院,H1640,CN,CHC家庭影院,539900,m3u-4.40,exact_name,13,539900
+4.41,CHC动作电影,H1641,CN,CHC动作电影,,m3u-4.41,ambiguous_name,0,539759 | 583695
+4.50,刘德华,H1650,CN,刘德华,,m3u-4.50,name_not_found,0,
+4.51,许冠英,H1651,CN,许冠英,,m3u-4.51,name_not_found,0,
+4.52,李连杰,H1652,CN,李连杰,,m3u-4.52,name_not_found,0,
+4.53,周润发,H1653,CN,周润发,,m3u-4.53,name_not_found,0,
+4.54,周星星,H1654,CN,周星星,,m3u-4.54,name_not_found,0,
+4.55,洪金宝,H1655,CN,洪金宝,,m3u-4.55,name_not_found,0,
+5.1,梁家辉,H1701,CN,梁家辉,,m3u-5.1,name_not_found,0,
+5.2,洪金宝,H1702,CN,洪金宝,,m3u-5.2,name_not_found,0,
+5.3,五福星,H1703,CN,五福星,,m3u-5.3,name_not_found,0,
+5.4,古天乐,H1704,CN,古天乐,,m3u-5.4,name_not_found,0,
+5.5,邱淑贞,H1705,CN,邱淑贞,,m3u-5.5,name_not_found,0,
+5.6,高分动作,H1706,CN,高分动作,,m3u-5.6,name_not_found,0,
+5.7,不挤影院,H1707,CN,不挤影院,,m3u-5.7,name_not_found,0,
+5.8,黑帮斗争,H1708,CN,黑帮斗争,,m3u-5.8,name_not_found,0,
+5.10,女神系列,H1710,CN,女神系列,,m3u-5.10,name_not_found,0,
+5.11,经典女神,H1711,CN,经典女神,,m3u-5.11,name_not_found,0,
+5.12,许氏三杰,H1712,CN,许氏三杰,,m3u-5.12,name_not_found,0,
+5.13,经典港片,H1713,CN,经典港片,,m3u-5.13,name_not_found,0,
+5.14,镖行天下,H1714,CN,镖行天下,,m3u-5.14,name_not_found,0,
+5.16,搞笑恐怖,H1716,CN,搞笑恐怖,,m3u-5.16,name_not_found,0,
+5.17,死神来了,H1717,CN,死神来了,,m3u-5.17,name_not_found,0,
+5.18,超异能族,H1718,CN,超异能族,,m3u-5.18,name_not_found,0,
+5.19,古墓系列,H1719,CN,古墓系列,,m3u-5.19,name_not_found,0,
+5.21,搞笑喜剧,H1721,CN,搞笑喜剧,,m3u-5.21,name_not_found,0,
+5.22,欢笑影院,H1722,CN,欢笑影院,,m3u-5.22,name_not_found,0,
+5.23,国产悬疑,H1723,CN,国产悬疑,,m3u-5.23,name_not_found,0,
+5.24,快意江湖,H1724,CN,快意江湖,,m3u-5.24,name_not_found,0,
+5.25,喜乐影院,H1725,CN,喜乐影院,,m3u-5.25,name_not_found,0,
+5.26,怪兽系列,H1726,CN,怪兽系列,,m3u-5.26,name_not_found,0,
+5.27,杰森斯坦,H1727,CN,杰森斯坦,,m3u-5.27,name_not_found,0,
+5.28,乡村爱情,H1728,CN,乡村爱情,,m3u-5.28,name_not_found,0,
+5.29,寻秦记,H1729,CN,寻秦记,,m3u-5.29,name_not_found,0,
+5.30,寻秦记,H1730,CN,寻秦记,,m3u-5.30,name_not_found,0,
+5.31,西游记,H1731,CN,西游记,,m3u-5.31,name_not_found,0,
+5.32,鹿鼎记,H1732,CN,鹿鼎记,,m3u-5.32,name_not_found,0,
+5.33,扫黄先锋,H1733,CN,扫黄先锋,,m3u-5.33,name_not_found,0,
+5.34,楚汉骄雄,H1734,CN,楚汉骄雄,,m3u-5.34,name_not_found,0,
+5.35,陀枪师姐,H1735,CN,陀枪师姐,,m3u-5.35,name_not_found,0,
+5.36,法证先锋,H1736,CN,法证先锋,,m3u-5.36,name_not_found,0,
+5.37,刑事侦缉,H1737,CN,刑事侦缉,,m3u-5.37,name_not_found,0,
+5.38,笑看风云,H1738,CN,笑看风云,,m3u-5.38,name_not_found,0,
+5.39,大唐双龙,H1739,CN,大唐双龙,,m3u-5.39,name_not_found,0,
+5.40,洗冤录,H1740,CN,洗冤录,,m3u-5.40,name_not_found,0,
+5.41,金枝欲孽,H1741,CN,金枝欲孽,,m3u-5.41,name_not_found,0,
+5.42,野蛮奶奶,H1742,CN,野蛮奶奶,,m3u-5.42,name_not_found,0,
+5.43,创世纪,H1743,CN,创世纪,,m3u-5.43,name_not_found,0,
+5.44,封神榜,H1744,CN,封神榜,,m3u-5.44,name_not_found,0,
+5.45,妙手仁心,H1745,CN,妙手仁心,,m3u-5.45,name_not_found,0,
+5.46,活佛济公,H1746,CN,活佛济公,,m3u-5.46,name_not_found,0,
+5.47,鹿鼎记98,H1747,CN,鹿鼎记98,,m3u-5.47,name_not_found,0,
+5.48,小李飞刀,H1748,CN,小李飞刀,,m3u-5.48,name_not_found,0,
+5.49,水月洞天,H1749,CN,水月洞天,,m3u-5.49,name_not_found,0,
+5.50,绝代双娇,H1750,CN,绝代双娇,,m3u-5.50,name_not_found,0,
+5.51,风云雄霸,H1751,CN,风云雄霸,,m3u-5.51,name_not_found,0,
+5.52,如懿传,H1752,CN,如懿传,,m3u-5.52,name_not_found,0,
+5.53,芈月传,H1753,CN,芈月传,,m3u-5.53,name_not_found,0,
+5.54,延禧攻略,H1754,CN,延禧攻略,,m3u-5.54,name_not_found,0,
+5.55,王子青蛙,H1755,CN,王子青蛙,,m3u-5.55,name_not_found,0,
+6.1,永夜星河,H1801,CN,永夜星河,,m3u-6.1,name_not_found,0,
+6.2,玫瑰故事,H1802,CN,玫瑰故事,,m3u-6.2,name_not_found,0,
+6.3,漫长季节,H1803,CN,漫长季节,,m3u-6.3,name_not_found,0,
+6.4,梦华录,H1804,CN,梦华录,,m3u-6.4,name_not_found,0,
+6.5,乌龙院闯,H1805,CN,乌龙院闯,,m3u-6.5,name_not_found,0,
+6.6,新楚留香,H1806,CN,新楚留香,,m3u-6.6,name_not_found,0,
+6.7,新楚留香,H1807,CN,新楚留香,,m3u-6.7,name_not_found,0,
+6.8,无心法师,H1808,CN,无心法师,,m3u-6.8,name_not_found,0,
+6.10,海绵宝宝,H1810,CN,海绵宝宝,,m3u-6.10,name_not_found,0,
+6.12,叮当全集,H1812,CN,叮当全集,,m3u-6.12,name_not_found,0,
+6.13,樱桃小丸,H1813,CN,樱桃小丸,,m3u-6.13,name_not_found,0,
+6.14,猫和老鼠,H1814,CN,猫和老鼠,,m3u-6.14,name_not_found,0,
+6.15,精绝古城,H1815,CN,精绝古城,,m3u-6.15,name_not_found,0,
+6.16,怒晴湘西,H1816,CN,怒晴湘西,,m3u-6.16,name_not_found,0,
+6.17,龙岭迷窟,H1817,CN,龙岭迷窟,,m3u-6.17,name_not_found,0,
+6.18,云南虫谷,H1818,CN,云南虫谷,,m3u-6.18,name_not_found,0,
+6.19,JJ斗地主,H1819,CN,JJ斗地主,,m3u-6.19,name_not_found,0,
+6.20,亮剑,H1820,CN,亮剑,,m3u-6.20,name_not_found,0,
+6.21,民兵葛二,H1821,CN,民兵葛二,,m3u-6.21,name_not_found,0,
+6.22,我的团长,H1822,CN,我的团长,,m3u-6.22,name_not_found,0,
+6.23,铁道游击,H1823,CN,铁道游击,,m3u-6.23,name_not_found,0,
+6.24,铁梨花,H1824,CN,铁梨花,,m3u-6.24,name_not_found,0,
+6.25,康熙微服,H1825,CN,康熙微服,,m3u-6.25,name_not_found,0,
+6.26,御赐仵作,H1826,CN,御赐仵作,,m3u-6.26,name_not_found,0,
+6.27,新水浒传,H1827,CN,新水浒传,,m3u-6.27,name_not_found,0,
+6.28,开端,H1828,CN,开端,,m3u-6.28,name_not_found,0,
+6.29,神探狄仁,H1829,CN,神探狄仁,,m3u-6.29,name_not_found,0,
+6.30,三国演义,H1830,CN,三国演义,,m3u-6.30,name_not_found,0,
+6.31,新三国演,H1831,CN,新三国演,,m3u-6.31,name_not_found,0,
+6.32,问心,H1832,CN,问心,,m3u-6.32,name_not_found,0,
+6.33,家有儿女,H1833,CN,家有儿女,,m3u-6.33,name_not_found,0,
+6.34,全职高手,H1834,CN,全职高手,,m3u-6.34,name_not_found,0,
+6.35,炊事班的,H1835,CN,炊事班的,,m3u-6.35,name_not_found,0,
+6.36,医馆笑传,H1836,CN,医馆笑传,,m3u-6.36,name_not_found,0,
+6.37,杨光生活,H1837,CN,杨光生活,,m3u-6.37,name_not_found,0,
+6.38,陈情令,H1838,CN,陈情令,,m3u-6.38,name_not_found,0,
+6.39,神医喜来,H1839,CN,神医喜来,,m3u-6.39,name_not_found,0,
+6.40,大宋提刑,H1840,CN,大宋提刑,,m3u-6.40,name_not_found,0,
+6.41,鹊刀门传,H1841,CN,鹊刀门传,,m3u-6.41,name_not_found,0,
+6.42,白鹿原,H1842,CN,白鹿原,,m3u-6.42,name_not_found,0,
+6.43,长相思,H1843,CN,长相思,,m3u-6.43,name_not_found,0,
+6.44,你是我的,H1844,CN,你是我的,,m3u-6.44,name_not_found,0,
+6.45,一代枭雄,H1845,CN,一代枭雄,,m3u-6.45,name_not_found,0,
+6.46,庆余年,H1846,CN,庆余年,,m3u-6.46,name_not_found,0,
+6.47,铁齿铜牙,H1847,CN,铁齿铜牙,,m3u-6.47,name_not_found,0,
+6.48,镖行天下,H1848,CN,镖行天下,,m3u-6.48,name_not_found,0,
+6.49,雪中悍刀,H1849,CN,雪中悍刀,,m3u-6.49,name_not_found,0,
+6.50,星汉灿烂,H1850,CN,星汉灿烂,,m3u-6.50,name_not_found,0,
+6.51,将夜,H1851,CN,将夜,,m3u-6.51,name_not_found,0,
+6.52,父母爱情,H1852,CN,父母爱情,,m3u-6.52,name_not_found,0,
+6.53,大染坊,H1853,CN,大染坊,,m3u-6.53,name_not_found,0,
+6.54,地下交通,H1854,CN,地下交通,,m3u-6.54,name_not_found,0,
+6.55,邻里一家,H1855,CN,邻里一家,,m3u-6.55,name_not_found,0,
+7.1,雍正王朝,H1901,CN,雍正王朝,,m3u-7.1,name_not_found,0,
+7.2,士兵突击,H1902,CN,士兵突击,,m3u-7.2,name_not_found,0,
+7.3,爱情公寓,H1903,CN,爱情公寓,,m3u-7.3,name_not_found,0,
+7.4,电视剧一,H1904,CN,电视剧一,,m3u-7.4,name_not_found,0,
+7.5,电视剧二,H1905,CN,电视剧二,,m3u-7.5,name_not_found,0,
+7.6,电视剧三,H1906,CN,电视剧三,,m3u-7.6,name_not_found,0,
+7.7,电视剧四,H1907,CN,电视剧四,,m3u-7.7,name_not_found,0,
+7.8,电视剧五,H1908,CN,电视剧五,,m3u-7.8,name_not_found,0,
+7.9,电视剧六,H1909,CN,电视剧六,,m3u-7.9,name_not_found,0,
+7.10,电视剧七,H1910,CN,电视剧七,,m3u-7.10,name_not_found,0,
+7.11,电视剧八,H1911,CN,电视剧八,,m3u-7.11,name_not_found,0,
+7.12,电视剧九,H1912,CN,电视剧九,,m3u-7.12,name_not_found,0,
+7.13,电视剧十,H1913,CN,电视剧十,,m3u-7.13,name_not_found,0,
+7.14,电视剧十一页,H1914,CN,电视剧十一页,,m3u-7.14,name_not_found,0,
+7.15,凤凰中文,H1915,HK,鳳凰衛視中文台,410378,m3u-7.15,exact_name,310,410378
+7.16,凤凰资讯,H1916,HK,鳳凰衛視資訊台,410355,m3u-7.16,exact_name,405,410355
+7.17,凤凰香港,H1917,HK,凤凰香港台,,m3u-7.17,name_not_found,0,
+7.18,TVB翡翠,H1918,HK,翡翠台,368366,m3u-7.18,exact_name,283,368366
+7.19,TVB无线新闻,H1919,HK,無綫新聞台,368359,m3u-7.19,exact_name,346,368359
+7.20,TVB_Plus,H1920,HK,TVB Plus,368361,m3u-7.20,exact_name,238,368361
+7.21,TVB娱乐新闻,H1921,HK,娛樂新聞台,368323,m3u-7.21,exact_name,308,368323
+7.22,香港国际卫视,H1922,HK,香港国际卫视,,m3u-7.22,name_not_found,0,
+7.23,香港面包台,H1923,HK,香港面包台,,m3u-7.23,name_not_found,0,
+7.24,viu剧集,H1924,HK,viu剧集,,m3u-7.24,name_not_found,0,
+7.25,ViuTV,H1925,HK,ViuTV,565569,m3u-7.25,exact_name,248,565569
+7.26,ViuTV6,H1926,HK,ViuTVsix,565551,m3u-7.26,exact_name,212,565551
+7.27,HOY76,H1927,HK,HOY 76,,m3u-7.27,name_not_found,0,
+7.28,hoy78,H1928,HK,HOY 78,,m3u-7.28,name_not_found,0,
+7.29,RTHK32,H1929,CN,RTHK32,,m3u-7.29,name_not_found,0,
+7.30,Now新闻,H1930,HK,Now新闻,,m3u-7.30,name_not_found,0,
+7.31,Now财经,H1931,HK,Now财经,,m3u-7.31,name_not_found,0,
+7.32,Now爆谷(粤),H1932,HK,Now 爆谷台,410285,m3u-7.32,exact_name,96,410285
+7.33,Now星影(粤),H1933,HK,Now爆谷星影台,410286,m3u-7.33,exact_name,95,410286
+7.34,Now星影(国),H1934,HK,Now爆谷星影台,410286,m3u-7.34,exact_name,95,410286
+7.35,Now爆谷(国),H1935,HK,Now 爆谷台,410285,m3u-7.35,exact_name,96,410285
+7.36,Now华剧,H1936,HK,Now华剧,,m3u-7.36,name_not_found,0,
+7.37,NowPlus,H1937,HK,NowPlus,,m3u-7.37,name_not_found,0,
+7.38,TVB明珠剧集,H1938,HK,TVB明珠剧集,,m3u-7.38,name_not_found,0,
+7.39,TVBE,H1939,HK,TVBE,,m3u-7.39,name_not_found,0,
+7.44,天映经典2,H1944,CN,天映经典2,,m3u-7.44,name_not_found,0,
+7.46,天映频道2,H1946,CN,天映频道2,,m3u-7.46,name_not_found,0,
+7.47,有线18赛马,H1947,CN,有线18赛马,,m3u-7.47,name_not_found,0,
+7.48,有线18备用,H1948,CN,有线18备用,,m3u-7.48,name_not_found,0,
+7.49,重温经典,H1949,CN,重温经典,,m3u-7.49,name_not_found,0,
+7.50,澳门Macau,H1950,CN,澳門-Macau,,m3u-7.50,name_not_found,0,
+7.51,ECHO北美生活,H1951,CN,ECHO北美生活,,m3u-7.51,name_not_found,0,
+7.52,澳门体育,H1952,CN,澳門體育,,m3u-7.52,name_not_found,0,
+7.53,澳门综艺,H1953,CN,澳門綜藝,,m3u-7.53,name_not_found,0,
+7.54,澳门莲花,H1954,CN,澳门莲花,,m3u-7.54,name_not_found,0,
+8.1,新媒体C+,H2001,CN,新媒体C+,,m3u-8.1,name_not_found,0,
+8.2,巴士的AITV,H2002,CN,巴士的AITV,,m3u-8.2,name_not_found,0,
+8.3,凤凰中文,H2003,HK,鳳凰衛視中文台,410378,m3u-8.3,exact_name,310,410378
+8.4,凤凰资讯,H2004,HK,鳳凰衛視資訊台,410355,m3u-8.4,exact_name,405,410355
+8.5,凤凰香港,H2005,HK,凤凰香港台,,m3u-8.5,name_not_found,0,
+8.7,翡翠台,H2007,HK,翡翠台,368366,m3u-8.7,exact_name,283,368366
+8.9,無綫新聞台,H2009,HK,無綫新聞台,368359,m3u-8.9,exact_name,346,368359
+8.10,TVB Plus,H2010,HK,TVB Plus,368361,m3u-8.10,exact_name,238,368361
+8.11,亞洲劇台,H2011,CN,亞洲劇台,,m3u-8.11,name_not_found,0,
+8.12,娛樂新聞台,H2012,CN,娛樂新聞台,,m3u-8.12,name_not_found,0,
+8.13,戲曲台,H2013,CN,戲曲台,,m3u-8.13,name_not_found,0,
+8.14,TVB少儿,H2014,HK,TVB少儿,,m3u-8.14,name_not_found,0,
+8.15,美亞電影台,H2015,CN,美亞電影台,,m3u-8.15,name_not_found,0,
+8.16,Thrill,H2016,CN,Thrill,,m3u-8.16,name_not_found,0,
+8.17,天映經典頻道,H2017,CN,天映經典頻道,,m3u-8.17,name_not_found,0,
+8.18,PopC,H2018,CN,PopC,,m3u-8.18,name_not_found,0,
+8.19,myTV TVB FREE,H2019,HK,myTV TVB FREE,,m3u-8.19,name_not_found,0,
+8.20,myTV TVB 18台,H2020,HK,myTV SUPER 18台,368334,m3u-8.20,exact_name,165,368334
+8.21,TVB EYT,H2021,HK,TVB EYT,,m3u-8.21,name_not_found,0,
+8.22,TVB識食,H2022,HK,TVB識食,,m3u-8.22,name_not_found,0,
+8.23,TVB識嘆,H2023,HK,TVB識嘆,,m3u-8.23,name_not_found,0,
+8.24,TVB Music,H2024,HK,TVB Music,,m3u-8.24,name_not_found,0,
+8.25,TVB煲劇,H2025,HK,TVB煲劇,,m3u-8.25,name_not_found,0,
+8.26,TVB劇場,H2026,HK,TVB劇場,,m3u-8.26,name_not_found,0,
+8.27,TVB話當年,H2027,HK,TVB話當年,,m3u-8.27,name_not_found,0,
+8.28,TVB Sports,H2028,HK,TVB Sports,,m3u-8.28,name_not_found,0,
+8.30,中旺电视,H2030,CN,中旺电视,,m3u-8.30,name_not_found,0,
+8.32,东森超视,H2032,TW,东森超视,,m3u-8.32,name_not_found,0,
+8.34,TVB Plus,H2034,HK,TVB Plus,368361,m3u-8.34,exact_name,238,368361
+8.35,TVB Plus备用,H2035,HK,TVB Plus备用,,m3u-8.35,name_not_found,0,
+8.36,TVB Plus 2,H2036,HK,TVB Plus 2,,m3u-8.36,name_not_found,0,
+8.37,有线18台,H2037,CN,有线18台,,m3u-8.37,name_not_found,0,
+8.38,有线18台1,H2038,CN,有线18台1,,m3u-8.38,name_not_found,0,
+8.39,18台 2,H2039,CN,18台 2,,m3u-8.39,name_not_found,0,
+8.40,有线18台备用,H2040,CN,有线18台备用,,m3u-8.40,name_not_found,0,
+8.41,凤凰资讯,H2041,HK,鳳凰衛視資訊台,410355,m3u-8.41,exact_name,405,410355
+8.42,凤凰中文,H2042,HK,鳳凰衛視中文台,410378,m3u-8.42,exact_name,310,410378
+8.43,凤凰香港,H2043,HK,凤凰香港台,,m3u-8.43,name_not_found,0,
+8.44,香港卫视频道,H2044,HK,香港卫视,,m3u-8.44,name_not_found,0,
+8.46,TVB 开,H2046,HK,TVB 开,,m3u-8.46,name_not_found,0,
+8.50,重温经典,H2050,CN,重温经典,,m3u-8.50,name_not_found,0,
+8.51,广州综合,H2051,CN,广州综合,,m3u-8.51,name_not_found,0,
+8.52,广州新闻,H2052,CN,广州新闻,539887,m3u-8.52,exact_name,18,539887
+8.53,广州南国都市,H2053,CN,广州南国都市,,m3u-8.53,name_not_found,0,
+8.54,HOY-76,H2054,HK,HOY 76,,m3u-8.54,name_not_found,0,
+8.55,HOY-77,H2055,HK,HOY 77,,m3u-8.55,name_not_found,0,
+9.1,HOY-78,H2101,HK,HOY 78,,m3u-9.1,name_not_found,0,
+9.2,港台电视31,H2102,HK,港台电视31,368550,m3u-9.2,exact_name,287,368550
+9.3,港台电视32,H2103,HK,港台电视32,368551,m3u-9.3,exact_name,355,368551
+9.4,BBC Earth,H2104,CN,BBC Earth,,m3u-9.4,name_not_found,0,
+9.5,TVB翡翠台,H2105,HK,翡翠台,368366,m3u-9.5,exact_name,283,368366
+9.6,TVB翡翠台,H2106,HK,翡翠台,368366,m3u-9.6,exact_name,283,368366
+9.7,TVB明珠台,H2107,HK,明珠台,368369,m3u-9.7,exact_name,220,368369
+9.8,TVBPlus,H2108,HK,TVB Plus,368361,m3u-9.8,exact_name,238,368361
+9.9,TVBPlus,H2109,HK,TVB Plus,368361,m3u-9.9,exact_name,238,368361
+9.10,无线新闻台,H2110,HK,無綫新聞台,368359,m3u-9.10,exact_name,346,368359
+9.11,无线新闻台,H2111,HK,無綫新聞台,368359,m3u-9.11,exact_name,346,368359
+9.12,Now新聞台,H2112,HK,Now新聞台,410344,m3u-9.12,exact_name,301,410344
+9.13,Now新聞台,H2113,HK,Now新聞台,410344,m3u-9.13,exact_name,301,410344
+9.14,Now財經台,H2114,HK,Now財經台,410345,m3u-9.14,exact_name,280,410345
+9.15,Now財經台,H2115,HK,Now財經台,410345,m3u-9.15,exact_name,280,410345
+9.16,HOY76,H2116,HK,HOY 76,,m3u-9.16,name_not_found,0,
+9.17,HOY77,H2117,HK,HOY 77,,m3u-9.17,name_not_found,0,
+9.18,HOY78,H2118,HK,HOY 78,,m3u-9.18,name_not_found,0,
+9.19,ViuTV,H2119,HK,ViuTV,565569,m3u-9.19,exact_name,248,565569
+9.20,ViuTV6,H2120,HK,ViuTVsix,565551,m3u-9.20,exact_name,212,565551
+9.25,娛樂新聞台,H2125,CN,娛樂新聞台,,m3u-9.25,name_not_found,0,
+9.26,娛樂新聞台,H2126,CN,娛樂新聞台,,m3u-9.26,name_not_found,0,
+9.27,黄金华剧台,H2127,HK,黃金華劇台,368351,m3u-9.27,exact_name,175,368351
+9.28,黃金翡翠台,H2128,HK,黃金翡翠台,368358,m3u-9.28,exact_name,173,368358
+9.29,千禧经典台,H2129,CN,千禧經典台,,m3u-9.29,name_not_found,0,
+9.30,粵語片,H2130,CN,粵語片台,,m3u-9.30,name_not_found,0,
+9.31,戲曲台,H2131,CN,戲曲台,,m3u-9.31,name_not_found,0,
+9.32,TVB亞洲劇台,H2132,HK,亞洲劇台,368335,m3u-9.32,exact_name,165,368335
+9.33,TVB華語劇台,H2133,HK,華語劇台,368344,m3u-9.33,exact_name,245,368344
+9.34,SUPERFREE,H2134,HK,SUPER FREE,368376,m3u-9.34,exact_name,221,368376
+9.35,SuperEYT,H2135,HK,SuperEYT,,m3u-9.35,name_not_found,0,
+9.36,Super劇場,H2136,HK,Super劇場,430555,m3u-9.36,exact_name,209,430555
+9.37,Super煲劇,H2137,HK,Super煲劇,430551,m3u-9.37,exact_name,397,430551
+9.38,Super奖门人,H2138,HK,Super奖门人,,m3u-9.38,name_not_found,0,
+9.39,Super話當年,H2139,HK,Super話當年,,m3u-9.39,name_not_found,0,
+9.40,Super識嘆,H2140,HK,Super識嘆,430552,m3u-9.40,exact_name,315,430552
+9.41,Super識食,H2141,HK,SUPER識食,430554,m3u-9.41,exact_name,414,430554
+9.42,Super金曲,H2142,HK,SUPER金曲,431161,m3u-9.42,exact_name,264,431161
+9.43,SuperMusic,H2143,HK,SUPER Music,430553,m3u-9.43,exact_name,113,430553
+9.44,POPC,H2144,CN,PopC,,m3u-9.44,name_not_found,0,
+9.45,Thrill,H2145,CN,Thrill,,m3u-9.45,name_not_found,0,
+9.46,RockAction,H2146,CN,ROCK Action,,m3u-9.46,name_not_found,0,
+9.47,RockEntertainment,H2147,CN,ROCK Entertainment,,m3u-9.47,name_not_found,0,
+9.48,天映经典,H2148,CN,天映經典頻道,,m3u-9.48,name_not_found,0,
+9.49,天映经典,H2149,CN,天映經典頻道,,m3u-9.49,name_not_found,0,
+9.50,澳门莲花,H2150,CN,澳门莲花,,m3u-9.50,name_not_found,0,
+9.51,美亞電影台,H2151,CN,美亞電影台,,m3u-9.51,name_not_found,0,
+9.53,Love Nature,H2153,CN,Love Nature HD,,m3u-9.53,name_not_found,0,
+9.54,GlobalTrekker,H2154,CN,Global Trekker,,m3u-9.54,name_not_found,0,
+9.55,Animax,H2155,CN,Animax,,m3u-9.55,name_not_found,0,
+10.1,Nickelodeon,H2201,CN,Nickelodeon,,m3u-10.1,name_not_found,0,
+10.2,NickJr儿童频道,H2202,CN,Nick Jr. 兒童頻道,,m3u-10.2,name_not_found,0,
+10.3,RTHK31,H2203,CN,RTHK31,,m3u-10.3,name_not_found,0,
+10.4,RTHK32,H2204,CN,RTHK32,,m3u-10.4,name_not_found,0,
+10.5,凤凰中文,H2205,HK,鳳凰衛視中文台,410378,m3u-10.5,exact_name,310,410378
+10.6,凤凰资讯,H2206,HK,鳳凰衛視資訊台,410355,m3u-10.6,exact_name,405,410355
+10.7,凤凰香港,H2207,HK,凤凰香港台,,m3u-10.7,name_not_found,0,
+10.8,TVB翡翠台,H2208,HK,翡翠台,368366,m3u-10.8,exact_name,283,368366
+10.9,TVB翡翠台,H2209,HK,翡翠台,368366,m3u-10.9,exact_name,283,368366
+10.10,TVB明珠台,H2210,HK,明珠台,368369,m3u-10.10,exact_name,220,368369
+10.11,TVB明珠台,H2211,HK,明珠台,368369,m3u-10.11,exact_name,220,368369
+10.12,TVBPlus,H2212,HK,TVB Plus,368361,m3u-10.12,exact_name,238,368361
+10.13,TVBPlus,H2213,HK,TVB Plus,368361,m3u-10.13,exact_name,238,368361
+10.14,无线新闻台,H2214,HK,無綫新聞台,368359,m3u-10.14,exact_name,346,368359
+10.15,无线新闻台,H2215,HK,無綫新聞台,368359,m3u-10.15,exact_name,346,368359
+10.16,Now直播台,H2216,HK,Now直播台,410343,m3u-10.16,exact_name,65,410343
+10.17,Now直播台,H2217,HK,Now直播台,410343,m3u-10.17,exact_name,65,410343
+10.18,Now新聞台,H2218,HK,Now新聞台,410344,m3u-10.18,exact_name,301,410344
+10.19,Now新聞台,H2219,HK,Now新聞台,410344,m3u-10.19,exact_name,301,410344
+10.20,Now財經台,H2220,HK,Now財經台,410345,m3u-10.20,exact_name,280,410345
+10.21,Now財經台,H2221,HK,Now財經台,410345,m3u-10.21,exact_name,280,410345
+10.22,HOY76,H2222,HK,HOY 76,,m3u-10.22,name_not_found,0,
+10.23,HOY76,H2223,HK,HOY 76,,m3u-10.23,name_not_found,0,
+10.24,HOY77,H2224,HK,HOY 77,,m3u-10.24,name_not_found,0,
+10.25,HOY77,H2225,HK,HOY 77,,m3u-10.25,name_not_found,0,
+10.26,HOY78,H2226,HK,HOY 78,,m3u-10.26,name_not_found,0,
+10.27,HOY78,H2227,HK,HOY 78,,m3u-10.27,name_not_found,0,
+10.28,ViuTV,H2228,HK,ViuTV,565569,m3u-10.28,exact_name,248,565569
+10.29,ViuTV,H2229,HK,ViuTV,565569,m3u-10.29,exact_name,248,565569
+10.30,ViuTV6,H2230,HK,ViuTVsix,565551,m3u-10.30,exact_name,212,565551
+10.31,ViuTV6,H2231,HK,ViuTVsix,565551,m3u-10.31,exact_name,212,565551
+10.36,娛樂新聞台,H2236,CN,娛樂新聞台,,m3u-10.36,name_not_found,0,
+10.37,娛樂新聞台,H2237,CN,娛樂新聞台,,m3u-10.37,name_not_found,0,
+10.38,黄金华剧台,H2238,HK,黃金華劇台,368351,m3u-10.38,exact_name,175,368351
+10.39,黄金华剧台,H2239,HK,黃金華劇台,368351,m3u-10.39,exact_name,175,368351
+10.40,黃金翡翠台,H2240,HK,黃金翡翠台,368358,m3u-10.40,exact_name,173,368358
+10.41,黃金翡翠台,H2241,HK,黃金翡翠台,368358,m3u-10.41,exact_name,173,368358
+10.42,千禧经典台,H2242,CN,千禧經典台,,m3u-10.42,name_not_found,0,
+10.43,千禧经典台,H2243,CN,千禧經典台,,m3u-10.43,name_not_found,0,
+10.44,粵語片,H2244,CN,粵語片台,,m3u-10.44,name_not_found,0,
+10.45,粵語片,H2245,CN,粵語片台,,m3u-10.45,name_not_found,0,
+10.46,戲曲台,H2246,CN,戲曲台,,m3u-10.46,name_not_found,0,
+10.47,戲曲台,H2247,CN,戲曲台,,m3u-10.47,name_not_found,0,
+10.48,TVB亞洲劇台,H2248,HK,亞洲劇台,368335,m3u-10.48,exact_name,165,368335
+10.49,TVB亞洲劇台,H2249,HK,亞洲劇台,368335,m3u-10.49,exact_name,165,368335
+10.50,TVB華語劇台,H2250,HK,華語劇台,368344,m3u-10.50,exact_name,245,368344
+10.51,TVB華語劇台,H2251,HK,華語劇台,368344,m3u-10.51,exact_name,245,368344
+10.52,SUPERFREE,H2252,HK,SUPER FREE,368376,m3u-10.52,exact_name,221,368376
+10.53,SUPERFREE,H2253,HK,SUPER FREE,368376,m3u-10.53,exact_name,221,368376
+10.54,SuperEYT,H2254,HK,SuperEYT,,m3u-10.54,name_not_found,0,
+10.55,Super劇場,H2255,HK,Super劇場,430555,m3u-10.55,exact_name,209,430555
+11.1,Super煲劇,H2301,HK,Super煲劇,430551,m3u-11.1,exact_name,397,430551
+11.2,Super奖门人,H2302,HK,Super奖门人,,m3u-11.2,name_not_found,0,
+11.3,Super話當年,H2303,HK,Super話當年,,m3u-11.3,name_not_found,0,
+11.4,Super識嘆,H2304,HK,Super識嘆,430552,m3u-11.4,exact_name,315,430552
+11.5,Super識食,H2305,HK,SUPER識食,430554,m3u-11.5,exact_name,414,430554
+11.6,Super金曲,H2306,HK,SUPER金曲,431161,m3u-11.6,exact_name,264,431161
+11.7,SuperMusic,H2307,HK,SUPER Music,430553,m3u-11.7,exact_name,113,430553
+11.8,天映经典,H2308,CN,天映經典頻道,,m3u-11.8,name_not_found,0,
+11.9,天映经典,H2309,CN,天映經典頻道,,m3u-11.9,name_not_found,0,
+11.10,澳门莲花,H2310,CN,澳门莲花,,m3u-11.10,name_not_found,0,
+11.11,澳门莲花,H2311,CN,澳门莲花,,m3u-11.11,name_not_found,0,
+11.12,美亞電影台,H2312,CN,美亞電影台,,m3u-11.12,name_not_found,0,
+11.13,美亞電影台,H2313,CN,美亞電影台,,m3u-11.13,name_not_found,0,
+11.14,Now爆谷台,H2314,HK,Now爆谷台,,m3u-11.14,name_not_found,0,
+11.15,Now星影台,H2315,HK,Now星影台,,m3u-11.15,name_not_found,0,
+11.16,RockAction,H2316,CN,ROCK Action,,m3u-11.16,name_not_found,0,
+11.17,RockAction,H2317,CN,ROCK Action,,m3u-11.17,name_not_found,0,
+11.18,RockEntertainment,H2318,CN,ROCK Entertainment,,m3u-11.18,name_not_found,0,
+11.19,RockEntertainment,H2319,CN,ROCK Entertainment,,m3u-11.19,name_not_found,0,
+11.20,RockExtreme,H2320,CN,RockExtreme,,m3u-11.20,name_not_found,0,
+11.23,POPC,H2323,CN,PopC,,m3u-11.23,name_not_found,0,
+11.24,POPC,H2324,CN,PopC,,m3u-11.24,name_not_found,0,
+11.25,Thrill,H2325,CN,Thrill,,m3u-11.25,name_not_found,0,
+11.26,Thrill,H2326,CN,Thrill,,m3u-11.26,name_not_found,0,
+11.27,RTHK31,H2327,CN,RTHK31,,m3u-11.27,name_not_found,0,
+11.28,RTHK31,H2328,CN,RTHK31,,m3u-11.28,name_not_found,0,
+11.29,RTHK32,H2329,CN,RTHK32,,m3u-11.29,name_not_found,0,
+11.30,RTHK32,H2330,CN,RTHK32,,m3u-11.30,name_not_found,0,
+11.31,RTHK33,H2331,CN,RTHK33,,m3u-11.31,name_not_found,0,
+11.32,RTHK34,H2332,CN,RTHK34,,m3u-11.32,name_not_found,0,
+11.33,五星体育,H2333,CN,五星体育,,m3u-11.33,name_not_found,0,
+11.34,五星体育二线,H2334,CN,五星体育二线,,m3u-11.34,name_not_found,0,
+11.35,广东体育一线,H2335,CN,广东体育一线,,m3u-11.35,name_not_found,0,
+11.36,广东体育二线,H2336,CN,广东体育二线,,m3u-11.36,name_not_found,0,
+11.37,广东体育三线,H2337,CN,广东体育三线,,m3u-11.37,name_not_found,0,
+11.38,CBA直播台每晚7:10分,H2338,CN,CBA直播台每晚7:10分,,m3u-11.38,name_not_found,0,
+11.39,咪咕综合体育,H2339,CN,咪咕综合体育,539799,m3u-11.39,exact_name,1,539799
+11.40,咪咕精彩足球,H2340,CN,咪咕精彩足球,,m3u-11.40,name_not_found,0,
+11.41,足球联赛1,H2341,CN,足球联赛1,,m3u-11.41,name_not_found,0,
+11.42,足球联赛2,H2342,CN,足球联赛2,,m3u-11.42,name_not_found,0,
+11.43,足球联赛3,H2343,CN,足球联赛3,,m3u-11.43,name_not_found,0,
+11.44,足球联赛4,H2344,CN,足球联赛4,,m3u-11.44,name_not_found,0,
+11.45,足球联赛5,H2345,CN,足球联赛5,,m3u-11.45,name_not_found,0,
+11.46,足球联赛6,H2346,CN,足球联赛6,,m3u-11.46,name_not_found,0,
+11.47,足球联赛7,H2347,CN,足球联赛7,,m3u-11.47,name_not_found,0,
+11.48,足球联赛8,H2348,CN,足球联赛8,,m3u-11.48,name_not_found,0,
+11.49,足球联赛9,H2349,CN,足球联赛9,,m3u-11.49,name_not_found,0,
+11.50,足球联赛10,H2350,CN,足球联赛10,,m3u-11.50,name_not_found,0,
+11.51,足球联赛11,H2351,CN,足球联赛11,,m3u-11.51,name_not_found,0,
+11.52,足球联赛12,H2352,CN,足球联赛12,,m3u-11.52,name_not_found,0,
+11.53,足球联赛13,H2353,CN,足球联赛13,,m3u-11.53,name_not_found,0,
+11.54,足球联赛14,H2354,CN,足球联赛14,,m3u-11.54,name_not_found,0,
+11.55,足球联赛15,H2355,CN,足球联赛15,,m3u-11.55,name_not_found,0,
+12.1,足球联赛16,H2401,CN,足球联赛16,,m3u-12.1,name_not_found,0,
+12.2,足球联赛17,H2402,CN,足球联赛17,,m3u-12.2,name_not_found,0,
+12.3,足球联赛18,H2403,CN,足球联赛18,,m3u-12.3,name_not_found,0,
+12.4,足球联赛19,H2404,CN,足球联赛19,,m3u-12.4,name_not_found,0,
+12.5,足球联赛20,H2405,CN,足球联赛20,,m3u-12.5,name_not_found,0,
+12.6,足球联赛21,H2406,CN,足球联赛21,,m3u-12.6,name_not_found,0,
+12.7,足球联赛22,H2407,CN,足球联赛22,,m3u-12.7,name_not_found,0,
+12.8,足球联赛25,H2408,CN,足球联赛25,,m3u-12.8,name_not_found,0,
+12.9,全民热练,H2409,CN,全民热练,,m3u-12.9,name_not_found,0,
+12.10,足球联赛40_4k265,H2410,CN,足球联赛40_4k265,,m3u-12.10,name_not_found,0,
+12.11,燃情世界杯,H2411,CN,燃情世界杯,,m3u-12.11,name_not_found,0,
+12.12,咪咕01,H2412,CN,咪咕01,,m3u-12.12,name_not_found,0,
+12.13,咪咕02,H2413,CN,咪咕02,,m3u-12.13,name_not_found,0,
+12.14,咪咕03,H2414,CN,咪咕03,,m3u-12.14,name_not_found,0,
+12.15,咪咕04,H2415,CN,咪咕04,,m3u-12.15,name_not_found,0,
+12.16,咪咕05,H2416,CN,咪咕05,,m3u-12.16,name_not_found,0,
+12.17,咪咕06,H2417,CN,咪咕06,,m3u-12.17,name_not_found,0,
+12.18,咪咕07,H2418,CN,咪咕07,,m3u-12.18,name_not_found,0,
+12.19,咪咕08,H2419,CN,咪咕08,,m3u-12.19,name_not_found,0,
+12.20,咪咕09,H2420,CN,咪咕09,,m3u-12.20,name_not_found,0,
+12.21,咪咕10,H2421,CN,咪咕10,,m3u-12.21,name_not_found,0,
+12.22,哒啵赛事,H2422,CN,哒啵赛事,,m3u-12.22,name_not_found,0,
+12.23,哒啵电竞,H2423,CN,哒啵电竞,,m3u-12.23,name_not_found,0,
+12.24,咪咕PPTV1,H2424,CN,咪咕PPTV1,,m3u-12.24,name_not_found,0,
+12.25,咪咕PPTV2,H2425,CN,咪咕PPTV2,,m3u-12.25,name_not_found,0,
+12.26,咪咕PPTV3,H2426,CN,咪咕PPTV3,,m3u-12.26,name_not_found,0,
+12.27,咪咕PPTV4,H2427,CN,咪咕PPTV4,,m3u-12.27,name_not_found,0,
+12.28,咪咕PPTV5,H2428,CN,咪咕PPTV5,,m3u-12.28,name_not_found,0,
+12.29,咪咕PPTV6,H2429,CN,咪咕PPTV6,,m3u-12.29,name_not_found,0,
+12.30,咪咕PPTV7,H2430,CN,咪咕PPTV7,,m3u-12.30,name_not_found,0,
+12.31,咪咕PPTV8,H2431,CN,咪咕PPTV8,,m3u-12.31,name_not_found,0,
+12.32,咪咕PPTV9,H2432,CN,咪咕PPTV9,,m3u-12.32,name_not_found,0,
+12.33,咪咕PPTV10,H2433,CN,咪咕PPTV10,,m3u-12.33,name_not_found,0,
+15.36,[咪咕体育日报] 无标题 无标题 咪咕体育日报 第241期,H2736,CN,[咪咕体育日报] 无标题 无标题 咪咕体育日报 第241期,,m3u-15.36,name_not_found,0,
+17.41,[咪咕体育日报] 无标题 无标题 咪咕体育日报 第240期,H2941,CN,[咪咕体育日报] 无标题 无标题 咪咕体育日报 第240期,,m3u-17.41,name_not_found,0,
+17.53,[NBA] 无标题 《球你别说了》76人是伪强队吗？ 《球你别说了》苏群领衔辩论76人实力强弱！库里受伤对勇士影响如何？,H2953,CN,[NBA] 无标题 《球你别说了》76人是伪强队吗？ 《球你别说了》苏群领衔辩论76人实力强弱！库里受伤对勇士影响如何？,,m3u-17.53,name_not_found,0,
+17.54,[NBA] 无标题 《球你别说了》76人是伪强队吗？ 球你别说了,H2954,CN,[NBA] 无标题 《球你别说了》76人是伪强队吗？ 球你别说了,,m3u-17.54,name_not_found,0,
+18.19,[CBA] 无标题 篮球公园丨篮下人生——张茹 【篮球公园】重返家乡球队！继续战斗不负热爱！走进张茹的篮下人生,H3019,CN,[CBA] 无标题 篮球公园丨篮下人生——张茹 【篮球公园】重返家乡球队！继续战斗不负热爱！走进张茹的篮下人生,,m3u-18.19,name_not_found,0,
+18.20,[CBA] 无标题 篮球公园丨篮下人生——张茹 CCTV5,H3020,CN,[CBA] 无标题 篮球公园丨篮下人生——张茹 CCTV5,,m3u-18.20,name_not_found,0,
+18.41,[咪咕体育日报] 无标题 无标题,H3041,CN,[咪咕体育日报] 无标题 无标题,,m3u-18.41,name_not_found,0,
+20.51,英超1,H3251,CN,英超1,,m3u-20.51,name_not_found,0,
+20.52,NowNBA,H3252,HK,NowNBA,,m3u-20.52,name_not_found,0,
+20.53,Now体育,H3253,HK,Now体育,,m3u-20.53,name_not_found,0,
+20.54,Now英超,H3254,HK,Now英超,,m3u-20.54,name_not_found,0,
+20.55,NowSports1,H3255,HK,NowSports1,,m3u-20.55,name_not_found,0,
+21.1,NowSports2,H3301,HK,NowSports2,,m3u-21.1,name_not_found,0,
+21.2,NowSports3,H3302,HK,NowSports3,,m3u-21.2,name_not_found,0,
+21.3,NowSports4,H3303,HK,NowSports4,,m3u-21.3,name_not_found,0,
+21.4,NowSports5,H3304,HK,NowSports5,,m3u-21.4,name_not_found,0,
+21.5,NowSports6,H3305,HK,NowSports6,,m3u-21.5,name_not_found,0,
+21.6,NowSports7,H3306,HK,NowSports7,,m3u-21.6,name_not_found,0,
+21.7,TNTSports2,H3307,CN,TNTSports2,,m3u-21.7,name_not_found,0,
+21.8,TNTSports3,H3308,CN,TNTSports3,,m3u-21.8,name_not_found,0,
+21.9,TNTSports4,H3309,CN,TNTSports4,,m3u-21.9,name_not_found,0,
+21.10,beINSports1,H3310,CN,beINSports1,,m3u-21.10,name_not_found,0,
+21.11,beINSports2,H3311,CN,beINSports2,,m3u-21.11,name_not_found,0,
+21.12,beINSports3,H3312,CN,beINSports3,,m3u-21.12,name_not_found,0,
+21.13,beINSports XTRA,H3313,CN,beINSports XTRA,,m3u-21.13,name_not_found,0,
+21.14,TSN1,H3314,CN,TSN1,,m3u-21.14,name_not_found,0,
+21.15,TSN2,H3315,CN,TSN2,,m3u-21.15,name_not_found,0,
+21.16,TSN3,H3316,CN,TSN3,,m3u-21.16,name_not_found,0,
+21.17,TSN4,H3317,CN,TSN4,,m3u-21.17,name_not_found,0,
+21.18,TSN5,H3318,CN,TSN5,,m3u-21.18,name_not_found,0,
+21.19,欧洲体育1,H3319,CN,欧洲体育1,,m3u-21.19,name_not_found,0,
+21.20,欧洲体育2,H3320,CN,欧洲体育2,,m3u-21.20,name_not_found,0,
+21.21,ESPNU,H3321,CN,ESPNU,,m3u-21.21,name_not_found,0,
+21.22,ESPN,H3322,CN,ESPN,,m3u-21.22,name_not_found,0,
+21.23,ESPN 2,H3323,CN,ESPN 2,,m3u-21.23,name_not_found,0,
+21.24,NBA TV Philippines,H3324,CN,NBA TV Philippines,,m3u-21.24,name_not_found,0,
+21.25,Sky_Mix,H3325,CN,Sky_Mix,,m3u-21.25,name_not_found,0,
+21.26,Sky_Cricket,H3326,CN,Sky_Cricket,,m3u-21.26,name_not_found,0,
+21.27,Sky_MainEvent,H3327,CN,Sky_MainEvent,,m3u-21.27,name_not_found,0,
+21.28,SKY_PREMIER_LEAGUE,H3328,CN,SKY_PREMIER_LEAGUE,,m3u-21.28,name_not_found,0,
+21.29,Sky_Racing,H3329,CN,Sky_Racing,,m3u-21.29,name_not_found,0,
+21.30,ESPN 4,H3330,CN,ESPN 4,,m3u-21.30,name_not_found,0,
+21.31,Sky_sports+,H3331,CN,Sky_sports+,,m3u-21.31,name_not_found,0,
+21.32,Sky_Tennis,H3332,CN,Sky_Tennis,,m3u-21.32,name_not_found,0,
+21.33,Sky_Golf,H3333,CN,Sky_Golf,,m3u-21.33,name_not_found,0,
+21.34,JSports1,H3334,CN,JSports1,,m3u-21.34,name_not_found,0,
+21.35,JSports2,H3335,CN,JSports2,,m3u-21.35,name_not_found,0,
+21.36,JSports3,H3336,CN,JSports3,,m3u-21.36,name_not_found,0,
+21.37,JSports4,H3337,CN,JSports4,,m3u-21.37,name_not_found,0,
+21.38,ESPN 4,H3338,CN,ESPN 4,,m3u-21.38,name_not_found,0,
+21.39,UFC,H3339,CN,UFC,,m3u-21.39,name_not_found,0,
+21.40,NBATV,H3340,CN,NBATV,,m3u-21.40,name_not_found,0,
+21.41,RED BULL TV 红牛极限运动,H3341,CN,RED BULL TV 红牛极限运动,,m3u-21.41,name_not_found,0,
+21.42,WWE,H3342,CN,WWE,,m3u-21.42,name_not_found,0,
+21.43,博斯运动1,H3343,CN,博斯運動一台,,m3u-21.43,name_not_found,0,
+21.44,博斯网球,H3344,CN,博斯網球台,,m3u-21.44,name_not_found,0,
+21.45,五星体育,H3345,CN,五星体育,,m3u-21.45,name_not_found,0,
+21.46,智林體育,H3346,CN,智林體育,,m3u-21.46,name_not_found,0,
+21.47,甘霖體育,H3347,CN,甘霖體育,,m3u-21.47,name_not_found,0,
+21.48,MyVideo體育,H3348,CN,MyVideo體育,,m3u-21.48,name_not_found,0,
+21.49,DAZN體育,H3349,CN,DAZN體育,,m3u-21.49,name_not_found,0,
+21.50,NOW英超,H3350,HK,NOW英超,,m3u-21.50,name_not_found,0,
+21.51,劲爆体育,H3351,CN,劲爆体育,539746,m3u-21.51,exact_name,8,539746
+21.52,博斯無限,H3352,CN,博斯無限,,m3u-21.52,name_not_found,0,
+21.53,NowSports1,H3353,HK,NowSports1,,m3u-21.53,name_not_found,0,
+21.54,NowSports2,H3354,HK,NowSports2,,m3u-21.54,name_not_found,0,
+21.55,NowSports3,H3355,HK,NowSports3,,m3u-21.55,name_not_found,0,
+22.1,NowSports4,H3401,HK,NowSports4,,m3u-22.1,name_not_found,0,
+22.2,NowSports6,H3402,HK,NowSports6,,m3u-22.2,name_not_found,0,
+22.3,NowSports7,H3403,HK,NowSports7,,m3u-22.3,name_not_found,0,
+22.4,Hub Sports1,H3404,CN,Hub Sports1,,m3u-22.4,name_not_found,0,
+22.5,Hub Sports2,H3405,CN,Hub Sports2,,m3u-22.5,name_not_found,0,
+22.6,Hub Sports3,H3406,CN,Hub Sports3,,m3u-22.6,name_not_found,0,
+22.7,beIN Sports1,H3407,CN,beIN Sports1,,m3u-22.7,name_not_found,0,
+22.8,beIN Sports2,H3408,CN,beIN Sports2,,m3u-22.8,name_not_found,0,
+22.9,beIN Sports3,H3409,CN,beIN Sports3,,m3u-22.9,name_not_found,0,
+22.10,Hub Premier1,H3410,CN,Hub Premier1,,m3u-22.10,name_not_found,0,
+22.11,Hub Premier2,H3411,CN,Hub Premier2,,m3u-22.11,name_not_found,0,
+22.12,Hub Premier3,H3412,CN,Hub Premier3,,m3u-22.12,name_not_found,0,
+22.13,FIGHT SPORTS,H3413,CN,FIGHT SPORTS,,m3u-22.13,name_not_found,0,
+22.14,SPOTV1,H3414,CN,SPOTV1,,m3u-22.14,name_not_found,0,
+22.15,SPOTV2,H3415,CN,SPOTV2,,m3u-22.15,name_not_found,0,
+22.16,NowSports1,H3416,HK,NowSports1,,m3u-22.16,name_not_found,0,
+22.17,NowSports2,H3417,HK,NowSports2,,m3u-22.17,name_not_found,0,
+22.18,NowSports3,H3418,HK,NowSports3,,m3u-22.18,name_not_found,0,
+22.19,NowSports4,H3419,HK,NowSports4,,m3u-22.19,name_not_found,0,
+22.20,NowSports5,H3420,HK,NowSports5,,m3u-22.20,name_not_found,0,
+22.21,NowSports6,H3421,HK,NowSports6,,m3u-22.21,name_not_found,0,
+22.22,NowSports7,H3422,HK,NowSports7,,m3u-22.22,name_not_found,0,
+22.23,Now630,H3423,HK,Now630,,m3u-22.23,name_not_found,0,
+22.24,英超,H3424,CN,英超,,m3u-22.24,name_not_found,0,
+22.25,Now英超1,H3425,HK,Now英超1,,m3u-22.25,name_not_found,0,
+22.26,Now英超2,H3426,HK,Now英超2,,m3u-22.26,name_not_found,0,
+22.27,Now英超3,H3427,HK,Now英超3,,m3u-22.27,name_not_found,0,
+22.28,Now英超4,H3428,HK,Now英超4,,m3u-22.28,name_not_found,0,
+22.29,Now英超5,H3429,HK,Now英超5,,m3u-22.29,name_not_found,0,
+22.30,Now英超6,H3430,HK,Now英超6,,m3u-22.30,name_not_found,0,
+22.31,Now英超7,H3431,HK,Now英超7,,m3u-22.31,name_not_found,0,
+22.32,Now英超8,H3432,HK,Now英超8,,m3u-22.32,name_not_found,0,
+22.35,Now爆谷,H3435,HK,Now爆谷,,m3u-22.35,name_not_found,0,
+22.36,Now星影,H3436,HK,Now星影,,m3u-22.36,name_not_found,0,
+22.37,Now华剧,H3437,HK,Now华剧,,m3u-22.37,name_not_found,0,
+22.38,NowGolf2,H3438,HK,NowGolf2,,m3u-22.38,name_not_found,0,
+22.39,NowGolf3,H3439,HK,NowGolf3,,m3u-22.39,name_not_found,0,
+22.40,Now668賽馬,H3440,HK,Now668賽馬,,m3u-22.40,name_not_found,0,
+22.41,ViuTV,H3441,HK,ViuTV,565569,m3u-22.41,exact_name,248,565569
+22.42,Viu剧集,H3442,HK,Viu剧集,,m3u-22.42,name_not_found,0,
+22.43,Now紫金,H3443,HK,Now紫金,,m3u-22.43,name_not_found,0,
+22.44,Now直播,H3444,HK,Now直播,,m3u-22.44,name_not_found,0,
+22.45,Now新聞,H3445,HK,Now新聞,,m3u-22.45,name_not_found,0,
+22.46,Now財經,H3446,HK,Now財經,,m3u-22.46,name_not_found,0,
+22.47,曼聯電視,H3447,CN,曼聯電視,,m3u-22.47,name_not_found,0,
+22.48,NBA ch641,H3448,CN,NBA ch641,,m3u-22.48,name_not_found,0,
+22.49,BNA ch642,H3449,CN,BNA ch642,,m3u-22.49,name_not_found,0,
+22.50,Now ch647,H3450,HK,Now ch647,,m3u-22.50,name_not_found,0,
+22.51,Premier Sports,H3451,CN,Premier Sports,,m3u-22.51,name_not_found,0,
+22.52,beIN SPORTS 1,H3452,CN,beIN SPORTS 1,,m3u-22.52,name_not_found,0,
+22.53,beIN SPORTS 2,H3453,CN,beIN SPORTS 2,,m3u-22.53,name_not_found,0,
+22.54,beIN SPORTS 3,H3454,CN,beIN SPORTS 3,,m3u-22.54,name_not_found,0,
+22.55,HBO,H3455,CN,HBO,,m3u-22.55,name_not_found,0,
+23.1,HBO Hits,H3501,CN,HBO Hits,,m3u-23.1,name_not_found,0,
+23.2,HBO Family,H3502,CN,HBO Family,,m3u-23.2,name_not_found,0,
+23.3,HBO Signature,H3503,CN,HBO Signature,,m3u-23.3,name_not_found,0,
+23.4,Animax,H3504,CN,Animax,,m3u-23.4,name_not_found,0,
+23.5,鳳凰中文,H3505,HK,鳳凰中文,,m3u-23.5,name_not_found,0,
+23.6,鳳凰資訊,H3506,HK,鳳凰資訊,,m3u-23.6,name_not_found,0,
+23.7,凤凰香港,H3507,HK,凤凰香港台,,m3u-23.7,name_not_found,0,
+23.8,NowSports1,H3508,HK,NowSports1,,m3u-23.8,name_not_found,0,
+23.9,NowSports1,H3509,HK,NowSports1,,m3u-23.9,name_not_found,0,
+23.10,NowSports2,H3510,HK,NowSports2,,m3u-23.10,name_not_found,0,
+23.11,NowSports2,H3511,HK,NowSports2,,m3u-23.11,name_not_found,0,
+23.12,NowSports3,H3512,HK,NowSports3,,m3u-23.12,name_not_found,0,
+23.13,NowSports4,H3513,HK,NowSports4,,m3u-23.13,name_not_found,0,
+23.14,NowSports5,H3514,HK,NowSports5,,m3u-23.14,name_not_found,0,
+23.15,NowSports6,H3515,HK,NowSports6,,m3u-23.15,name_not_found,0,
+23.16,NowSports7,H3516,HK,NowSports7,,m3u-23.16,name_not_found,0,
+23.17,NowSports630,H3517,HK,NowSports630,,m3u-23.17,name_not_found,0,
+23.18,NowSports英超,H3518,HK,NowSports英超,,m3u-23.18,name_not_found,0,
+23.19,NowSports英超1台,H3519,HK,NowSports英超1台,,m3u-23.19,name_not_found,0,
+23.20,NowSports英超1台,H3520,HK,NowSports英超1台,,m3u-23.20,name_not_found,0,
+23.21,NowSports英超2台,H3521,HK,NowSports英超2台,,m3u-23.21,name_not_found,0,
+23.22,NowSports英超2台,H3522,HK,NowSports英超2台,,m3u-23.22,name_not_found,0,
+23.23,NowSports英超3台,H3523,HK,NowSports英超3台,,m3u-23.23,name_not_found,0,
+23.24,NowSports英超4台,H3524,HK,NowSports英超4台,,m3u-23.24,name_not_found,0,
+23.25,NowSports英超5台,H3525,HK,NowSports英超5台,,m3u-23.25,name_not_found,0,
+23.26,NowSports英超6台,H3526,HK,NowSports英超6台,,m3u-23.26,name_not_found,0,
+23.27,BeINSports 1,H3527,CN,BeINSports 1,,m3u-23.27,name_not_found,0,
+23.28,BeINSports 1,H3528,CN,BeINSports 1,,m3u-23.28,name_not_found,0,
+23.29,BeINSports 2,H3529,CN,BeINSports 2,,m3u-23.29,name_not_found,0,
+23.30,BeINSports 2,H3530,CN,BeINSports 2,,m3u-23.30,name_not_found,0,
+23.31,BeINSports 3,H3531,CN,BeINSports 3,,m3u-23.31,name_not_found,0,
+23.32,BeINSports 3,H3532,CN,BeINSports 3,,m3u-23.32,name_not_found,0,
+23.33,Now Golf 2,H3533,HK,Now Golf 2,410420,m3u-23.33,exact_name,83,410420
+23.34,Now Golf 3,H3534,HK,Now Golf 3,410421,m3u-23.34,exact_name,74,410421
+23.35,MUTV,H3535,CN,MUTV,,m3u-23.35,name_not_found,0,
+23.36,MUTV,H3536,CN,MUTV,,m3u-23.36,name_not_found,0,
+23.37,NBA,H3537,CN,NBA,,m3u-23.37,name_not_found,0,
+23.38,Now668跑马台,H3538,HK,Now668跑马台,,m3u-23.38,name_not_found,0,
+23.39,有線18台,H3539,CN,有線18台,,m3u-23.39,name_not_found,0,
+23.40,無線18台,H3540,CN,無線18台,,m3u-23.40,name_not_found,0,
+23.41,無線18台,H3541,CN,無線18台,,m3u-23.41,name_not_found,0,
+23.42,mySUPERSports,H3542,HK,mySUPERSports,,m3u-23.42,name_not_found,0,
+23.43,mySUPER直播足球2台,H3543,HK,mySUPER直播足球2台,,m3u-23.43,name_not_found,0,
+23.44,mySUPER直播足球3台,H3544,HK,mySUPER直播足球3台,,m3u-23.44,name_not_found,0,
+23.45,mySUPER直播足球4台,H3545,HK,mySUPER直播足球4台,,m3u-23.45,name_not_found,0,
+23.46,mySUPER直播足球5台,H3546,HK,mySUPER直播足球5台,,m3u-23.46,name_not_found,0,
+23.47,DAZN1,H3547,CN,DAZN1,,m3u-23.47,name_not_found,0,
+23.48,DAZN1,H3548,CN,DAZN1,,m3u-23.48,name_not_found,0,
+23.49,DAZN2,H3549,CN,DAZN2,,m3u-23.49,name_not_found,0,
+23.50,DAZN2,H3550,CN,DAZN2,,m3u-23.50,name_not_found,0,
+23.51,广东体育,H3551,CN,广东体育,572488,m3u-23.51,no_current_programmes,0,572488
+23.52,广东体育,H3552,CN,广东体育,572488,m3u-23.52,no_current_programmes,0,572488
+23.53,纬来体育,H3553,TW,纬来体育,,m3u-23.53,name_not_found,0,
+23.54,纬来体育,H3554,TW,纬来体育,,m3u-23.54,name_not_found,0,
+23.55,博斯运动1,H3555,CN,博斯運動一台,,m3u-23.55,name_not_found,0,
+24.1,博斯运动1,H3601,CN,博斯運動一台,,m3u-24.1,name_not_found,0,
+24.2,博斯运动2,H3602,CN,博斯運動二台,,m3u-24.2,name_not_found,0,
+24.3,博斯运动2,H3603,CN,博斯運動二台,,m3u-24.3,name_not_found,0,
+24.4,博斯高球1,H3604,CN,博斯高球台,,m3u-24.4,name_not_found,0,
+24.5,博斯高球1,H3605,CN,博斯高球台,,m3u-24.5,name_not_found,0,
+24.6,博斯高球2,H3606,CN,博斯高球二台,,m3u-24.6,name_not_found,0,
+24.7,博斯高球2,H3607,CN,博斯高球二台,,m3u-24.7,name_not_found,0,
+24.8,博斯网球,H3608,CN,博斯網球台,,m3u-24.8,name_not_found,0,
+24.9,博斯网球,H3609,CN,博斯網球台,,m3u-24.9,name_not_found,0,
+24.10,博斯魅力,H3610,CN,博斯魅力,,m3u-24.10,name_not_found,0,
+24.11,博斯无限,H3611,CN,博斯无限,,m3u-24.11,name_not_found,0,
+24.12,博斯无限2,H3612,CN,博斯无限2,,m3u-24.12,name_not_found,0,
+24.13,博斯无限2,H3613,CN,博斯无限2,,m3u-24.13,name_not_found,0,
+24.14,爱尔达体育1,H3614,CN,爱尔达体育1,,m3u-24.14,name_not_found,0,
+24.15,爱尔达体育1,H3615,CN,爱尔达体育1,,m3u-24.15,name_not_found,0,
+24.16,爱尔达体育2,H3616,CN,爱尔达体育2,,m3u-24.16,name_not_found,0,
+24.17,爱尔达体育2,H3617,CN,爱尔达体育2,,m3u-24.17,name_not_found,0,
+24.18,爱尔达体育3,H3618,CN,爱尔达体育3,,m3u-24.18,name_not_found,0,
+24.19,爱尔达体育3,H3619,CN,爱尔达体育3,,m3u-24.19,name_not_found,0,
+24.20,爱尔达体育4,H3620,CN,爱尔达体育4,,m3u-24.20,name_not_found,0,
+24.21,爱尔达体育4,H3621,CN,爱尔达体育4,,m3u-24.21,name_not_found,0,
+24.22,ELTA体育MAX1,H3622,CN,ELTA体育MAX1,,m3u-24.22,name_not_found,0,
+24.23,ELTA体育MAX1,H3623,CN,ELTA体育MAX1,,m3u-24.23,name_not_found,0,
+24.24,ELTA体育MAX2,H3624,CN,ELTA体育MAX2,,m3u-24.24,name_not_found,0,
+24.25,ELTA体育MAX2,H3625,CN,ELTA体育MAX2,,m3u-24.25,name_not_found,0,
+24.26,ELTA体育MAX3,H3626,CN,ELTA体育MAX3,,m3u-24.26,name_not_found,0,
+24.27,ELTA体育MAX3,H3627,CN,ELTA体育MAX3,,m3u-24.27,name_not_found,0,
+24.28,ELTA体育MAX4,H3628,CN,ELTA体育MAX4,,m3u-24.28,name_not_found,0,
+24.29,ELTA体育MAX4,H3629,CN,ELTA体育MAX4,,m3u-24.29,name_not_found,0,
+24.30,Skysports Golf,H3630,CN,Skysports Golf,,m3u-24.30,name_not_found,0,
+24.31,Skysports action,H3631,CN,Skysports action,,m3u-24.31,name_not_found,0,
+24.32,Skysports Tennis,H3632,CN,Skysports Tennis,,m3u-24.32,name_not_found,0,
+24.33,Skysports F1,H3633,CN,Skysports F1,,m3u-24.33,name_not_found,0,
+24.34,Skysports Football,H3634,CN,Skysports Football,,m3u-24.34,name_not_found,0,
+24.35,Skysports MainEvent,H3635,CN,Skysports MainEvent,,m3u-24.35,name_not_found,0,
+24.36,Skysports MainEvent,H3636,CN,Skysports MainEvent,,m3u-24.36,name_not_found,0,
+24.37,Skysports Cricket,H3637,CN,Skysports Cricket,,m3u-24.37,name_not_found,0,
+24.38,Skysports premiereleague,H3638,CN,Skysports premiereleague,,m3u-24.38,name_not_found,0,
+24.39,Skysports Racing,H3639,CN,Skysports Racing,,m3u-24.39,name_not_found,0,
+24.40,Skysports Mix,H3640,CN,Skysports Mix,,m3u-24.40,name_not_found,0,
+24.41,SkySportsNews,H3641,CN,SkySportsNews,,m3u-24.41,name_not_found,0,
+24.42,Golf Channel,H3642,CN,Golf Channel,,m3u-24.42,name_not_found,0,
+24.43,Golf Channel,H3643,CN,Golf Channel,,m3u-24.43,name_not_found,0,
+24.44,Sony Sports1,H3644,CN,Sony Sports1,,m3u-24.44,name_not_found,0,
+24.45,Sony Sports2,H3645,CN,Sony Sports2,,m3u-24.45,name_not_found,0,
+24.46,Sony Sports3,H3646,CN,Sony Sports3,,m3u-24.46,name_not_found,0,
+24.47,TNT Sports1,H3647,CN,TNT Sports1,,m3u-24.47,name_not_found,0,
+24.48,TNT Sports2,H3648,CN,TNT Sports2,,m3u-24.48,name_not_found,0,
+24.49,TNT Sports3,H3649,CN,TNT Sports3,,m3u-24.49,name_not_found,0,
+24.50,TNT Sports4,H3650,CN,TNT Sports4,,m3u-24.50,name_not_found,0,
+24.51,TSN1,H3651,CN,TSN1,,m3u-24.51,name_not_found,0,
+24.52,TSN2,H3652,CN,TSN2,,m3u-24.52,name_not_found,0,
+24.53,TSN3,H3653,CN,TSN3,,m3u-24.53,name_not_found,0,
+24.54,TSN4,H3654,CN,TSN4,,m3u-24.54,name_not_found,0,
+24.55,ESPN,H3655,CN,ESPN,,m3u-24.55,name_not_found,0,
+25.1,ESPN2,H3701,CN,ESPN2,,m3u-25.1,name_not_found,0,
+25.2,ESPNU,H3702,CN,ESPNU,,m3u-25.2,name_not_found,0,
+25.3,浙江少儿,H3703,CN,浙江少儿,539691,m3u-25.3,no_current_programmes,0,539691
+25.4,优漫卡通,H3704,CN,优漫卡通,,m3u-25.4,name_not_found,0,
+25.5,嘉佳卡通,H3705,CN,嘉佳卡通,,m3u-25.5,name_not_found,0,
+25.6,央视少儿,H3706,CN,CCTV-14 少儿,545946,m3u-25.6,exact_name,87,545946
+25.7,金鹰卡通,H3707,CN,金鹰卡通,583687,m3u-25.7,exact_name,161,583687
+25.8,卡酷少儿,H3708,CN,BRTV卡酷少儿,545993,m3u-25.8,no_current_programmes,0,545993
+25.9,云南少儿,H3709,CN,云南少儿,,m3u-25.9,name_not_found,0,
+25.19,非诚来扰,H3719,CN,非诚来扰,,m3u-25.19,name_not_found,0,
+25.20,幸福密码,H3720,CN,幸福密码,,m3u-25.20,name_not_found,0,
+25.21,狭路相逢,H3721,CN,狭路相逢,,m3u-25.21,name_not_found,0,
+25.22,最佳酒友,H3722,CN,最佳酒友,,m3u-25.22,name_not_found,0,
+25.23,整容归来,H3723,CN,整容归来,,m3u-25.23,name_not_found,0,
+25.24,老王卖瓜,H3724,CN,老王卖瓜,,m3u-25.24,name_not_found,0,
+25.25,策划,H3725,CN,策划,,m3u-25.25,name_not_found,0,
+25.26,不差钱,H3726,CN,不差钱,,m3u-25.26,name_not_found,0,
+25.27,就差钱,H3727,CN,就差钱,,m3u-25.27,name_not_found,0,
+25.29,捐助,H3729,CN,捐助,,m3u-25.29,name_not_found,0,
+25.30,捐助后传,H3730,CN,捐助后传,,m3u-25.30,name_not_found,0,
+25.31,小崔说事,H3731,CN,小崔说事,,m3u-25.31,name_not_found,0,
+25.32,小崔说事儿,H3732,CN,小崔说事儿,,m3u-25.32,name_not_found,0,
+25.33,中奖了,H3733,CN,中奖了,,m3u-25.33,name_not_found,0,
+25.34,功夫,H3734,CN,功夫,,m3u-25.34,name_not_found,0,
+25.35,相亲1,H3735,CN,相亲1,,m3u-25.35,name_not_found,0,
+25.36,相亲2,H3736,CN,相亲2,,m3u-25.36,name_not_found,0,
+25.37,钟点工,H3737,CN,钟点工,,m3u-25.37,name_not_found,0,
+25.38,火炬手,H3738,CN,火炬手,,m3u-25.38,name_not_found,0,
+25.39,火炬手,H3739,CN,火炬手,,m3u-25.39,name_not_found,0,
+25.40,生日快乐,H3740,CN,生日快乐,,m3u-25.40,name_not_found,0,
+25.41,狭路相逢,H3741,CN,狭路相逢,,m3u-25.41,name_not_found,0,
+25.42,赵本山小品128分钟,H3742,CN,赵本山小品128分钟,,m3u-25.42,name_not_found,0,
+25.43,阳仔演笑会,H3743,CN,阳仔演笑会,,m3u-25.43,name_not_found,0,
+25.44,阳仔演笑会2,H3744,CN,阳仔演笑会2,,m3u-25.44,name_not_found,0,
+25.45,同桌的你,H3745,CN,同桌的你,,m3u-25.45,name_not_found,0,
+25.46,中奖了,H3746,CN,中奖了,,m3u-25.46,name_not_found,0,
+25.47,有钱了,H3747,CN,有钱了,,m3u-25.47,name_not_found,0,
+25.48,小九老乐,H3748,CN,小九老乐,,m3u-25.48,name_not_found,0,
+25.49,办班,H3749,CN,办班,,m3u-25.49,name_not_found,0,
+25.50,年前年后,H3750,CN,年前年后,,m3u-25.50,name_not_found,0,
+25.51,卖梨,H3751,CN,卖梨,,m3u-25.51,name_not_found,0,
+25.52,城市打工妹,H3752,CN,城市打工妹,,m3u-25.52,name_not_found,0,
+25.53,如此竞争,H3753,CN,如此竞争,,m3u-25.53,name_not_found,0,
+25.54,儿子大了,H3754,CN,儿子大了,,m3u-25.54,name_not_found,0,
+25.55,同学会,H3755,CN,同学会,,m3u-25.55,name_not_found,0,
+26.1,拜年,H3801,CN,拜年,,m3u-26.1,name_not_found,0,
+26.2,新虎口遐想,H3802,CN,新虎口遐想,,m3u-26.2,name_not_found,0,
+26.3,冯巩郭冬临狗不理包子,H3803,CN,冯巩郭冬临狗不理包子,,m3u-26.3,name_not_found,0,
+26.4,牛群冯巩领导冒号,H3804,CN,牛群冯巩领导冒号,,m3u-26.4,name_not_found,0,
+26.5,冯巩相声,H3805,CN,冯巩相声,,m3u-26.5,name_not_found,0,
+26.6,牛群冯巩我的儿子,H3806,CN,牛群冯巩我的儿子,,m3u-26.6,name_not_found,0,
+26.7,牛群冯巩两个弄潮儿,H3807,CN,牛群冯巩两个弄潮儿,,m3u-26.7,name_not_found,0,
+26.8,要条件,H3808,CN,要条件,,m3u-26.8,name_not_found,0,
+26.9,策划,H3809,CN,策划,,m3u-26.9,name_not_found,0,
+26.10,狭路相逢,H3810,CN,狭路相逢,,m3u-26.10,name_not_found,0,
+26.11,吃面,H3811,CN,吃面,,m3u-26.11,name_not_found,0,
+26.12,吃面,H3812,CN,吃面,,m3u-26.12,name_not_found,0,
+26.13,非诚来扰,H3813,CN,非诚来扰,,m3u-26.13,name_not_found,0,
+26.14,幸福密码,H3814,CN,幸福密码,,m3u-26.14,name_not_found,0,
+26.15,狭路相逢,H3815,CN,狭路相逢,,m3u-26.15,name_not_found,0,
+26.16,最佳酒友,H3816,CN,最佳酒友,,m3u-26.16,name_not_found,0,
+26.17,整容归来,H3817,CN,整容归来,,m3u-26.17,name_not_found,0,
+26.18,老王卖瓜,H3818,CN,老王卖瓜,,m3u-26.18,name_not_found,0,
+26.19,策划,H3819,CN,策划,,m3u-26.19,name_not_found,0,
+26.21,捐助,H3821,CN,捐助,,m3u-26.21,name_not_found,0,
+26.22,捐助后传,H3822,CN,捐助后传,,m3u-26.22,name_not_found,0,
+26.23,小崔说事,H3823,CN,小崔说事,,m3u-26.23,name_not_found,0,
+26.24,小崔说事儿,H3824,CN,小崔说事儿,,m3u-26.24,name_not_found,0,
+26.25,中奖了,H3825,CN,中奖了,,m3u-26.25,name_not_found,0,
+26.26,功夫,H3826,CN,功夫,,m3u-26.26,name_not_found,0,
+26.27,小草,H3827,CN,小草,,m3u-26.27,name_not_found,0,
+26.28,小九老乐,H3828,CN,小九老乐,,m3u-26.28,name_not_found,0,
+26.29,办班,H3829,CN,办班,,m3u-26.29,name_not_found,0,
+26.30,年前年后,H3830,CN,年前年后,,m3u-26.30,name_not_found,0,
+26.31,卖梨,H3831,CN,卖梨,,m3u-26.31,name_not_found,0,
+26.32,城市打工妹,H3832,CN,城市打工妹,,m3u-26.32,name_not_found,0,
+26.33,如此竞争,H3833,CN,如此竞争,,m3u-26.33,name_not_found,0,
+26.34,儿子大了,H3834,CN,儿子大了,,m3u-26.34,name_not_found,0,
+26.35,“儿子”来了,H3835,CN,“儿子”来了,,m3u-26.35,name_not_found,0,
+26.36,同学会,H3836,CN,同学会,,m3u-26.36,name_not_found,0,
+26.37,拜年,H3837,CN,拜年,,m3u-26.37,name_not_found,0,
+26.38,新虎口遐想,H3838,CN,新虎口遐想,,m3u-26.38,name_not_found,0,
+26.39,冯巩郭冬临狗不理包子,H3839,CN,冯巩郭冬临狗不理包子,,m3u-26.39,name_not_found,0,
+26.40,牛群冯巩领导冒号,H3840,CN,牛群冯巩领导冒号,,m3u-26.40,name_not_found,0,
+26.41,冯巩相声,H3841,CN,冯巩相声,,m3u-26.41,name_not_found,0,
+26.42,牛群冯巩我的儿子,H3842,CN,牛群冯巩我的儿子,,m3u-26.42,name_not_found,0,
+26.43,牛群冯巩两个弄潮儿,H3843,CN,牛群冯巩两个弄潮儿,,m3u-26.43,name_not_found,0,
+26.44,要条件,H3844,CN,要条件,,m3u-26.44,name_not_found,0,
+26.45,小品《送水工》赵本山,H3845,CN,小品《送水工》赵本山,,m3u-26.45,name_not_found,0,
+26.46,小品《功夫》赵本山,H3846,CN,小品《功夫》赵本山,,m3u-26.46,name_not_found,0,
+26.47,相声《跟着媳妇当保姆》冯巩,H3847,CN,相声《跟着媳妇当保姆》冯巩,,m3u-26.47,name_not_found,0,
+26.48,赵四小品《借媳妇》笑死不管!,H3848,CN,赵四小品《借媳妇》笑死不管!,,m3u-26.48,name_not_found,0,
+26.49,休息区的故事,H3849,CN,休息区的故事,,m3u-26.49,name_not_found,0,
+26.50,发红包,H3850,CN,发红包,,m3u-26.50,name_not_found,0,
+26.51,真假老师,H3851,CN,真假老师,,m3u-26.51,name_not_found,0,
+26.52,真情永驻,H3852,CN,真情永驻,,m3u-26.52,name_not_found,0,
+26.53,快乐老爸,H3853,CN,快乐老爸,,m3u-26.53,name_not_found,0,
+26.54,小棉袄,H3854,CN,小棉袄,,m3u-26.54,name_not_found,0,
+26.55,赵四、赵本山、刘能、宋小宝小品集锦,H3855,CN,赵四、赵本山、刘能、宋小宝小品集锦,,m3u-26.55,name_not_found,0,
+27.1,赵本山、宋丹丹、宋小宝、宋晓峰喜剧小品合集,H3901,CN,赵本山、宋丹丹、宋小宝、宋晓峰喜剧小品合集,,m3u-27.1,name_not_found,0,
+27.2,刘谦纸牌魔术惊艳全场,H3902,CN,刘谦纸牌魔术惊艳全场,,m3u-27.2,name_not_found,0,
+27.3,那能一样吗,H3903,CN,那能一样吗,,m3u-27.3,name_not_found,0,
+27.4,导演的“心事”,H3904,CN,导演的“心事”,,m3u-27.4,name_not_found,0,
+27.5,寒舍不寒,H3905,CN,寒舍不寒,,m3u-27.5,name_not_found,0,
+27.6,开不了口,H3906,CN,开不了口,,m3u-27.6,name_not_found,0,
+27.7,坑,H3907,CN,坑,,m3u-27.7,name_not_found,0,
+27.8,对视50秒,H3908,CN,对视50秒,,m3u-27.8,name_not_found,0,
+27.9,恋爱保险,H3909,CN,恋爱保险,,m3u-27.9,name_not_found,0,
+27.10,同学会,H3910,CN,同学会,,m3u-27.10,name_not_found,0,
+27.11,同学会,H3911,CN,同学会,,m3u-27.11,name_not_found,0,
+27.12,街头卫士,H3912,CN,街头卫士,,m3u-27.12,name_not_found,0,
+27.13,开往春天的幸福,H3913,CN,开往春天的幸福,,m3u-27.13,name_not_found,0,
+27.14,开往春天的幸福,H3914,CN,开往春天的幸福,,m3u-27.14,name_not_found,0,
+27.15,你摊上事了,H3915,CN,你摊上事了,,m3u-27.15,name_not_found,0,
+27.16,演戏给你看,H3916,CN,演戏给你看,,m3u-27.16,name_not_found,0,
+27.17,父与子,H3917,CN,父与子,,m3u-27.17,name_not_found,0,
+27.18,还不还,H3918,CN,还不还,,m3u-27.18,name_not_found,0,
+27.19,喜上加喜,H3919,CN,喜上加喜,,m3u-27.19,name_not_found,0,
+27.20,暖冬,H3920,CN,暖冬,,m3u-27.20,name_not_found,0,
+27.21,演戏给你看,H3921,CN,演戏给你看,,m3u-27.21,name_not_found,0,
+27.22,演戏给你看,H3922,CN,演戏给你看,,m3u-27.22,name_not_found,0,
+27.23,酒后吐真言,H3923,CN,酒后吐真言,,m3u-27.23,name_not_found,0,
+27.24,廣東衛視,H3924,CN,广东卫视,,m3u-27.24,ambiguous_name,0,539712 | 545964 | 572174 | 583657
+27.25,深圳衛視,H3925,CN,深圳卫视,,m3u-27.25,ambiguous_name,0,539856 | 545979 | 573148 | 583658
+27.26,廣東體育,H3926,CN,广东体育,572488,m3u-27.26,no_current_programmes,0,572488
+27.27,廣東珠江,H3927,CN,广东珠江,539669,m3u-27.27,no_current_programmes,0,539669
+27.28,廣東少兒,H3928,CN,广东少儿,539770,m3u-27.28,no_current_programmes,0,539770
+27.29,廣東影視,H3929,CN,广东影视,539661,m3u-27.29,exact_name,6,539661
+27.31,廣東經濟,H3931,CN,廣東經濟,,m3u-27.31,name_not_found,0,
+27.32,廣東新聞,H3932,CN,广东新闻,539782,m3u-27.32,no_current_programmes,0,539782
+27.33,廣東民生,H3933,CN,广东民生,,m3u-27.33,name_not_found,0,
+27.34,嘉佳卡通,H3934,CN,嘉佳卡通,,m3u-27.34,name_not_found,0,
+27.35,嶺南戲曲,H3935,CN,嶺南戲曲,,m3u-27.35,name_not_found,0,
+27.36,江門綜合,H3936,CN,江门综合,544280,m3u-27.36,exact_name,9,544280
+27.37,廣州新聞,H3937,CN,广州新闻,539887,m3u-27.37,exact_name,18,539887
+27.38,深圳都市,H3938,CN,深圳都市,539820,m3u-27.38,exact_name,9,539820
+27.39,深圳電視劇,H3939,CN,深圳电视剧,539878,m3u-27.39,no_current_programmes,0,539878
+27.40,广州综合,H3940,CN,广州综合,,m3u-27.40,name_not_found,0,
+27.41,广州新闻,H3941,CN,广州新闻,539887,m3u-27.41,exact_name,18,539887
+27.42,广州南国都市,H3942,CN,广州南国都市,,m3u-27.42,name_not_found,0,
+27.43,大湾区卫视,H3943,CN,大湾区卫视,544268,m3u-27.43,exact_name,7,544268
+27.45,广东卫视,H3945,CN,广东卫视,,m3u-27.45,ambiguous_name,0,539712 | 545964 | 572174 | 583657
+27.46,广东珠江备用,H3946,CN,广东珠江备用,,m3u-27.46,name_not_found,0,
+27.47,广东新闻,H3947,CN,广东新闻,539782,m3u-27.47,no_current_programmes,0,539782
+27.48,广东民生,H3948,CN,广东民生,,m3u-27.48,name_not_found,0,
+27.49,广东体育备,H3949,CN,广东体育备,,m3u-27.49,name_not_found,0,
+27.50,广东影视备,H3950,CN,广东影视备,,m3u-27.50,name_not_found,0,
+27.51,广东少儿,H3951,CN,广东少儿,539770,m3u-27.51,no_current_programmes,0,539770
+27.52,嘉佳卡通,H3952,CN,嘉佳卡通,,m3u-27.52,name_not_found,0,
+27.53,南方购物,H3953,CN,南方购物,,m3u-27.53,name_not_found,0,
+27.54,岭南戏曲,H3954,CN,岭南戏曲,,m3u-27.54,name_not_found,0,
+27.55,广东移动,H3955,CN,广东移动,549179,m3u-27.55,no_current_programmes,0,549179
+28.1,现代教育,H4001,CN,现代教育,,m3u-28.1,name_not_found,0,
+28.2,广东台经典剧,H4002,CN,广东台经典剧,,m3u-28.2,name_not_found,0,
+28.3,纪录片,H4003,CN,纪录片,,m3u-28.3,name_not_found,0,
+28.6,汕头综合,H4006,CN,汕头综合,544388,m3u-28.6,exact_name,7,544388
+28.7,汕头经济生活,H4007,CN,汕头经济生活,544379,m3u-28.7,exact_name,11,544379
+28.8,广州综合,H4008,CN,广州综合,,m3u-28.8,name_not_found,0,
+28.9,广州综合,H4009,CN,广州综合,,m3u-28.9,name_not_found,0,
+28.10,广州南国都市,H4010,CN,广州南国都市,,m3u-28.10,name_not_found,0,
+28.11,嘉佳卡通,H4011,CN,嘉佳卡通,,m3u-28.11,name_not_found,0,
+28.12,广州综合,H4012,CN,广州综合,,m3u-28.12,name_not_found,0,
+28.13,广州综合,H4013,CN,广州综合,,m3u-28.13,name_not_found,0,
+28.14,广州新闻,H4014,CN,广州新闻,539887,m3u-28.14,exact_name,18,539887
+28.15,广州法治,H4015,CN,广州法治,,m3u-28.15,name_not_found,0,
+28.16,广州南国,H4016,CN,广州南国,,m3u-28.16,name_not_found,0,
+28.17,广州综合,H4017,CN,广州综合,,m3u-28.17,name_not_found,0,
+28.18,广州新闻,H4018,CN,广州新闻,539887,m3u-28.18,exact_name,18,539887
+28.19,广州法治,H4019,CN,广州法治,,m3u-28.19,name_not_found,0,
+28.20,深圳卫视,H4020,CN,深圳卫视,,m3u-28.20,ambiguous_name,0,539856 | 545979 | 573148 | 583658
+28.21,东莞新闻综合,H4021,CN,东莞新闻综合,,m3u-28.21,name_not_found,0,
+28.22,东莞生活资讯,H4022,CN,东莞生活资讯,,m3u-28.22,name_not_found,0,
+28.23,五华综合,H4023,CN,五华综合,,m3u-28.23,name_not_found,0,
+28.24,清远综合,H4024,CN,清远综合,,m3u-28.24,name_not_found,0,
+28.25,阳江综合,H4025,CN,阳江综合,,m3u-28.25,name_not_found,0,
+28.26,阳江生活,H4026,CN,阳江生活,,m3u-28.26,name_not_found,0,
+28.27,云浮综合,H4027,CN,云浮综合,,m3u-28.27,name_not_found,0,
+28.28,云浮文旅,H4028,CN,云浮文旅,,m3u-28.28,name_not_found,0,
+28.29,肇庆综合,H4029,CN,肇庆综合,,m3u-28.29,name_not_found,0,
+28.30,肇庆生活服务,H4030,CN,肇庆生活服务,,m3u-28.30,name_not_found,0,
+28.31,茂名信宜综合,H4031,CN,茂名信宜综合,,m3u-28.31,name_not_found,0,
+28.32,江门开平综合,H4032,CN,江门开平综合,,m3u-28.32,name_not_found,0,
+28.33,广东珠江,H4033,CN,广东珠江,539669,m3u-28.33,no_current_programmes,0,539669
+28.34,北京卫视,H4034,CN,北京卫视,,m3u-28.34,ambiguous_name,0,539726 | 545957 | 572173 | 583654
+28.36,北京文艺,H4036,CN,北京文艺,539736,m3u-28.36,exact_name,11,539736
+28.37,北京纪实科教,H4037,CN,北京纪实科教,,m3u-28.37,name_not_found,0,
+28.38,北京影视,H4038,CN,北京影视,539645,m3u-28.38,exact_name,13,539645
+28.39,北京财经,H4039,CN,北京财经,539872,m3u-28.39,exact_name,13,539872
+28.40,北京体育休闲,H4040,CN,北京体育休闲,584058,m3u-28.40,no_current_programmes,0,584058
+28.41,北京生活,H4041,CN,北京生活,539755,m3u-28.41,exact_name,13,539755
+28.42,北京新闻,H4042,CN,北京新闻,539647,m3u-28.42,exact_name,15,539647
+28.43,北京卡酷少儿,H4043,CN,北京卡酷少儿,,m3u-28.43,name_not_found,0,
+28.44,上海新闻综合,H4044,CN,上海新闻综合,539884,m3u-28.44,no_current_programmes,0,539884
+28.45,上视东方影视,H4045,CN,上视东方影视,539689,m3u-28.45,exact_name,13,539689
+28.46,上海第一财经,H4046,CN,上海第一财经,539769,m3u-28.46,no_current_programmes,0,539769
+28.47,上视东方影视,H4047,CN,上视东方影视,539689,m3u-28.47,exact_name,13,539689
+28.48,上海第一财经,H4048,CN,上海第一财经,539769,m3u-28.48,no_current_programmes,0,539769
+28.49,点掌财经,H4049,CN,点掌财经,,m3u-28.49,name_not_found,0,
+28.50,金山电视台,H4050,CN,金山电视台,,m3u-28.50,name_not_found,0,
+28.52,浙江卫视,H4052,CN,浙江卫视,,m3u-28.52,ambiguous_name,0,539700 | 545962 | 572160 | 583652
+28.53,浙江钱江,H4053,CN,浙江钱江,,m3u-28.53,name_not_found,0,
+28.54,浙江经济生活,H4054,CN,浙江经济生活,544270,m3u-28.54,exact_name,10,544270
+28.55,浙江教科影视,H4055,CN,浙江教科影视,539679,m3u-28.55,no_current_programmes,0,539679
+29.1,浙江民生休闲,H4101,CN,浙江民生休闲,539891,m3u-29.1,no_current_programmes,0,539891
+29.2,浙江新闻,H4102,CN,浙江新闻,,m3u-29.2,name_not_found,0,
+29.3,浙江少儿,H4103,CN,浙江少儿,539691,m3u-29.3,no_current_programmes,0,539691
+29.4,浙江国际,H4104,CN,浙江国际,539842,m3u-29.4,no_current_programmes,0,539842
+29.5,浙江好易购,H4105,CN,浙江好易购,,m3u-29.5,name_not_found,0,
+29.6,浙江之江纪录,H4106,CN,浙江之江纪录,,m3u-29.6,name_not_found,0,
+29.7,浙江卫视,H4107,CN,浙江卫视,,m3u-29.7,ambiguous_name,0,539700 | 545962 | 572160 | 583652
+29.8,萧山新闻综合,H4108,CN,萧山新闻综合,,m3u-29.8,name_not_found,0,
+29.10,杭州萧山综合,H4110,CN,杭州萧山综合,,m3u-29.10,name_not_found,0,
+29.11,杭州余杭平安,H4111,CN,杭州余杭平安,,m3u-29.11,name_not_found,0,
+29.12,杭州临安综合,H4112,CN,杭州临安综合,,m3u-29.12,name_not_found,0,
+29.13,杭州富阳新闻综合,H4113,CN,杭州富阳新闻综合,,m3u-29.13,name_not_found,0,
+29.14,杭州临平新闻,H4114,CN,杭州临平新闻,,m3u-29.14,name_not_found,0,
+29.15,杭州建德综合,H4115,CN,杭州建德综合,,m3u-29.15,name_not_found,0,
+29.16,杭州桐庐综合,H4116,CN,杭州桐庐综合,,m3u-29.16,name_not_found,0,
+29.19,余姚新闻综合,H4119,CN,余姚新闻综合,,m3u-29.19,name_not_found,0,
+29.20,余姚姚江文化,H4120,CN,余姚姚江文化,,m3u-29.20,name_not_found,0,
+29.21,宁波余姚生活,H4121,CN,宁波余姚生活,,m3u-29.21,name_not_found,0,
+29.22,宁波象山综合,H4122,CN,宁波象山综合,,m3u-29.22,name_not_found,0,
+29.23,温州乐清新闻,H4123,CN,温州乐清新闻,,m3u-29.23,name_not_found,0,
+29.24,温州乐清综合,H4124,CN,温州乐清综合,,m3u-29.24,name_not_found,0,
+29.25,温州永嘉新闻综合,H4125,CN,温州永嘉新闻综合,,m3u-29.25,name_not_found,0,
+29.26,衢州开化综合,H4126,CN,衢州开化综合,,m3u-29.26,name_not_found,0,
+29.27,衢州龙游生活,H4127,CN,衢州龙游生活,,m3u-29.27,name_not_found,0,
+29.28,衢州龙游综合,H4128,CN,衢州龙游综合,,m3u-29.28,name_not_found,0,
+29.29,衢州衢江综合,H4129,CN,衢州衢江综合,,m3u-29.29,name_not_found,0,
+29.30,温州永嘉综合,H4130,CN,温州永嘉综合,,m3u-29.30,name_not_found,0,
+29.31,上虞新闻综合,H4131,CN,上虞新闻综合,,m3u-29.31,name_not_found,0,
+29.32,上虞文化影院,H4132,CN,上虞文化影院,,m3u-29.32,name_not_found,0,
+29.33,上虞新商都,H4133,CN,上虞新商都,,m3u-29.33,name_not_found,0,
+29.34,绍兴嵊州综合,H4134,CN,绍兴嵊州综合,,m3u-29.34,name_not_found,0,
+29.35,金华东阳综合,H4135,CN,金华东阳综合,,m3u-29.35,name_not_found,0,
+29.36,金华兰溪综合,H4136,CN,金华兰溪综合,,m3u-29.36,name_not_found,0,
+29.37,武义新闻综合,H4137,CN,武义新闻综合,,m3u-29.37,name_not_found,0,
+29.38,平湖新闻综合,H4138,CN,平湖新闻综合,,m3u-29.38,name_not_found,0,
+29.39,诸暨新闻综合,H4139,CN,诸暨新闻综合,,m3u-29.39,name_not_found,0,
+29.40,丽水缙云综合,H4140,CN,丽水缙云综合,,m3u-29.40,name_not_found,0,
+29.41,丽水龙泉综合,H4141,CN,丽水龙泉综合,,m3u-29.41,name_not_found,0,
+29.42,丽水青田综合,H4142,CN,丽水青田综合,,m3u-29.42,name_not_found,0,
+29.43,丽水庆元综合,H4143,CN,丽水庆元综合,,m3u-29.43,name_not_found,0,
+29.44,丽水松阳综合,H4144,CN,丽水松阳综合,,m3u-29.44,name_not_found,0,
+29.45,丽水遂昌综合,H4145,CN,丽水遂昌综合,,m3u-29.45,name_not_found,0,
+29.46,丽水云和综合,H4146,CN,丽水云和综合,,m3u-29.46,name_not_found,0,
+29.47,普陀新闻综合,H4147,CN,普陀新闻综合,,m3u-29.47,name_not_found,0,
+29.48,文成综合,H4148,CN,文成综合,,m3u-29.48,name_not_found,0,
+29.49,文成二套,H4149,CN,文成二套,,m3u-29.49,name_not_found,0,
+29.50,舟山嵊泗综合,H4150,CN,舟山嵊泗综合,,m3u-29.50,name_not_found,0,
+29.51,开化国家公园,H4151,CN,开化国家公园,,m3u-29.51,name_not_found,0,
+29.53,苍南新闻综合,H4153,CN,苍南新闻综合,,m3u-29.53,name_not_found,0,
+29.54,义乌新闻综合,H4154,CN,义乌新闻综合,,m3u-29.54,name_not_found,0,
+29.55,海宁新闻综合,H4155,CN,海宁新闻综合,,m3u-29.55,name_not_found,0,
+30.1,绍兴新闻综合,H4201,CN,绍兴新闻综合,,m3u-30.1,name_not_found,0,
+30.2,绍兴新闻综合,H4202,CN,绍兴新闻综合,,m3u-30.2,name_not_found,0,
+30.4,绍兴文化影院,H4204,CN,绍兴文化影院,,m3u-30.4,name_not_found,0,
+30.5,海宁生活服务,H4205,CN,海宁生活服务,,m3u-30.5,name_not_found,0,
+30.7,浙江新闻,H4207,CN,浙江新闻,,m3u-30.7,name_not_found,0,
+30.8,浙江都市,H4208,CN,浙江都市,,m3u-30.8,name_not_found,0,
+30.9,浙江教科,H4209,CN,浙江教科,,m3u-30.9,name_not_found,0,
+30.10,浙江民生,H4210,CN,浙江民生,,m3u-30.10,name_not_found,0,
+30.11,浙江经济,H4211,CN,浙江经济,,m3u-30.11,name_not_found,0,
+30.12,浙江少儿,H4212,CN,浙江少儿,539691,m3u-30.12,no_current_programmes,0,539691
+30.13,绍兴公共,H4213,CN,绍兴公共,,m3u-30.13,name_not_found,0,
+30.14,绍兴文化,H4214,CN,绍兴文化,,m3u-30.14,name_not_found,0,
+30.15,绍兴综合,H4215,CN,绍兴综合,,m3u-30.15,name_not_found,0,
+30.16,余杭综合,H4216,CN,余杭综合,,m3u-30.16,name_not_found,0,
+30.17,余杭未来,H4217,CN,余杭未来,,m3u-30.17,name_not_found,0,
+30.18,余姚综合,H4218,CN,余姚综合,,m3u-30.18,name_not_found,0,
+30.19,余姚文化,H4219,CN,余姚文化,,m3u-30.19,name_not_found,0,
+30.20,开化公园,H4220,CN,开化公园,,m3u-30.20,name_not_found,0,
+30.21,开化综合,H4221,CN,开化综合,,m3u-30.21,name_not_found,0,
+30.22,嵊州综合,H4222,CN,嵊州综合,,m3u-30.22,name_not_found,0,
+30.23,嵊州综合,H4223,CN,嵊州综合,,m3u-30.23,name_not_found,0,
+30.24,诸暨综合,H4224,CN,诸暨综合,,m3u-30.24,name_not_found,0,
+30.25,上虞综合,H4225,CN,上虞综合,,m3u-30.25,name_not_found,0,
+30.26,上虞文化,H4226,CN,上虞文化,,m3u-30.26,name_not_found,0,
+30.27,上虞商都,H4227,CN,上虞商都,,m3u-30.27,name_not_found,0,
+30.28,兰溪综合,H4228,CN,兰溪综合,,m3u-30.28,name_not_found,0,
+30.29,缙云综合,H4229,CN,缙云综合,,m3u-30.29,name_not_found,0,
+30.30,兰溪综合,H4230,CN,兰溪综合,,m3u-30.30,name_not_found,0,
+30.31,龙泉综合,H4231,CN,龙泉综合,,m3u-30.31,name_not_found,0,
+30.32,龙游生活,H4232,CN,龙游生活,,m3u-30.32,name_not_found,0,
+30.33,龙游综合,H4233,CN,龙游综合,,m3u-30.33,name_not_found,0,
+30.34,宁波象山,H4234,CN,宁波象山,,m3u-30.34,name_not_found,0,
+30.35,宁波余姚,H4235,CN,宁波余姚,,m3u-30.35,name_not_found,0,
+30.36,平湖民生,H4236,CN,平湖民生,,m3u-30.36,name_not_found,0,
+30.37,平湖综合,H4237,CN,平湖综合,,m3u-30.37,name_not_found,0,
+30.38,普陀综合,H4238,CN,普陀综合,,m3u-30.38,name_not_found,0,
+30.39,庆元综合,H4239,CN,庆元综合,,m3u-30.39,name_not_found,0,
+30.40,衢江综合,H4240,CN,衢江综合,,m3u-30.40,name_not_found,0,
+30.41,上虞文化,H4241,CN,上虞文化,,m3u-30.41,name_not_found,0,
+30.42,上虞商都,H4242,CN,上虞商都,,m3u-30.42,name_not_found,0,
+30.43,上虞综合,H4243,CN,上虞综合,,m3u-30.43,name_not_found,0,
+30.44,嵊州综合,H4244,CN,嵊州综合,,m3u-30.44,name_not_found,0,
+30.45,数码时代,H4245,CN,数码时代,,m3u-30.45,name_not_found,0,
+30.46,数码时代,H4246,CN,数码时代,,m3u-30.46,name_not_found,0,
+30.47,松阳综合,H4247,CN,松阳综合,,m3u-30.47,name_not_found,0,
+30.48,遂昌综合,H4248,CN,遂昌综合,,m3u-30.48,name_not_found,0,
+30.49,青田电视,H4249,CN,青田电视,,m3u-30.49,name_not_found,0,
+30.50,文成综合,H4250,CN,文成综合,,m3u-30.50,name_not_found,0,
+30.51,文成二套,H4251,CN,文成二套,,m3u-30.51,name_not_found,0,
+30.52,萧山生活,H4252,CN,萧山生活,,m3u-30.52,name_not_found,0,
+30.53,萧山综合,H4253,CN,萧山综合,,m3u-30.53,name_not_found,0,
+30.54,永嘉综合,H4254,CN,永嘉综合,,m3u-30.54,name_not_found,0,
+30.55,余杭未来,H4255,CN,余杭未来,,m3u-30.55,name_not_found,0,
+31.1,余杭综合,H4301,CN,余杭综合,,m3u-31.1,name_not_found,0,
+31.2,云和综合,H4302,CN,云和综合,,m3u-31.2,name_not_found,0,
+31.3,舟山嵊泗,H4303,CN,舟山嵊泗,,m3u-31.3,name_not_found,0,
+31.4,新昌新闻,H4304,CN,新昌新闻,,m3u-31.4,name_not_found,0,
+31.5,新昌生活,H4305,CN,新昌生活,,m3u-31.5,name_not_found,0,
+31.6,武义综合,H4306,CN,武义综合,,m3u-31.6,name_not_found,0,
+31.7,平湖综合,H4307,CN,平湖综合,,m3u-31.7,name_not_found,0,
+31.8,平湖民生,H4308,CN,平湖民生,,m3u-31.8,name_not_found,0,
+31.9,萧山综合,H4309,CN,萧山综合,,m3u-31.9,name_not_found,0,
+31.10,萧山生活,H4310,CN,萧山生活,,m3u-31.10,name_not_found,0,
+31.11,台州温岭新闻综合,H4311,CN,台州温岭新闻综合,,m3u-31.11,name_not_found,0,
+31.12,台州温岭民生休闲,H4312,CN,台州温岭民生休闲,,m3u-31.12,name_not_found,0,
+31.13,台州仙居新闻综合,H4313,CN,台州仙居新闻综合,,m3u-31.13,name_not_found,0,
+31.14,绍兴新昌新闻,H4314,CN,绍兴新昌新闻,,m3u-31.14,name_not_found,0,
+31.15,绍兴新昌生活,H4315,CN,绍兴新昌生活,,m3u-31.15,name_not_found,0,
+31.16,宁波宁海新闻综合,H4316,CN,宁波宁海新闻综合,,m3u-31.16,name_not_found,0,
+31.17,宁波奉化新闻综合,H4317,CN,宁波奉化新闻综合,,m3u-31.17,name_not_found,0,
+31.18,宁波慈溪新闻综合,H4318,CN,宁波慈溪新闻综合,,m3u-31.18,name_not_found,0,
+31.19,湖州安吉新闻综合,H4319,CN,湖州安吉新闻综合,,m3u-31.19,name_not_found,0,
+31.20,湖州安吉生活影视,H4320,CN,湖州安吉生活影视,,m3u-31.20,name_not_found,0,
+31.21,金华新闻综合,H4321,CN,金华新闻综合,,m3u-31.21,name_not_found,0,
+31.22,金华义乌新闻综合,H4322,CN,金华义乌新闻综合,,m3u-31.22,name_not_found,0,
+31.23,金华义乌商贸,H4323,CN,金华义乌商贸,,m3u-31.23,name_not_found,0,
+31.24,金华义乌公共文艺,H4324,CN,金华义乌公共文艺,,m3u-31.24,name_not_found,0,
+31.25,金华兰溪新闻综合,H4325,CN,金华兰溪新闻综合,,m3u-31.25,name_not_found,0,
+31.26,嘉兴桐乡新闻综合,H4326,CN,嘉兴桐乡新闻综合,,m3u-31.26,name_not_found,0,
+31.28,苏州综合,H4328,CN,苏州综合,,m3u-31.28,name_not_found,0,
+31.29,苏州经济,H4329,CN,苏州经济,,m3u-31.29,name_not_found,0,
+31.30,苏州生活,H4330,CN,苏州生活,,m3u-31.30,name_not_found,0,
+31.33,苏州资讯,H4333,CN,苏州资讯,,m3u-31.33,name_not_found,0,
+31.34,南京江宁综合,H4334,CN,南京江宁综合,,m3u-31.34,name_not_found,0,
+31.35,连云港灌云综合,H4335,CN,连云港灌云综合,,m3u-31.35,name_not_found,0,
+31.36,淮安综合,H4336,CN,淮安综合,,m3u-31.36,name_not_found,0,
+31.37,无线淮安,H4337,HK,无线淮安,,m3u-31.37,name_not_found,0,
+31.38,徐州新沂电视1,H4338,CN,徐州新沂电视1,,m3u-31.38,name_not_found,0,
+31.39,徐州新沂电视2,H4339,CN,徐州新沂电视2,,m3u-31.39,name_not_found,0,
+31.41,CCTV1,H4341,CN,CCTV-1 综合,545932,m3u-31.41,exact_name,204,545932
+31.42,CCTV1,H4342,CN,CCTV-1 综合,545932,m3u-31.42,exact_name,204,545932
+31.43,CCTV1,H4343,CN,CCTV-1 综合,545932,m3u-31.43,exact_name,204,545932
+31.44,CCTV2,H4344,CN,CCTV-2 财经,545933,m3u-31.44,exact_name,222,545933
+31.45,CCTV2,H4345,CN,CCTV-2 财经,545933,m3u-31.45,exact_name,222,545933
+31.46,CCTV2,H4346,CN,CCTV-2 财经,545933,m3u-31.46,exact_name,222,545933
+31.47,CCTV3,H4347,CN,CCTV-3 综艺,545934,m3u-31.47,exact_name,118,545934
+31.48,CCTV3,H4348,CN,CCTV-3 综艺,545934,m3u-31.48,exact_name,118,545934
+31.49,CCTV3,H4349,CN,CCTV-3 综艺,545934,m3u-31.49,exact_name,118,545934
+31.50,CCTV4,H4350,CN,CCTV-4 (亚洲),545935,m3u-31.50,exact_name,237,545935
+31.51,CCTV4,H4351,CN,CCTV-4 (亚洲),545935,m3u-31.51,exact_name,237,545935
+31.52,CCTV4,H4352,CN,CCTV-4 (亚洲),545935,m3u-31.52,exact_name,237,545935
+31.53,CCTV5,H4353,CN,CCTV-5 体育,545936,m3u-31.53,exact_name,136,545936
+31.54,CCTV5,H4354,CN,CCTV-5 体育,545936,m3u-31.54,exact_name,136,545936
+31.55,CCTV5,H4355,CN,CCTV-5 体育,545936,m3u-31.55,exact_name,136,545936
+32.1,CCTV5+,H4401,CN,CCTV-5+ 体育赛事,545937,m3u-32.1,exact_name,102,545937
+32.2,CCTV5+,H4402,CN,CCTV-5+ 体育赛事,545937,m3u-32.2,exact_name,102,545937
+32.3,CCTV5+,H4403,CN,CCTV-5+ 体育赛事,545937,m3u-32.3,exact_name,102,545937
+32.4,CCTV6,H4404,CN,CCTV-6 电影,545938,m3u-32.4,exact_name,118,545938
+32.5,CCTV6,H4405,CN,CCTV-6 电影,545938,m3u-32.5,exact_name,118,545938
+32.6,CCTV6,H4406,CN,CCTV-6 电影,545938,m3u-32.6,exact_name,118,545938
+32.7,CCTV7,H4407,CN,CCTV-7 国防军事,545939,m3u-32.7,exact_name,181,545939
+32.8,CCTV7,H4408,CN,CCTV-7 国防军事,545939,m3u-32.8,exact_name,181,545939
+32.9,CCTV7,H4409,CN,CCTV-7 国防军事,545939,m3u-32.9,exact_name,181,545939
+32.10,CCTV8,H4410,CN,CCTV-8 电视剧,545940,m3u-32.10,exact_name,201,545940
+32.11,CCTV8,H4411,CN,CCTV-8 电视剧,545940,m3u-32.11,exact_name,201,545940
+32.12,CCTV8,H4412,CN,CCTV-8 电视剧,545940,m3u-32.12,exact_name,201,545940
+32.13,CCTV9,H4413,CN,CCTV-9 纪录,545941,m3u-32.13,exact_name,154,545941
+32.14,CCTV9,H4414,CN,CCTV-9 纪录,545941,m3u-32.14,exact_name,154,545941
+32.15,CCTV9,H4415,CN,CCTV-9 纪录,545941,m3u-32.15,exact_name,154,545941
+32.16,CCTV10,H4416,CN,CCTV-10 科教,545942,m3u-32.16,exact_name,182,545942
+32.17,CCTV10,H4417,CN,CCTV-10 科教,545942,m3u-32.17,exact_name,182,545942
+32.18,CCTV10,H4418,CN,CCTV-10 科教,545942,m3u-32.18,exact_name,182,545942
+32.19,CCTV11,H4419,CN,CCTV-11 戏曲,545943,m3u-32.19,exact_name,99,545943
+32.20,CCTV11,H4420,CN,CCTV-11 戏曲,545943,m3u-32.20,exact_name,99,545943
+32.21,CCTV11,H4421,CN,CCTV-11 戏曲,545943,m3u-32.21,exact_name,99,545943
+32.22,CCTV12,H4422,CN,CCTV-12 社会与法,545944,m3u-32.22,exact_name,166,545944
+32.23,CCTV12,H4423,CN,CCTV-12 社会与法,545944,m3u-32.23,exact_name,166,545944
+32.24,CCTV12,H4424,CN,CCTV-12 社会与法,545944,m3u-32.24,exact_name,166,545944
+32.25,CCTV13,H4425,CN,CCTV-13 新闻,545945,m3u-32.25,exact_name,223,545945
+32.26,CCTV13,H4426,CN,CCTV-13 新闻,545945,m3u-32.26,exact_name,223,545945
+32.27,CCTV13,H4427,CN,CCTV-13 新闻,545945,m3u-32.27,exact_name,223,545945
+32.28,CCTV14,H4428,CN,CCTV-14 少儿,545946,m3u-32.28,exact_name,87,545946
+32.29,CCTV14,H4429,CN,CCTV-14 少儿,545946,m3u-32.29,exact_name,87,545946
+32.30,CCTV14,H4430,CN,CCTV-14 少儿,545946,m3u-32.30,exact_name,87,545946
+32.31,CCTV15,H4431,CN,CCTV-15 音乐,545947,m3u-32.31,exact_name,88,545947
+32.32,CCTV15,H4432,CN,CCTV-15 音乐,545947,m3u-32.32,exact_name,88,545947
+32.33,CCTV15,H4433,CN,CCTV-15 音乐,545947,m3u-32.33,exact_name,88,545947
+32.34,CCTV16,H4434,CN,CCTV-16 奥林匹克,,m3u-32.34,name_not_found,0,
+32.35,CCTV16,H4435,CN,CCTV-16 奥林匹克,,m3u-32.35,name_not_found,0,
+32.36,CCTV16,H4436,CN,CCTV-16 奥林匹克,,m3u-32.36,name_not_found,0,
+32.37,CCTV17,H4437,CN,CCTV-17 农业农村,,m3u-32.37,name_not_found,0,
+32.38,CCTV17,H4438,CN,CCTV-17 农业农村,,m3u-32.38,name_not_found,0,
+32.39,CCTV17,H4439,CN,CCTV-17 农业农村,,m3u-32.39,name_not_found,0,
+32.40,湖南卫视,H4440,CN,湖南卫视,,m3u-32.40,ambiguous_name,0,539731 | 545960 | 572162 | 583651
+32.41,湖南卫视,H4441,CN,湖南卫视,,m3u-32.41,ambiguous_name,0,539731 | 545960 | 572162 | 583651
+32.42,湖南卫视,H4442,CN,湖南卫视,,m3u-32.42,ambiguous_name,0,539731 | 545960 | 572162 | 583651
+32.43,浙江卫视,H4443,CN,浙江卫视,,m3u-32.43,ambiguous_name,0,539700 | 545962 | 572160 | 583652
+32.44,浙江卫视,H4444,CN,浙江卫视,,m3u-32.44,ambiguous_name,0,539700 | 545962 | 572160 | 583652
+32.45,浙江卫视,H4445,CN,浙江卫视,,m3u-32.45,ambiguous_name,0,539700 | 545962 | 572160 | 583652
+32.46,江苏卫视,H4446,CN,江苏卫视,,m3u-32.46,ambiguous_name,0,539834 | 545963 | 572161 | 583653
+32.47,江苏卫视,H4447,CN,江苏卫视,,m3u-32.47,ambiguous_name,0,539834 | 545963 | 572161 | 583653
+32.48,江苏卫视,H4448,CN,江苏卫视,,m3u-32.48,ambiguous_name,0,539834 | 545963 | 572161 | 583653
+32.49,北京卫视,H4449,CN,北京卫视,,m3u-32.49,ambiguous_name,0,539726 | 545957 | 572173 | 583654
+32.50,北京卫视,H4450,CN,北京卫视,,m3u-32.50,ambiguous_name,0,539726 | 545957 | 572173 | 583654
+32.51,北京卫视,H4451,CN,北京卫视,,m3u-32.51,ambiguous_name,0,539726 | 545957 | 572173 | 583654
+32.52,北京卫视,H4452,CN,北京卫视,,m3u-32.52,ambiguous_name,0,539726 | 545957 | 572173 | 583654
+32.53,北京卫视,H4453,CN,北京卫视,,m3u-32.53,ambiguous_name,0,539726 | 545957 | 572173 | 583654
+32.54,北京卫视,H4454,CN,北京卫视,,m3u-32.54,ambiguous_name,0,539726 | 545957 | 572173 | 583654
+32.55,东方卫视,H4455,CN,东方卫视,,m3u-32.55,ambiguous_name,0,539699 | 545959 | 572176 | 583655
+33.1,东方卫视,H4501,CN,东方卫视,,m3u-33.1,ambiguous_name,0,539699 | 545959 | 572176 | 583655
+33.2,东方卫视,H4502,CN,东方卫视,,m3u-33.2,ambiguous_name,0,539699 | 545959 | 572176 | 583655
+33.3,安徽卫视,H4503,CN,安徽卫视,,m3u-33.3,ambiguous_name,0,539701 | 545966 | 572157 | 583656
+33.4,安徽卫视,H4504,CN,安徽卫视,,m3u-33.4,ambiguous_name,0,539701 | 545966 | 572157 | 583656
+33.5,安徽卫视,H4505,CN,安徽卫视,,m3u-33.5,ambiguous_name,0,539701 | 545966 | 572157 | 583656
+33.6,广东卫视,H4506,CN,广东卫视,,m3u-33.6,ambiguous_name,0,539712 | 545964 | 572174 | 583657
+33.7,广东卫视,H4507,CN,广东卫视,,m3u-33.7,ambiguous_name,0,539712 | 545964 | 572174 | 583657
+33.8,广东卫视,H4508,CN,广东卫视,,m3u-33.8,ambiguous_name,0,539712 | 545964 | 572174 | 583657
+33.9,深圳卫视,H4509,CN,深圳卫视,,m3u-33.9,ambiguous_name,0,539856 | 545979 | 573148 | 583658
+33.10,深圳卫视,H4510,CN,深圳卫视,,m3u-33.10,ambiguous_name,0,539856 | 545979 | 573148 | 583658
+33.11,深圳卫视,H4511,CN,深圳卫视,,m3u-33.11,ambiguous_name,0,539856 | 545979 | 573148 | 583658
+33.12,辽宁卫视,H4512,CN,辽宁卫视,,m3u-33.12,ambiguous_name,0,539777 | 545968 | 572153 | 583659
+33.13,辽宁卫视,H4513,CN,辽宁卫视,,m3u-33.13,ambiguous_name,0,539777 | 545968 | 572153 | 583659
+33.14,辽宁卫视,H4514,CN,辽宁卫视,,m3u-33.14,ambiguous_name,0,539777 | 545968 | 572153 | 583659
+33.15,海南卫视,H4515,CN,海南卫视,,m3u-33.15,ambiguous_name,0,539659 | 545969
+33.16,海南卫视,H4516,CN,海南卫视,,m3u-33.16,ambiguous_name,0,539659 | 545969
+33.17,海南卫视,H4517,CN,海南卫视,,m3u-33.17,ambiguous_name,0,539659 | 545969
+33.18,山东卫视,H4518,CN,山东卫视,,m3u-33.18,ambiguous_name,0,539740 | 545961 | 572158 | 583661
+33.19,山东卫视,H4519,CN,山东卫视,,m3u-33.19,ambiguous_name,0,539740 | 545961 | 572158 | 583661
+33.20,山东卫视,H4520,CN,山东卫视,,m3u-33.20,ambiguous_name,0,539740 | 545961 | 572158 | 583661
+33.21,天津卫视,H4521,CN,天津卫视,,m3u-33.21,ambiguous_name,0,539703 | 545981 | 572171 | 583662
+33.22,天津卫视,H4522,CN,天津卫视,,m3u-33.22,ambiguous_name,0,539703 | 545981 | 572171 | 583662
+33.23,天津卫视,H4523,CN,天津卫视,,m3u-33.23,ambiguous_name,0,539703 | 545981 | 572171 | 583662
+33.24,重庆卫视,H4524,CN,重庆卫视,,m3u-33.24,ambiguous_name,0,539790 | 545975 | 572172 | 583663
+33.25,重庆卫视,H4525,CN,重庆卫视,,m3u-33.25,ambiguous_name,0,539790 | 545975 | 572172 | 583663
+33.26,重庆卫视,H4526,CN,重庆卫视,,m3u-33.26,ambiguous_name,0,539790 | 545975 | 572172 | 583663
+33.27,东南卫视,H4527,CN,东南卫视,,m3u-33.27,ambiguous_name,0,539717 | 545965 | 572168 | 583664
+33.28,东南卫视,H4528,CN,东南卫视,,m3u-33.28,ambiguous_name,0,539717 | 545965 | 572168 | 583664
+33.29,东南卫视,H4529,CN,东南卫视,,m3u-33.29,ambiguous_name,0,539717 | 545965 | 572168 | 583664
+33.30,甘肃卫视,H4530,CN,甘肃卫视,,m3u-33.30,ambiguous_name,0,539851 | 545967 | 572165 | 583665
+33.31,甘肃卫视,H4531,CN,甘肃卫视,,m3u-33.31,ambiguous_name,0,539851 | 545967 | 572165 | 583665
+33.32,甘肃卫视,H4532,CN,甘肃卫视,,m3u-33.32,ambiguous_name,0,539851 | 545967 | 572165 | 583665
+33.33,广西卫视,H4533,CN,广西卫视,,m3u-33.33,ambiguous_name,0,539698 | 545982 | 583666
+33.34,广西卫视,H4534,CN,广西卫视,,m3u-33.34,ambiguous_name,0,539698 | 545982 | 583666
+33.35,广西卫视,H4535,CN,广西卫视,,m3u-33.35,ambiguous_name,0,539698 | 545982 | 583666
+33.36,贵州卫视,H4536,CN,贵州卫视,,m3u-33.36,ambiguous_name,0,539814 | 545983 | 572164 | 583667
+33.37,贵州卫视,H4537,CN,贵州卫视,,m3u-33.37,ambiguous_name,0,539814 | 545983 | 572164 | 583667
+33.38,贵州卫视,H4538,CN,贵州卫视,,m3u-33.38,ambiguous_name,0,539814 | 545983 | 572164 | 583667
+33.39,河北卫视,H4539,CN,河北卫视,,m3u-33.39,ambiguous_name,0,539695 | 545984 | 572154 | 583668
+33.40,河北卫视,H4540,CN,河北卫视,,m3u-33.40,ambiguous_name,0,539695 | 545984 | 572154 | 583668
+33.41,河北卫视,H4541,CN,河北卫视,,m3u-33.41,ambiguous_name,0,539695 | 545984 | 572154 | 583668
+33.42,黑龙江卫视,H4542,CN,黑龙江卫视,,m3u-33.42,ambiguous_name,0,539850 | 545986 | 572152 | 583669
+33.43,黑龙江卫视,H4543,CN,黑龙江卫视,,m3u-33.43,ambiguous_name,0,539850 | 545986 | 572152 | 583669
+33.44,黑龙江卫视,H4544,CN,黑龙江卫视,,m3u-33.44,ambiguous_name,0,539850 | 545986 | 572152 | 583669
+33.45,河南卫视,H4545,CN,河南卫视,,m3u-33.45,ambiguous_name,0,539838 | 545985 | 572159 | 583670
+33.46,河南卫视,H4546,CN,河南卫视,,m3u-33.46,ambiguous_name,0,539838 | 545985 | 572159 | 583670
+33.47,河南卫视,H4547,CN,河南卫视,,m3u-33.47,ambiguous_name,0,539838 | 545985 | 572159 | 583670
+33.48,湖北卫视,H4548,CN,湖北卫视,,m3u-33.48,ambiguous_name,0,539692 | 545987 | 583671 | 585467
+33.49,湖北卫视,H4549,CN,湖北卫视,,m3u-33.49,ambiguous_name,0,539692 | 545987 | 583671 | 585467
+33.50,湖北卫视,H4550,CN,湖北卫视,,m3u-33.50,ambiguous_name,0,539692 | 545987 | 583671 | 585467
+33.51,江西卫视,H4551,CN,江西卫视,,m3u-33.51,ambiguous_name,0,539876 | 545976 | 572163 | 583672
+33.52,江西卫视,H4552,CN,江西卫视,,m3u-33.52,ambiguous_name,0,539876 | 545976 | 572163 | 583672
+33.53,江西卫视,H4553,CN,江西卫视,,m3u-33.53,ambiguous_name,0,539876 | 545976 | 572163 | 583672
+33.54,吉林卫视,H4554,CN,吉林卫视,,m3u-33.54,ambiguous_name,0,539864 | 545988 | 572149 | 583673
+33.55,吉林卫视,H4555,CN,吉林卫视,,m3u-33.55,ambiguous_name,0,539864 | 545988 | 572149 | 583673
+34.1,吉林卫视,H4601,CN,吉林卫视,,m3u-34.1,ambiguous_name,0,539864 | 545988 | 572149 | 583673
+34.2,内蒙古卫视,H4602,CN,内蒙古卫视,,m3u-34.2,ambiguous_name,0,539839 | 545970 | 583674
+34.3,内蒙古卫视,H4603,CN,内蒙古卫视,,m3u-34.3,ambiguous_name,0,539839 | 545970 | 583674
+34.4,内蒙古卫视,H4604,CN,内蒙古卫视,,m3u-34.4,ambiguous_name,0,539839 | 545970 | 583674
+34.5,宁夏卫视,H4605,CN,宁夏卫视,,m3u-34.5,ambiguous_name,0,539644 | 545971 | 572169 | 583675
+34.6,宁夏卫视,H4606,CN,宁夏卫视,,m3u-34.6,ambiguous_name,0,539644 | 545971 | 572169 | 583675
+34.7,宁夏卫视,H4607,CN,宁夏卫视,,m3u-34.7,ambiguous_name,0,539644 | 545971 | 572169 | 583675
+34.8,山西卫视,H4608,CN,山西卫视,,m3u-34.8,ambiguous_name,0,539843 | 545977 | 572155 | 583676
+34.9,山西卫视,H4609,CN,山西卫视,,m3u-34.9,ambiguous_name,0,539843 | 545977 | 572155 | 583676
+34.10,山西卫视,H4610,CN,山西卫视,,m3u-34.10,ambiguous_name,0,539843 | 545977 | 572155 | 583676
+34.11,陕西卫视,H4611,CN,陕西卫视,,m3u-34.11,ambiguous_name,0,539697 | 545978 | 572156 | 583677
+34.12,陕西卫视,H4612,CN,陕西卫视,,m3u-34.12,ambiguous_name,0,539697 | 545978 | 572156 | 583677
+34.13,陕西卫视,H4613,CN,陕西卫视,,m3u-34.13,ambiguous_name,0,539697 | 545978 | 572156 | 583677
+34.14,四川卫视,H4614,CN,四川卫视,,m3u-34.14,ambiguous_name,0,539826 | 545980 | 572175 | 583678
+34.15,四川卫视,H4615,CN,四川卫视,,m3u-34.15,ambiguous_name,0,539826 | 545980 | 572175 | 583678
+34.16,四川卫视,H4616,CN,四川卫视,,m3u-34.16,ambiguous_name,0,539826 | 545980 | 572175 | 583678
+34.17,新疆卫视,H4617,CN,新疆卫视,,m3u-34.17,ambiguous_name,0,539831 | 545991 | 572170 | 583679
+34.18,新疆卫视,H4618,CN,新疆卫视,,m3u-34.18,ambiguous_name,0,539831 | 545991 | 572170 | 583679
+34.19,新疆卫视,H4619,CN,新疆卫视,,m3u-34.19,ambiguous_name,0,539831 | 545991 | 572170 | 583679
+34.20,云南卫视,H4620,CN,云南卫视,,m3u-34.20,ambiguous_name,0,539641 | 545974 | 572166 | 583680
+34.21,云南卫视,H4621,CN,云南卫视,,m3u-34.21,ambiguous_name,0,539641 | 545974 | 572166 | 583680
+34.22,云南卫视,H4622,CN,云南卫视,,m3u-34.22,ambiguous_name,0,539641 | 545974 | 572166 | 583680
+34.23,青海卫视,H4623,CN,青海卫视,,m3u-34.23,ambiguous_name,0,539730 | 545972 | 572180 | 583681
+34.24,青海卫视,H4624,CN,青海卫视,,m3u-34.24,ambiguous_name,0,539730 | 545972 | 572180 | 583681
+34.25,青海卫视,H4625,CN,青海卫视,,m3u-34.25,ambiguous_name,0,539730 | 545972 | 572180 | 583681
+34.26,西藏卫视,H4626,CN,西藏卫视,,m3u-34.26,ambiguous_name,0,539728 | 545990 | 572167 | 583689
+34.27,西藏卫视,H4627,CN,西藏卫视,,m3u-34.27,ambiguous_name,0,539728 | 545990 | 572167 | 583689
+34.28,西藏卫视,H4628,CN,西藏卫视,,m3u-34.28,ambiguous_name,0,539728 | 545990 | 572167 | 583689
+34.29,三沙卫视,H4629,CN,三沙卫视,,m3u-34.29,ambiguous_name,0,539632 | 583690
+34.30,三沙卫视,H4630,CN,三沙卫视,,m3u-34.30,ambiguous_name,0,539632 | 583690
+34.31,三沙卫视,H4631,CN,三沙卫视,,m3u-34.31,ambiguous_name,0,539632 | 583690
+34.32,金鹰卡通,H4632,CN,金鹰卡通,583687,m3u-34.32,exact_name,161,583687
+34.33,金鹰卡通,H4633,CN,金鹰卡通,583687,m3u-34.33,exact_name,161,583687
+34.34,金鹰卡通,H4634,CN,金鹰卡通,583687,m3u-34.34,exact_name,161,583687
+34.35,优漫卡通,H4635,CN,优漫卡通,,m3u-34.35,name_not_found,0,
+34.36,优漫卡通,H4636,CN,优漫卡通,,m3u-34.36,name_not_found,0,
+34.37,优漫卡通,H4637,CN,优漫卡通,,m3u-34.37,name_not_found,0,
+34.38,中国教育1,H4638,CN,中国教育1,,m3u-34.38,name_not_found,0,
+34.39,中国教育1,H4639,CN,中国教育1,,m3u-34.39,name_not_found,0,
+34.40,中国教育1,H4640,CN,中国教育1,,m3u-34.40,name_not_found,0,
+34.41,中国教育4,H4641,CN,中国教育4,,m3u-34.41,name_not_found,0,
+34.42,中国教育4,H4642,CN,中国教育4,,m3u-34.42,name_not_found,0,
+34.43,中国教育4,H4643,CN,中国教育4,,m3u-34.43,name_not_found,0,
+34.44,CGTN,H4644,CN,CGTN英语,,m3u-34.44,name_not_found,0,
+34.45,CGTN,H4645,CN,CGTN英语,,m3u-34.45,name_not_found,0,
+34.46,CGTN,H4646,CN,CGTN英语,,m3u-34.46,name_not_found,0,
+34.47,CGTN俄语,H4647,CN,CGTN俄语,570484,m3u-34.47,no_current_programmes,0,570484
+34.48,CGTN俄语,H4648,CN,CGTN俄语,570484,m3u-34.48,no_current_programmes,0,570484
+34.49,CGTN俄语,H4649,CN,CGTN俄语,570484,m3u-34.49,no_current_programmes,0,570484
+34.53,江苏体育休闲,H4653,CN,江苏体育休闲,,m3u-34.53,name_not_found,0,
+34.54,江苏体育休闲,H4654,CN,江苏体育休闲,,m3u-34.54,name_not_found,0,
+34.55,江苏体育休闲,H4655,CN,江苏体育休闲,,m3u-34.55,name_not_found,0,
+35.1,江苏公共新闻,H4701,CN,江苏公共新闻,,m3u-35.1,name_not_found,0,
+35.2,江苏公共新闻,H4702,CN,江苏公共新闻,,m3u-35.2,name_not_found,0,
+35.3,江苏公共新闻,H4703,CN,江苏公共新闻,,m3u-35.3,name_not_found,0,
+35.4,江苏城市,H4704,CN,江苏城市,539898,m3u-35.4,exact_name,13,539898
+35.5,江苏城市,H4705,CN,江苏城市,539898,m3u-35.5,exact_name,13,539898
+35.6,江苏城市,H4706,CN,江苏城市,539898,m3u-35.6,exact_name,13,539898
+35.7,江苏影视,H4707,CN,江苏影视,585236,m3u-35.7,exact_name,12,585236
+35.8,江苏影视,H4708,CN,江苏影视,585236,m3u-35.8,exact_name,12,585236
+35.9,江苏影视,H4709,CN,江苏影视,585236,m3u-35.9,exact_name,12,585236
+35.10,江苏教育,H4710,CN,江苏教育,,m3u-35.10,name_not_found,0,
+35.11,江苏教育,H4711,CN,江苏教育,,m3u-35.11,name_not_found,0,
+35.12,江苏教育,H4712,CN,江苏教育,,m3u-35.12,name_not_found,0,
+35.13,江苏综艺,H4713,CN,江苏综艺,539715,m3u-35.13,exact_name,9,539715
+35.14,江苏综艺,H4714,CN,江苏综艺,539715,m3u-35.14,exact_name,9,539715
+35.15,江苏综艺,H4715,CN,江苏综艺,539715,m3u-35.15,exact_name,9,539715
+35.16,福州福清综合,H4716,CN,福州福清综合,,m3u-35.16,name_not_found,0,
+35.17,福州闽侯综合,H4717,CN,福州闽侯综合,,m3u-35.17,name_not_found,0,
+35.18,平潭新闻综合,H4718,CN,平潭新闻综合,,m3u-35.18,name_not_found,0,
+35.19,平潭旅游文化,H4719,CN,平潭旅游文化,,m3u-35.19,name_not_found,0,
+35.20,三明永安综合,H4720,CN,三明永安综合,,m3u-35.20,name_not_found,0,
+35.21,三明沙县综合,H4721,CN,三明沙县综合,,m3u-35.21,name_not_found,0,
+35.22,三明尤溪综合,H4722,CN,三明尤溪综合,,m3u-35.22,name_not_found,0,
+35.23,三明尤溪旅游宣传,H4723,CN,三明尤溪旅游宣传,,m3u-35.23,name_not_found,0,
+35.24,泉州泉港一套,H4724,CN,泉州泉港一套,,m3u-35.24,name_not_found,0,
+35.25,泉州德化综合,H4725,CN,泉州德化综合,,m3u-35.25,name_not_found,0,
+35.26,泉州永春综合,H4726,CN,泉州永春综合,,m3u-35.26,name_not_found,0,
+35.27,泉州永春公共,H4727,CN,泉州永春公共,,m3u-35.27,name_not_found,0,
+35.28,漳州一套,H4728,CN,漳州一套,,m3u-35.28,name_not_found,0,
+35.29,漳州漳浦综合,H4729,CN,漳州漳浦综合,,m3u-35.29,name_not_found,0,
+35.30,厦门集美综合,H4730,CN,厦门集美综合,,m3u-35.30,name_not_found,0,
+35.31,湖南经视,H4731,CN,湖南经视,544377,m3u-35.31,exact_name,9,544377
+35.32,湖南都市,H4732,CN,湖南都市,,m3u-35.32,name_not_found,0,
+35.33,湖南电视剧,H4733,CN,湖南电视剧,544304,m3u-35.33,exact_name,7,544304
+35.34,湖南公共,H4734,CN,湖南公共,,m3u-35.34,name_not_found,0,
+35.35,湖南国际,H4735,CN,湖南国际,544263,m3u-35.35,exact_name,11,544263
+35.36,湖南娱乐,H4736,CN,湖南娱乐,544276,m3u-35.36,exact_name,5,544276
+35.38,快乐购,H4738,CN,快乐购,,m3u-35.38,name_not_found,0,
+35.40,金鹰纪实,H4740,CN,金鹰纪实,,m3u-35.40,name_not_found,0,
+35.41,金鹰卡通,H4741,CN,金鹰卡通,583687,m3u-35.41,exact_name,161,583687
+35.42,快乐垂钓,H4742,CN,快乐垂钓,,m3u-35.42,ambiguous_name,0,569211 | 583719
+35.43,先锋乒羽,H4743,CN,先锋乒羽,,m3u-35.43,name_not_found,0,
+35.44,长沙新闻,H4744,CN,长沙新闻,,m3u-35.44,name_not_found,0,
+35.45,长沙政法,H4745,CN,长沙政法,544397,m3u-35.45,exact_name,7,544397
+35.46,长沙女性,H4746,CN,长沙女性,,m3u-35.46,name_not_found,0,
+35.47,武汉蔡甸新闻综合,H4747,CN,武汉蔡甸新闻综合,,m3u-35.47,name_not_found,0,
+35.48,武汉新洲综合,H4748,CN,武汉新洲综合,,m3u-35.48,name_not_found,0,
+35.49,荆门新闻,H4749,CN,荆门新闻,,m3u-35.49,name_not_found,0,
+35.50,十堰新闻,H4750,CN,十堰新闻,,m3u-35.50,name_not_found,0,
+35.51,十堰经济,H4751,CN,十堰经济,,m3u-35.51,name_not_found,0,
+35.52,江夏新闻,H4752,CN,江夏新闻,,m3u-35.52,name_not_found,0,
+35.53,襄阳综合,H4753,CN,襄阳综合,544592,m3u-35.53,exact_name,14,544592
+35.54,襄阳公共,H4754,CN,襄阳公共,544612,m3u-35.54,exact_name,12,544612
+35.55,襄阳经济生活,H4755,CN,襄阳经济生活,544646,m3u-35.55,exact_name,15,544646
+36.1,恩施综合,H4801,CN,恩施综合,,m3u-36.1,name_not_found,0,
+36.2,恩施文旅,H4802,CN,恩施文旅,,m3u-36.2,name_not_found,0,
+36.3,巴东综合,H4803,CN,巴东综合,,m3u-36.3,name_not_found,0,
+36.4,咸丰综合,H4804,CN,咸丰综合,,m3u-36.4,name_not_found,0,
+36.5,荆门新闻综合,H4805,CN,荆门新闻综合,,m3u-36.5,name_not_found,0,
+36.6,黄石新闻综合,H4806,CN,黄石新闻综合,544610,m3u-36.6,exact_name,11,544610
+36.7,黄石都市,H4807,CN,黄石都市,544644,m3u-36.7,exact_name,13,544644
+36.8,黄石公共,H4808,CN,黄石公共,,m3u-36.8,name_not_found,0,
+36.9,直播黄石,H4809,CN,直播黄石,,m3u-36.9,name_not_found,0,
+36.10,随州综合,H4810,CN,随州综合,544353,m3u-36.10,exact_name,11,544353
+36.11,随州农村,H4811,CN,随州农村,544283,m3u-36.11,exact_name,11,544283
+36.12,仙桃综合,H4812,CN,仙桃综合,,m3u-36.12,name_not_found,0,
+36.13,南宁新闻综合,H4813,CN,南宁新闻综合,,m3u-36.13,name_not_found,0,
+36.14,南宁文旅生活,H4814,CN,南宁文旅生活,,m3u-36.14,name_not_found,0,
+36.15,南宁影视娱乐,H4815,CN,南宁影视娱乐,,m3u-36.15,name_not_found,0,
+36.16,南宁公共,H4816,CN,南宁公共,,m3u-36.16,name_not_found,0,
+36.17,横州电视台,H4817,CN,横州电视台,,m3u-36.17,name_not_found,0,
+36.18,隆安电视台,H4818,CN,隆安电视台,,m3u-36.18,name_not_found,0,
+36.19,融水电视台,H4819,CN,融水电视台,,m3u-36.19,name_not_found,0,
+36.20,都安电视台,H4820,CN,都安电视台,,m3u-36.20,name_not_found,0,
+36.21,东兰电视台,H4821,CN,东兰电视台,,m3u-36.21,name_not_found,0,
+36.22,来宾综合,H4822,CN,来宾综合,544633,m3u-36.22,exact_name,14,544633
+36.23,金秀新闻综合,H4823,CN,金秀新闻综合,,m3u-36.23,name_not_found,0,
+36.24,百色综合,H4824,CN,百色综合,544585,m3u-36.24,exact_name,14,544585
+36.25,靖西综合,H4825,CN,靖西综合,,m3u-36.25,name_not_found,0,
+36.26,凌云综合,H4826,CN,凌云综合,,m3u-36.26,name_not_found,0,
+36.27,那坡综合,H4827,CN,那坡综合,,m3u-36.27,name_not_found,0,
+36.28,贺州综合,H4828,CN,贺州综合,,m3u-36.28,name_not_found,0,
+36.29,柳州新闻综合,H4829,CN,柳州新闻综合,544335,m3u-36.29,exact_name,13,544335
+36.30,柳州科教,H4830,CN,柳州科教,,m3u-36.30,name_not_found,0,
+36.31,玉林新闻综合,H4831,CN,玉林新闻综合,544641,m3u-36.31,exact_name,16,544641
+36.32,玉林公共,H4832,CN,玉林公共,,m3u-36.32,name_not_found,0,
+36.33,河北卫视,H4833,CN,河北卫视,,m3u-36.33,ambiguous_name,0,539695 | 545984 | 572154 | 583668
+36.34,河北经济生活,H4834,CN,河北经济生活,,m3u-36.34,name_not_found,0,
+36.35,河北农民,H4835,CN,河北农民,544351,m3u-36.35,exact_name,17,544351
+36.36,河北都市,H4836,CN,河北都市,584060,m3u-36.36,no_current_programmes,0,584060
+36.37,河北影视剧,H4837,CN,河北影视剧,,m3u-36.37,name_not_found,0,
+36.38,河北少儿科教,H4838,CN,河北少儿科教,584062,m3u-36.38,no_current_programmes,0,584062
+36.39,河北文旅·公共,H4839,CN,河北文旅·公共,,m3u-36.39,name_not_found,0,
+36.40,河北三佳购物,H4840,CN,河北三佳购物,,m3u-36.40,name_not_found,0,
+36.41,石家庄新闻综合,H4841,CN,石家庄新闻综合,544428,m3u-36.41,exact_name,15,544428
+36.42,石家庄城市服务,H4842,CN,石家庄城市服务,,m3u-36.42,name_not_found,0,
+36.43,石家文化娱乐,H4843,CN,石家文化娱乐,,m3u-36.43,name_not_found,0,
+36.44,新乐综合,H4844,CN,新乐综合,,m3u-36.44,name_not_found,0,
+36.45,邯郸新闻综合,H4845,CN,邯郸新闻综合,,m3u-36.45,name_not_found,0,
+36.46,邯郸公共,H4846,CN,邯郸公共,,m3u-36.46,name_not_found,0,
+36.47,邯郸科技教育,H4847,CN,邯郸科技教育,,m3u-36.47,name_not_found,0,
+36.48,昌黎电视台,H4848,CN,昌黎电视台,,m3u-36.48,name_not_found,0,
+36.49,涞水电视台,H4849,CN,涞水电视台,,m3u-36.49,name_not_found,0,
+36.50,涞源综合,H4850,CN,涞源综合,,m3u-36.50,name_not_found,0,
+36.51,清苑新闻,H4851,CN,清苑新闻,,m3u-36.51,name_not_found,0,
+36.52,清苑生活,H4852,CN,清苑生活,,m3u-36.52,name_not_found,0,
+36.53,望都综合,H4853,CN,望都综合,,m3u-36.53,name_not_found,0,
+36.54,徐水电视台,H4854,CN,徐水电视台,,m3u-36.54,name_not_found,0,
+36.55,三河综合,H4855,CN,三河综合,,m3u-36.55,name_not_found,0,
+37.1,青县新闻,H4901,CN,青县新闻,,m3u-37.1,name_not_found,0,
+37.2,任丘新闻综合,H4902,CN,任丘新闻综合,,m3u-37.2,name_not_found,0,
+37.3,肃宁综,H4903,CN,肃宁综,,m3u-37.3,name_not_found,0,
+37.4,安平综合,H4904,CN,安平综合,,m3u-37.4,name_not_found,0,
+37.5,深州综合,H4905,CN,深州综合,,m3u-37.5,name_not_found,0,
+37.6,承德新闻综合,H4906,CN,承德新闻综合,,m3u-37.6,name_not_found,0,
+37.7,丰宁综合,H4907,CN,丰宁综合,,m3u-37.7,name_not_found,0,
+37.8,丰宁娱乐,H4908,CN,丰宁娱乐,,m3u-37.8,name_not_found,0,
+37.9,隆化综合,H4909,CN,隆化综合,,m3u-37.9,name_not_found,0,
+37.10,滦平新闻,H4910,CN,滦平新闻,,m3u-37.10,name_not_found,0,
+37.11,平泉综合,H4911,CN,平泉综合,,m3u-37.11,name_not_found,0,
+37.12,平泉影视,H4912,CN,平泉影视,,m3u-37.12,name_not_found,0,
+37.13,双滦新闻,H4913,CN,双滦新闻,,m3u-37.13,name_not_found,0,
+37.14,双滦影视,H4914,CN,双滦影视,,m3u-37.14,name_not_found,0,
+37.15,围场综合,H4915,CN,围场综合,,m3u-37.15,name_not_found,0,
+37.16,兴隆综合,H4916,CN,兴隆综合,,m3u-37.16,name_not_found,0,
+37.17,邢台综合,H4917,CN,邢台综合,,m3u-37.17,name_not_found,0,
+37.18,邢台城市生活,H4918,CN,邢台城市生活,,m3u-37.18,name_not_found,0,
+37.19,临西综合,H4919,CN,临西综合,,m3u-37.19,name_not_found,0,
+37.20,临西生活,H4920,CN,临西生活,,m3u-37.20,name_not_found,0,
+37.21,南宫一套,H4921,CN,南宫一套,,m3u-37.21,name_not_found,0,
+37.22,南和综合,H4922,CN,南和综合,,m3u-37.22,name_not_found,0,
+37.23,南和影视,H4923,CN,南和影视,,m3u-37.23,name_not_found,0,
+37.24,清河新闻综合,H4924,CN,清河新闻综合,,m3u-37.24,name_not_found,0,
+37.25,清河经济综艺,H4925,CN,清河经济综艺,,m3u-37.25,name_not_found,0,
+37.26,张家口新闻综合,H4926,CN,张家口新闻综合,,m3u-37.26,name_not_found,0,
+37.27,张家口公共,H4927,CN,张家口公共,,m3u-37.27,name_not_found,0,
+37.28,成都简阳新闻综合,H4928,CN,成都简阳新闻综合,,m3u-37.28,name_not_found,0,
+37.29,成都简阳新闻综合,H4929,CN,成都简阳新闻综合,,m3u-37.29,name_not_found,0,
+37.30,绵阳盐亭综合,H4930,CN,绵阳盐亭综合,,m3u-37.30,name_not_found,0,
+37.31,绵阳盐亭综合,H4931,CN,绵阳盐亭综合,,m3u-37.31,name_not_found,0,
+37.32,绵阳梓潼综合,H4932,CN,绵阳梓潼综合,,m3u-37.32,name_not_found,0,
+37.33,绵阳梓潼综合,H4933,CN,绵阳梓潼综合,,m3u-37.33,name_not_found,0,
+37.34,阿坝新闻综合,H4934,CN,阿坝新闻综合,,m3u-37.34,name_not_found,0,
+37.35,阿坝新闻综合,H4935,CN,阿坝新闻综合,,m3u-37.35,name_not_found,0,
+37.36,阿坝藏语综合,H4936,CN,阿坝藏语综合,,m3u-37.36,name_not_found,0,
+37.37,阿坝藏语综合,H4937,CN,阿坝藏语综合,,m3u-37.37,name_not_found,0,
+37.38,阿坝若尔盖综合,H4938,CN,阿坝若尔盖综合,,m3u-37.38,name_not_found,0,
+37.39,阿坝若尔盖综合,H4939,CN,阿坝若尔盖综合,,m3u-37.39,name_not_found,0,
+37.40,内江东兴新闻,H4940,CN,内江东兴新闻,,m3u-37.40,name_not_found,0,
+37.41,内江东兴新闻,H4941,CN,内江东兴新闻,,m3u-37.41,name_not_found,0,
+37.42,内江资中综合,H4942,CN,内江资中综合,,m3u-37.42,name_not_found,0,
+37.43,内江资中综合,H4943,CN,内江资中综合,,m3u-37.43,name_not_found,0,
+37.44,德阳广汉综合,H4944,CN,德阳广汉综合,,m3u-37.44,name_not_found,0,
+37.45,德阳广汉综合,H4945,CN,德阳广汉综合,,m3u-37.45,name_not_found,0,
+37.46,凉山甘洛综合,H4946,CN,凉山甘洛综合,,m3u-37.46,name_not_found,0,
+37.47,凉山甘洛综合,H4947,CN,凉山甘洛综合,,m3u-37.47,name_not_found,0,
+37.48,凉山冕宁电视,H4948,CN,凉山冕宁电视,,m3u-37.48,name_not_found,0,
+37.49,凉山冕宁电视,H4949,CN,凉山冕宁电视,,m3u-37.49,name_not_found,0,
+37.50,广安邻水综合,H4950,CN,广安邻水综合,,m3u-37.50,name_not_found,0,
+37.51,广安邻水综合,H4951,CN,广安邻水综合,,m3u-37.51,name_not_found,0,
+37.52,广安武胜综合,H4952,CN,广安武胜综合,,m3u-37.52,name_not_found,0,
+37.53,广安武胜综合,H4953,CN,广安武胜综合,,m3u-37.53,name_not_found,0,
+37.54,眉山丹棱综合,H4954,CN,眉山丹棱综合,,m3u-37.54,name_not_found,0,
+38.1,眉山丹棱综合,H5001,CN,眉山丹棱综合,,m3u-38.1,name_not_found,0,
+38.2,遂宁蓬溪新闻综合,H5002,CN,遂宁蓬溪新闻综合,,m3u-38.2,name_not_found,0,
+38.3,遂宁蓬溪新闻综合,H5003,CN,遂宁蓬溪新闻综合,,m3u-38.3,name_not_found,0,
+38.4,遂宁射洪综合,H5004,CN,遂宁射洪综合,,m3u-38.4,name_not_found,0,
+38.5,南充综合,H5005,CN,南充综合,544655,m3u-38.5,exact_name,12,544655
+38.6,南充综合,H5006,CN,南充综合,544655,m3u-38.6,exact_name,12,544655
+38.7,南充科教生活,H5007,CN,南充科教生活,,m3u-38.7,name_not_found,0,
+38.8,南充科教生活,H5008,CN,南充科教生活,,m3u-38.8,name_not_found,0,
+38.9,巴中南江电视台,H5009,CN,巴中南江电视台,,m3u-38.9,name_not_found,0,
+38.10,德阳绵竹电视,H5010,CN,德阳绵竹电视,,m3u-38.10,name_not_found,0,
+38.11,德阳绵竹电视2,H5011,CN,德阳绵竹电视2,,m3u-38.11,name_not_found,0,
+38.12,重庆卫视,H5012,CN,重庆卫视,,m3u-38.12,ambiguous_name,0,539790 | 545975 | 572172 | 583663
+38.13,重庆新闻,H5013,CN,重庆新闻,539779,m3u-38.13,exact_name,14,539779
+38.14,重庆时尚购物,H5014,CN,重庆时尚购物,,m3u-38.14,name_not_found,0,
+38.15,巴南综合,H5015,CN,巴南综合,,m3u-38.15,name_not_found,0,
+38.16,璧山综合,H5016,CN,璧山综合,,m3u-38.16,name_not_found,0,
+38.17,垫江综合,H5017,CN,垫江综合,,m3u-38.17,name_not_found,0,
+38.18,涪陵电视台,H5018,CN,涪陵电视台,,m3u-38.18,name_not_found,0,
+38.19,合川综合,H5019,CN,合川综合,,m3u-38.19,name_not_found,0,
+38.20,江津综合,H5020,CN,江津综合,,m3u-38.20,name_not_found,0,
+38.21,梁平综合,H5021,CN,梁平综合,,m3u-38.21,name_not_found,0,
+38.22,荣昌综合,H5022,CN,荣昌综合,,m3u-38.22,name_not_found,0,
+38.23,铜梁综合,H5023,CN,铜梁综合,,m3u-38.23,name_not_found,0,
+38.24,潼南综合,H5024,CN,潼南综合,,m3u-38.24,name_not_found,0,
+38.25,武隆综合,H5025,CN,武隆综合,,m3u-38.25,name_not_found,0,
+38.26,万盛综合,H5026,CN,万盛综合,,m3u-38.26,name_not_found,0,
+38.27,万州三峡移民,H5027,CN,万州三峡移民,,m3u-38.27,name_not_found,0,
+38.28,永川综合,H5028,CN,永川综合,,m3u-38.28,name_not_found,0,
+38.29,酉阳综合,H5029,CN,酉阳综合,,m3u-38.29,name_not_found,0,
+38.30,忠县综合,H5030,CN,忠县综合,,m3u-38.30,name_not_found,0,
+38.31,贵阳新闻综合,H5031,CN,贵阳新闻综合,,m3u-38.31,name_not_found,0,
+38.32,铜仁印江电视台,H5032,CN,铜仁印江电视台,,m3u-38.32,name_not_found,0,
+38.33,云南都市,H5033,CN,云南都市,,m3u-38.33,name_not_found,0,
+38.34,云南康旅,H5034,CN,云南康旅,544299,m3u-38.34,exact_name,7,544299
+38.35,云南娱乐,H5035,CN,云南娱乐,,m3u-38.35,name_not_found,0,
+38.36,湄国际,H5036,CN,湄国际,,m3u-38.36,name_not_found,0,
+38.37,云南少儿,H5037,CN,云南少儿,,m3u-38.37,name_not_found,0,
+38.38,麻栗坡,H5038,CN,麻栗坡,,m3u-38.38,name_not_found,0,
+38.39,麻栗坡台,H5039,CN,麻栗坡台,,m3u-38.39,name_not_found,0,
+38.40,丘北新闻综合,H5040,CN,丘北新闻综合,,m3u-38.40,name_not_found,0,
+38.41,文山电视台,H5041,CN,文山电视台,,m3u-38.41,name_not_found,0,
+38.42,文山公共,H5042,CN,文山公共,,m3u-38.42,name_not_found,0,
+38.43,文山综合,H5043,CN,文山综合,,m3u-38.43,name_not_found,0,
+38.44,文山综合,H5044,CN,文山综合,,m3u-38.44,name_not_found,0,
+38.46,怒江新闻综合,H5046,CN,怒江新闻综合,,m3u-38.46,name_not_found,0,
+38.47,怒江新闻综合,H5047,CN,怒江新闻综合,,m3u-38.47,name_not_found,0,
+38.48,文山综合,H5048,CN,文山综合,,m3u-38.48,name_not_found,0,
+38.49,麻栗坡台,H5049,CN,麻栗坡台,,m3u-38.49,name_not_found,0,
+38.50,西畴综合,H5050,CN,西畴综合,,m3u-38.50,name_not_found,0,
+38.51,广南综合,H5051,CN,广南综合,,m3u-38.51,name_not_found,0,
+38.52,富宁综合,H5052,CN,富宁综合,,m3u-38.52,name_not_found,0,
+38.53,陕西卫视,H5053,CN,陕西卫视,,m3u-38.53,ambiguous_name,0,539697 | 545978 | 572156 | 583677
+38.54,农林卫视,H5054,CN,农林卫视,,m3u-38.54,name_not_found,0,
+39.1,陕西新闻资讯,H5101,CN,陕西新闻资讯,,m3u-39.1,name_not_found,0,
+39.2,陕西都市青春,H5102,CN,陕西都市青春,,m3u-39.2,name_not_found,0,
+39.3,陕西银龄,H5103,CN,陕西银龄,,m3u-39.3,name_not_found,0,
+39.4,陕西秦腔,H5104,CN,陕西秦腔,,m3u-39.4,name_not_found,0,
+39.5,陕西乐家购物,H5105,CN,陕西乐家购物,,m3u-39.5,name_not_found,0,
+39.6,陕西体育休闲,H5106,CN,陕西体育休闲,,m3u-39.6,name_not_found,0,
+39.7,陕西移动,H5107,CN,陕西移动,,m3u-39.7,name_not_found,0,
+39.8,新闻资讯,H5108,CN,新闻资讯,,m3u-39.8,name_not_found,0,
+39.9,都市青春,H5109,CN,都市青春,,m3u-39.9,name_not_found,0,
+39.12,乐家购物,H5112,CN,乐家购物,,m3u-39.12,name_not_found,0,
+39.13,体育休闲,H5113,CN,体育休闲,,m3u-39.13,name_not_found,0,
+39.14,移动电视,H5114,CN,移动电视,,m3u-39.14,name_not_found,0,
+39.15,陕西卫视,H5115,CN,陕西卫视,,m3u-39.15,ambiguous_name,0,539697 | 545978 | 572156 | 583677
+39.16,农林卫视,H5116,CN,农林卫视,,m3u-39.16,name_not_found,0,
+39.17,西安新闻综合,H5117,CN,西安新闻综合,539809,m3u-39.17,exact_name,12,539809
+39.18,西安都市,H5118,CN,西安都市,539892,m3u-39.18,exact_name,9,539892
+39.19,西安商务资讯,H5119,CN,西安商务资讯,,m3u-39.19,name_not_found,0,
+39.20,西安戏剧影视,H5120,CN,西安戏剧影视,,m3u-39.20,name_not_found,0,
+39.22,西安乐购购物,H5122,CN,西安乐购购物,,m3u-39.22,name_not_found,0,
+39.23,西安移动电视,H5123,CN,西安移动电视,539773,m3u-39.23,exact_name,16,539773
+39.24,咸阳新闻综合,H5124,CN,咸阳新闻综合,,m3u-39.24,name_not_found,0,
+39.25,咸阳公共,H5125,CN,咸阳公共,,m3u-39.25,name_not_found,0,
+39.26,铜川综合,H5126,CN,铜川综合,,m3u-39.26,name_not_found,0,
+39.27,铜川公共,H5127,CN,铜川公共,,m3u-39.27,name_not_found,0,
+39.28,河南卫视,H5128,CN,河南卫视,,m3u-39.28,ambiguous_name,0,539838 | 545985 | 572159 | 583670
+39.29,河南都市,H5129,CN,河南都市,539875,m3u-39.29,no_current_programmes,0,539875
+39.30,河南民生,H5130,CN,河南民生,539735,m3u-39.30,exact_name,14,539735
+39.31,河南法治,H5131,CN,河南法治,539696,m3u-39.31,exact_name,8,539696
+39.32,河南电视剧,H5132,CN,河南电视剧,539786,m3u-39.32,exact_name,6,539786
+39.33,河南新闻,H5133,CN,河南新闻,539789,m3u-39.33,exact_name,17,539789
+39.34,欢腾购物,H5134,CN,欢腾购物,,m3u-39.34,name_not_found,0,
+39.35,河南公共,H5135,CN,河南公共,539675,m3u-39.35,exact_name,12,539675
+39.36,河南乡村,H5136,CN,河南乡村,539829,m3u-39.36,no_current_programmes,0,539829
+39.37,河南国际x,H5137,CN,河南国际x,,m3u-39.37,name_not_found,0,
+39.38,河南梨园,H5138,CN,河南梨园,539711,m3u-39.38,no_current_programmes,0,539711
+39.39,文物宝库,H5139,CN,文物宝库,,m3u-39.39,ambiguous_name,0,539721 | 583717
+39.40,武术世界,H5140,CN,武术世界,,m3u-39.40,ambiguous_name,0,539767 | 583713
+39.41,睛彩中原,H5141,CN,睛彩中原,,m3u-39.41,name_not_found,0,
+39.42,移动戏曲,H5142,CN,移动戏曲,,m3u-39.42,name_not_found,0,
+39.43,象视界,H5143,CN,象视界,,m3u-39.43,name_not_found,0,
+39.45,郑州新闻综合,H5145,CN,郑州新闻综合,,m3u-39.45,name_not_found,0,
+39.46,开封新闻综合,H5146,CN,开封新闻综合,,m3u-39.46,name_not_found,0,
+39.47,洛阳新闻综合,H5147,CN,洛阳新闻综合,,m3u-39.47,name_not_found,0,
+39.48,平顶山新闻综合,H5148,CN,平顶山新闻综合,,m3u-39.48,name_not_found,0,
+39.49,安阳新闻综合,H5149,CN,安阳新闻综合,,m3u-39.49,name_not_found,0,
+39.50,鹤壁新闻综合,H5150,CN,鹤壁新闻综合,,m3u-39.50,name_not_found,0,
+39.51,新乡新闻综合,H5151,CN,新乡新闻综合,,m3u-39.51,name_not_found,0,
+39.52,焦作新闻综合,H5152,CN,焦作新闻综合,,m3u-39.52,name_not_found,0,
+39.53,濮阳新闻综合,H5153,CN,濮阳新闻综合,,m3u-39.53,name_not_found,0,
+39.54,许昌新闻综合,H5154,CN,许昌新闻综合,,m3u-39.54,name_not_found,0,
+40.1,漯河新闻综合,H5201,CN,漯河新闻综合,,m3u-40.1,name_not_found,0,
+40.2,三门峡新闻综合,H5202,CN,三门峡新闻综合,,m3u-40.2,name_not_found,0,
+40.3,南阳新闻综合,H5203,CN,南阳新闻综合,,m3u-40.3,name_not_found,0,
+40.4,商丘新闻综合,H5204,CN,商丘新闻综合,,m3u-40.4,name_not_found,0,
+40.5,信阳新闻综合,H5205,CN,信阳新闻综合,,m3u-40.5,name_not_found,0,
+40.6,周口新闻综合,H5206,CN,周口新闻综合,,m3u-40.6,name_not_found,0,
+40.7,驻马店新闻综合,H5207,CN,驻马店新闻综合,,m3u-40.7,name_not_found,0,
+40.8,济源新闻综合,H5208,CN,济源新闻综合,,m3u-40.8,name_not_found,0,
+40.9,山东卫视,H5209,CN,山东卫视,,m3u-40.9,ambiguous_name,0,539740 | 545961 | 572158 | 583661
+40.18,长清新闻,H5218,CN,长清新闻,,m3u-40.18,name_not_found,0,
+40.19,长清生活,H5219,CN,长清生活,,m3u-40.19,name_not_found,0,
+40.20,济铁电视台,H5220,CN,济铁电视台,,m3u-40.20,name_not_found,0,
+40.21,菏泽一套,H5221,CN,菏泽一套,,m3u-40.21,name_not_found,0,
+40.22,菏泽二套,H5222,CN,菏泽二套,,m3u-40.22,name_not_found,0,
+40.23,平阴综合,H5223,CN,平阴综合,,m3u-40.23,name_not_found,0,
+40.24,平阴乡村振兴,H5224,CN,平阴乡村振兴,,m3u-40.24,name_not_found,0,
+40.25,商河综合,H5225,CN,商河综合,,m3u-40.25,name_not_found,0,
+40.26,商河影视,H5226,CN,商河影视,,m3u-40.26,name_not_found,0,
+40.27,章丘综合,H5227,CN,章丘综合,,m3u-40.27,name_not_found,0,
+40.28,章丘公共,H5228,CN,章丘公共,,m3u-40.28,name_not_found,0,
+40.29,东营新闻综合,H5229,CN,东营新闻综合,,m3u-40.29,name_not_found,0,
+40.30,东营公共,H5230,CN,东营公共,,m3u-40.30,name_not_found,0,
+40.31,东营公共,H5231,CN,东营公共,,m3u-40.31,name_not_found,0,
+40.32,东营区新闻综合,H5232,CN,东营区新闻综合,,m3u-40.32,name_not_found,0,
+40.33,东营区科教影视,H5233,CN,东营区科教影视,,m3u-40.33,name_not_found,0,
+40.34,广饶综合,H5234,CN,广饶综合,,m3u-40.34,name_not_found,0,
+40.35,广饶科教文艺,H5235,CN,广饶科教文艺,,m3u-40.35,name_not_found,0,
+40.36,利津综合,H5236,CN,利津综合,,m3u-40.36,name_not_found,0,
+40.37,利津文化生活,H5237,CN,利津文化生活,,m3u-40.37,name_not_found,0,
+40.38,城阳综合,H5238,CN,城阳综合,,m3u-40.38,name_not_found,0,
+40.39,黄岛综合,H5239,CN,黄岛综合,,m3u-40.39,name_not_found,0,
+40.40,黄岛生活,H5240,CN,黄岛生活,,m3u-40.40,name_not_found,0,
+40.41,即墨综合,H5241,CN,即墨综合,,m3u-40.41,name_not_found,0,
+40.42,胶州综合,H5242,CN,胶州综合,,m3u-40.42,name_not_found,0,
+40.43,胶州生活,H5243,CN,胶州生活,,m3u-40.43,name_not_found,0,
+40.44,李沧TV,H5244,CN,李沧TV,,m3u-40.44,name_not_found,0,
+40.45,崂山TV,H5245,CN,崂山TV,,m3u-40.45,name_not_found,0,
+40.46,莱西综合,H5246,CN,莱西综合,,m3u-40.46,name_not_found,0,
+40.47,莱西生活,H5247,CN,莱西生活,,m3u-40.47,name_not_found,0,
+40.48,平度新闻综合,H5248,CN,平度新闻综合,,m3u-40.48,name_not_found,0,
+40.49,平度生活服务,H5249,CN,平度生活服务,,m3u-40.49,name_not_found,0,
+40.50,潍坊新闻综合,H5250,CN,潍坊新闻综合,,m3u-40.50,name_not_found,0,
+40.51,潍坊生活,H5251,CN,潍坊生活,,m3u-40.51,name_not_found,0,
+40.52,潍坊影视综艺,H5252,CN,潍坊影视综艺,,m3u-40.52,name_not_found,0,
+40.53,潍坊科教文旅,H5253,CN,潍坊科教文旅,,m3u-40.53,name_not_found,0,
+40.54,潍坊高新区,H5254,CN,潍坊高新区,,m3u-40.54,name_not_found,0,
+41.1,安丘综合,H5301,CN,安丘综合,,m3u-41.1,name_not_found,0,
+41.2,安丘民生,H5302,CN,安丘民生,,m3u-41.2,name_not_found,0,
+41.3,昌乐综合,H5303,CN,昌乐综合,,m3u-41.3,name_not_found,0,
+41.4,昌邑综合,H5304,CN,昌邑综合,,m3u-41.4,name_not_found,0,
+41.5,昌邑经济生活,H5305,CN,昌邑经济生活,,m3u-41.5,name_not_found,0,
+41.6,坊子新闻综合,H5306,CN,坊子新闻综合,,m3u-41.6,name_not_found,0,
+41.7,高密综合,H5307,CN,高密综合,,m3u-41.7,name_not_found,0,
+41.8,高密党建农科,H5308,CN,高密党建农科,,m3u-41.8,name_not_found,0,
+41.9,奎文电视台,H5309,CN,奎文电视台,,m3u-41.9,name_not_found,0,
+41.10,临朐新闻综合,H5310,CN,临朐新闻综合,,m3u-41.10,name_not_found,0,
+41.11,青州综合,H5311,CN,青州综合,,m3u-41.11,name_not_found,0,
+41.12,青州文化旅游,H5312,CN,青州文化旅游,,m3u-41.12,name_not_found,0,
+41.13,潍城TV,H5313,CN,潍城TV,,m3u-41.13,name_not_found,0,
+41.14,寿光综合,H5314,CN,寿光综合,,m3u-41.14,name_not_found,0,
+41.15,寿光蔬菜,H5315,CN,寿光蔬菜,,m3u-41.15,name_not_found,0,
+41.16,长岛TV,H5316,CN,长岛TV,,m3u-41.16,name_not_found,0,
+41.17,福山综合,H5317,CN,福山综合,,m3u-41.17,name_not_found,0,
+41.18,海阳综合,H5318,CN,海阳综合,,m3u-41.18,name_not_found,0,
+41.19,龙口综合,H5319,CN,龙口综合,,m3u-41.19,name_not_found,0,
+41.20,莱山综合,H5320,CN,莱山综合,,m3u-41.20,name_not_found,0,
+41.21,莱山影视,H5321,CN,莱山影视,,m3u-41.21,name_not_found,0,
+41.22,莱阳综合,H5322,CN,莱阳综合,,m3u-41.22,name_not_found,0,
+41.23,莱阳民生综艺,H5323,CN,莱阳民生综艺,,m3u-41.23,name_not_found,0,
+41.24,莱州综合,H5324,CN,莱州综合,,m3u-41.24,name_not_found,0,
+41.25,牟平综合,H5325,CN,牟平综合,,m3u-41.25,name_not_found,0,
+41.26,蓬莱综艺,H5326,CN,蓬莱综艺,,m3u-41.26,name_not_found,0,
+41.27,栖霞综合,H5327,CN,栖霞综合,,m3u-41.27,name_not_found,0,
+41.28,栖霞苹果,H5328,CN,栖霞苹果,,m3u-41.28,name_not_found,0,
+41.29,招远综合,H5329,CN,招远综合,,m3u-41.29,name_not_found,0,
+41.30,招远综艺,H5330,CN,招远综艺,,m3u-41.30,name_not_found,0,
+41.31,博山新闻,H5331,CN,博山新闻,,m3u-41.31,name_not_found,0,
+41.32,博山图文,H5332,CN,博山图文,,m3u-41.32,name_not_found,0,
+41.33,高青综合,H5333,CN,高青综合,,m3u-41.33,name_not_found,0,
+41.34,高青影视,H5334,CN,高青影视,,m3u-41.34,name_not_found,0,
+41.35,桓台综合,H5335,CN,桓台综合,,m3u-41.35,name_not_found,0,
+41.36,桓台影视,H5336,CN,桓台影视,,m3u-41.36,name_not_found,0,
+41.37,临淄新闻综合,H5337,CN,临淄新闻综合,,m3u-41.37,name_not_found,0,
+41.38,淄博新闻综合,H5338,CN,淄博新闻综合,,m3u-41.38,name_not_found,0,
+41.39,临淄生活服务,H5339,CN,临淄生活服务,,m3u-41.39,name_not_found,0,
+41.40,沂源综合,H5340,CN,沂源综合,,m3u-41.40,name_not_found,0,
+41.41,沂源生活,H5341,CN,沂源生活,,m3u-41.41,name_not_found,0,
+41.42,淄川新闻,H5342,CN,淄川新闻,,m3u-41.42,name_not_found,0,
+41.43,张店1,H5343,CN,张店1,,m3u-41.43,name_not_found,0,
+41.44,张店2,H5344,CN,张店2,,m3u-41.44,name_not_found,0,
+41.45,周村新闻,H5345,CN,周村新闻,,m3u-41.45,name_not_found,0,
+41.46,周村生活,H5346,CN,周村生活,,m3u-41.46,name_not_found,0,
+41.47,山亭综合,H5347,CN,山亭综合,,m3u-41.47,name_not_found,0,
+41.48,枣庄市中综合,H5348,CN,枣庄市中综合,,m3u-41.48,name_not_found,0,
+41.49,滕州综合,H5349,CN,滕州综合,,m3u-41.49,name_not_found,0,
+41.50,滕州民生,H5350,CN,滕州民生,,m3u-41.50,name_not_found,0,
+41.51,薛城新闻综合,H5351,CN,薛城新闻综合,,m3u-41.51,name_not_found,0,
+41.52,峄城综合,H5352,CN,峄城综合,,m3u-41.52,name_not_found,0,
+41.53,滨城TV,H5353,CN,滨城TV,,m3u-41.53,name_not_found,0,
+41.54,博兴综合,H5354,CN,博兴综合,,m3u-41.54,name_not_found,0,
+42.1,博兴生活,H5401,CN,博兴生活,,m3u-42.1,name_not_found,0,
+42.2,惠民综合,H5402,CN,惠民综合,,m3u-42.2,name_not_found,0,
+42.3,惠民影视,H5403,CN,惠民影视,,m3u-42.3,name_not_found,0,
+42.4,无棣综合,H5404,CN,无棣综合,,m3u-42.4,name_not_found,0,
+42.5,无棣综艺,H5405,CN,无棣综艺,,m3u-42.5,name_not_found,0,
+42.6,阳信新闻综合,H5406,CN,阳信新闻综合,,m3u-42.6,name_not_found,0,
+42.7,沾化综合,H5407,CN,沾化综合,,m3u-42.7,name_not_found,0,
+42.8,沾化综艺,H5408,CN,沾化综艺,,m3u-42.8,name_not_found,0,
+42.9,邹平综合,H5409,CN,邹平综合,,m3u-42.9,name_not_found,0,
+42.10,邹平民生,H5410,CN,邹平民生,,m3u-42.10,name_not_found,0,
+42.11,德州新闻综合,H5411,CN,德州新闻综合,,m3u-42.11,name_not_found,0,
+42.12,德州经济生活,H5412,CN,德州经济生活,,m3u-42.12,name_not_found,0,
+42.13,德州图文,H5413,CN,德州图文,,m3u-42.13,name_not_found,0,
+42.14,陵城综合,H5414,CN,陵城综合,,m3u-42.14,name_not_found,0,
+42.15,陵城综合2,H5415,CN,陵城综合2,,m3u-42.15,name_not_found,0,
+42.16,乐陵新闻综合,H5416,CN,乐陵新闻综合,,m3u-42.16,name_not_found,0,
+42.17,乐陵新闻综合2,H5417,CN,乐陵新闻综合2,,m3u-42.17,name_not_found,0,
+42.18,乐陵城市生活,H5418,CN,乐陵城市生活,,m3u-42.18,name_not_found,0,
+42.19,乐陵城市生活2,H5419,CN,乐陵城市生活2,,m3u-42.19,name_not_found,0,
+42.20,临邑1,H5420,CN,临邑1,,m3u-42.20,name_not_found,0,
+42.21,临邑2,H5421,CN,临邑2,,m3u-42.21,name_not_found,0,
+42.22,临邑2b,H5422,CN,临邑2b,,m3u-42.22,name_not_found,0,
+42.23,宁津综合,H5423,CN,宁津综合,,m3u-42.23,name_not_found,0,
+42.24,宁津综合2,H5424,CN,宁津综合2,,m3u-42.24,name_not_found,0,
+42.25,平原综合,H5425,CN,平原综合,,m3u-42.25,name_not_found,0,
+42.26,平原综合2,H5426,CN,平原综合2,,m3u-42.26,name_not_found,0,
+42.27,庆云综合,H5427,CN,庆云综合,,m3u-42.27,name_not_found,0,
+42.28,庆云综合2,H5428,CN,庆云综合2,,m3u-42.28,name_not_found,0,
+42.29,庆云生活,H5429,CN,庆云生活,,m3u-42.29,name_not_found,0,
+42.30,庆云生活2,H5430,CN,庆云生活2,,m3u-42.30,name_not_found,0,
+42.31,武城综合,H5431,CN,武城综合,,m3u-42.31,name_not_found,0,
+42.32,武城综合2,H5432,CN,武城综合2,,m3u-42.32,name_not_found,0,
+42.33,武城综艺影视,H5433,CN,武城综艺影视,,m3u-42.33,name_not_found,0,
+42.34,武城综艺影视2,H5434,CN,武城综艺影视2,,m3u-42.34,name_not_found,0,
+42.35,夏津综合,H5435,CN,夏津综合,,m3u-42.35,name_not_found,0,
+42.36,夏津综合2,H5436,CN,夏津综合2,,m3u-42.36,name_not_found,0,
+42.37,夏津公共,H5437,CN,夏津公共,,m3u-42.37,name_not_found,0,
+42.38,夏津公共2,H5438,CN,夏津公共2,,m3u-42.38,name_not_found,0,
+42.39,禹城综合,H5439,CN,禹城综合,,m3u-42.39,name_not_found,0,
+42.40,禹城综合2,H5440,CN,禹城综合2,,m3u-42.40,name_not_found,0,
+42.41,禹城综艺,H5441,CN,禹城综艺,,m3u-42.41,name_not_found,0,
+42.42,禹城综艺2,H5442,CN,禹城综艺2,,m3u-42.42,name_not_found,0,
+42.43,成武综合,H5443,CN,成武综合,,m3u-42.43,name_not_found,0,
+42.44,成武综艺,H5444,CN,成武综艺,,m3u-42.44,name_not_found,0,
+42.45,曹县综合,H5445,CN,曹县综合,,m3u-42.45,name_not_found,0,
+42.46,东明新闻综合,H5446,CN,东明新闻综合,,m3u-42.46,name_not_found,0,
+42.47,定陶新闻,H5447,CN,定陶新闻,,m3u-42.47,name_not_found,0,
+42.48,定陶综艺,H5448,CN,定陶综艺,,m3u-42.48,name_not_found,0,
+42.49,鄄城综合,H5449,CN,鄄城综合,,m3u-42.49,name_not_found,0,
+42.50,巨野新闻,H5450,CN,巨野新闻,,m3u-42.50,name_not_found,0,
+42.51,牡丹区新闻综合,H5451,CN,牡丹区新闻综合,,m3u-42.51,name_not_found,0,
+42.52,牡丹区综艺,H5452,CN,牡丹区综艺,,m3u-42.52,name_not_found,0,
+42.53,单县综合,H5453,CN,单县综合,,m3u-42.53,name_not_found,0,
+42.54,郓城新闻,H5454,CN,郓城新闻,,m3u-42.54,name_not_found,0,
+43.1,郓城综艺,H5501,CN,郓城综艺,,m3u-43.1,name_not_found,0,
+43.2,嘉祥综合,H5502,CN,嘉祥综合,,m3u-43.2,name_not_found,0,
+43.3,嘉祥生活,H5503,CN,嘉祥生活,,m3u-43.3,name_not_found,0,
+43.4,金乡综合,H5504,CN,金乡综合,,m3u-43.4,name_not_found,0,
+43.5,金乡生活,H5505,CN,金乡生活,,m3u-43.5,name_not_found,0,
+43.6,梁山综合,H5506,CN,梁山综合,,m3u-43.6,name_not_found,0,
+43.7,曲阜新闻综合,H5507,CN,曲阜新闻综合,,m3u-43.7,name_not_found,0,
+43.8,任城新闻综合,H5508,CN,任城新闻综合,,m3u-43.8,name_not_found,0,
+43.9,任城影视娱乐,H5509,CN,任城影视娱乐,,m3u-43.9,name_not_found,0,
+43.10,泗水新闻综合,H5510,CN,泗水新闻综合,,m3u-43.10,name_not_found,0,
+43.11,泗水文化生活,H5511,CN,泗水文化生活,,m3u-43.11,name_not_found,0,
+43.12,汶上综合,H5512,CN,汶上综合,,m3u-43.12,name_not_found,0,
+43.13,汶上生活,H5513,CN,汶上生活,,m3u-43.13,name_not_found,0,
+43.14,鱼台新闻,H5514,CN,鱼台新闻,,m3u-43.14,name_not_found,0,
+43.15,鱼台生活,H5515,CN,鱼台生活,,m3u-43.15,name_not_found,0,
+43.16,兖州新闻,H5516,CN,兖州新闻,,m3u-43.16,name_not_found,0,
+43.17,兖州生活,H5517,CN,兖州生活,,m3u-43.17,name_not_found,0,
+43.18,邹城综合,H5518,CN,邹城综合,,m3u-43.18,name_not_found,0,
+43.19,邹城文化生活,H5519,CN,邹城文化生活,,m3u-43.19,name_not_found,0,
+43.20,茌平综合,H5520,CN,茌平综合,,m3u-43.20,name_not_found,0,
+43.21,茌平生活,H5521,CN,茌平生活,,m3u-43.21,name_not_found,0,
+43.22,东昌综合,H5522,CN,东昌综合,,m3u-43.22,name_not_found,0,
+43.23,东阿综合,H5523,CN,东阿综合,,m3u-43.23,name_not_found,0,
+43.24,东阿综艺,H5524,CN,东阿综艺,,m3u-43.24,name_not_found,0,
+43.25,高唐综合,H5525,CN,高唐综合,,m3u-43.25,name_not_found,0,
+43.26,高唐综艺,H5526,CN,高唐综艺,,m3u-43.26,name_not_found,0,
+43.27,冠县综合,H5527,CN,冠县综合,,m3u-43.27,name_not_found,0,
+43.28,临清综合,H5528,CN,临清综合,,m3u-43.28,name_not_found,0,
+43.29,临清经济信息,H5529,CN,临清经济信息,,m3u-43.29,name_not_found,0,
+43.30,莘县综合,H5530,CN,莘县综合,,m3u-43.30,name_not_found,0,
+43.31,莘县生活,H5531,CN,莘县生活,,m3u-43.31,name_not_found,0,
+43.32,阳谷综合,H5532,CN,阳谷综合,,m3u-43.32,name_not_found,0,
+43.33,阳谷影视,H5533,CN,阳谷影视,,m3u-43.33,name_not_found,0,
+43.34,费县综合,H5534,CN,费县综合,,m3u-43.34,name_not_found,0,
+43.35,费县生活,H5535,CN,费县生活,,m3u-43.35,name_not_found,0,
+43.36,河东综合,H5536,CN,河东综合,,m3u-43.36,name_not_found,0,
+43.37,河东影视,H5537,CN,河东影视,,m3u-43.37,name_not_found,0,
+43.38,莒南综合,H5538,CN,莒南综合,,m3u-43.38,name_not_found,0,
+43.39,莒南影视,H5539,CN,莒南影视,,m3u-43.39,name_not_found,0,
+43.40,兰陵综合,H5540,CN,兰陵综合,,m3u-43.40,name_not_found,0,
+43.41,兰陵公共,H5541,CN,兰陵公共,,m3u-43.41,name_not_found,0,
+43.42,兰山综合,H5542,CN,兰山综合,,m3u-43.42,name_not_found,0,
+43.43,临沭综合,H5543,CN,临沭综合,,m3u-43.43,name_not_found,0,
+43.44,临沭生活,H5544,CN,临沭生活,,m3u-43.44,name_not_found,0,
+43.45,罗庄综合,H5545,CN,罗庄综合,,m3u-43.45,name_not_found,0,
+43.46,罗庄影视,H5546,CN,罗庄影视,,m3u-43.46,name_not_found,0,
+43.47,蒙阴综合,H5547,CN,蒙阴综合,,m3u-43.47,name_not_found,0,
+43.48,蒙阴2套,H5548,CN,蒙阴2套,,m3u-43.48,name_not_found,0,
+43.49,平邑综合,H5549,CN,平邑综合,,m3u-43.49,name_not_found,0,
+43.50,平邑生活,H5550,CN,平邑生活,,m3u-43.50,name_not_found,0,
+43.51,郯城综合,H5551,CN,郯城综合,,m3u-43.51,name_not_found,0,
+43.52,郯城2套,H5552,CN,郯城2套,,m3u-43.52,name_not_found,0,
+43.53,沂南综合,H5553,CN,沂南综合,,m3u-43.53,name_not_found,0,
+43.54,沂南红色影视,H5554,CN,沂南红色影视,,m3u-43.54,name_not_found,0,
+44.1,沂水综合,H5601,CN,沂水综合,,m3u-44.1,name_not_found,0,
+44.2,沂水生活,H5602,CN,沂水生活,,m3u-44.2,name_not_found,0,
+44.3,莒县综合,H5603,CN,莒县综合,,m3u-44.3,name_not_found,0,
+44.4,莒县2套,H5604,CN,莒县2套,,m3u-44.4,name_not_found,0,
+44.5,岚山TV,H5605,CN,岚山TV,,m3u-44.5,name_not_found,0,
+44.6,五莲综合,H5606,CN,五莲综合,,m3u-44.6,name_not_found,0,
+44.7,五莲文化旅游,H5607,CN,五莲文化旅游,,m3u-44.7,name_not_found,0,
+44.8,东平综合,H5608,CN,东平综合,,m3u-44.8,name_not_found,0,
+44.9,东平民生,H5609,CN,东平民生,,m3u-44.9,name_not_found,0,
+44.10,岱岳TV,H5610,CN,岱岳TV,,m3u-44.10,name_not_found,0,
+44.11,肥城综合,H5611,CN,肥城综合,,m3u-44.11,name_not_found,0,
+44.12,肥城生活,H5612,CN,肥城生活,,m3u-44.12,name_not_found,0,
+44.13,宁阳综合,H5613,CN,宁阳综合,,m3u-44.13,name_not_found,0,
+44.14,宁阳2套,H5614,CN,宁阳2套,,m3u-44.14,name_not_found,0,
+44.15,泰山TV,H5615,CN,泰山TV,,m3u-44.15,name_not_found,0,
+44.16,新泰综合,H5616,CN,新泰综合,,m3u-44.16,name_not_found,0,
+44.17,新泰乡村,H5617,CN,新泰乡村,,m3u-44.17,name_not_found,0,
+44.18,威海新闻综合,H5618,CN,威海新闻综合,,m3u-44.18,name_not_found,0,
+44.19,威海都市生活,H5619,CN,威海都市生活,,m3u-44.19,name_not_found,0,
+44.20,威海海洋,H5620,CN,威海海洋,,m3u-44.20,name_not_found,0,
+44.21,威海环翠综合,H5621,CN,威海环翠综合,,m3u-44.21,name_not_found,0,
+44.22,荣成综合,H5622,CN,荣成综合,,m3u-44.22,name_not_found,0,
+44.23,荣成生活,H5623,CN,荣成生活,,m3u-44.23,name_not_found,0,
+44.24,乳山综合,H5624,CN,乳山综合,,m3u-44.24,name_not_found,0,
+44.25,乳山生活,H5625,CN,乳山生活,,m3u-44.25,name_not_found,0,
+44.26,文登TV1,H5626,CN,文登TV1,,m3u-44.26,name_not_found,0,
+44.27,文登TV2,H5627,CN,文登TV2,,m3u-44.27,name_not_found,0,
+44.28,天津卫视,H5628,CN,天津卫视,,m3u-44.28,ambiguous_name,0,539703 | 545981 | 572171 | 583662
+44.29,滨海新闻,H5629,CN,滨海新闻,,m3u-44.29,name_not_found,0,
+44.30,滨海生活,H5630,CN,滨海生活,,m3u-44.30,name_not_found,0,
+44.31,宝坻电视台,H5631,CN,宝坻电视台,,m3u-44.31,name_not_found,0,
+44.32,津南电视台,H5632,CN,津南电视台,,m3u-44.32,name_not_found,0,
+44.33,武清电视台,H5633,CN,武清电视台,,m3u-44.33,name_not_found,0,
+44.34,辽宁都市,H5634,CN,辽宁都市,,m3u-44.34,name_not_found,0,
+44.35,辽宁影视剧,H5635,CN,辽宁影视剧,,m3u-44.35,name_not_found,0,
+44.36,辽宁青少儿,H5636,CN,辽宁青少儿,,m3u-44.36,name_not_found,0,
+44.37,辽宁生活,H5637,CN,辽宁生活,,m3u-44.37,name_not_found,0,
+44.38,辽宁北方,H5638,CN,辽宁北方,,m3u-44.38,name_not_found,0,
+44.39,辽宁经济,H5639,CN,辽宁经济,,m3u-44.39,name_not_found,0,
+44.40,先配置播放器UA为:Mozilla/5.0 (Windows NT),H5640,CN,先配置播放器UA为:Mozilla/5.0 (Windows NT),,m3u-44.40,name_not_found,0,
+44.41,安徽卫视,H5641,CN,安徽卫视,,m3u-44.41,ambiguous_name,0,539701 | 545966 | 572157 | 583656
+44.42,安徽经济生活,H5642,CN,安徽经济生活,539649,m3u-44.42,exact_name,10,539649
+44.45,安徽农业科教,H5645,CN,安徽农业科教,539798,m3u-44.45,exact_name,10,539798
+44.46,安徽综艺体育,H5646,CN,安徽综艺体育,539889,m3u-44.46,exact_name,13,539889
+44.48,安庆新闻综合,H5648,CN,安庆新闻综合,,m3u-44.48,name_not_found,0,
+44.49,六安综合,H5649,CN,六安综合,,m3u-44.49,name_not_found,0,
+44.50,淮北新闻综合,H5650,CN,淮北新闻综合,,m3u-44.50,name_not_found,0,
+44.51,宿州新闻综合,H5651,CN,宿州新闻综合,,m3u-44.51,name_not_found,0,
+44.52,芜湖新闻综合,H5652,CN,芜湖新闻综合,,m3u-44.52,name_not_found,0,
+44.53,宣城综合,H5653,CN,宣城综合,,m3u-44.53,name_not_found,0,
+44.54,蚌埠新闻,H5654,CN,蚌埠新闻,,m3u-44.54,name_not_found,0,
+45.1,哈尔滨新闻,H5701,CN,哈尔滨新闻,,m3u-45.1,name_not_found,0,
+45.2,哈尔滨生活,H5702,CN,哈尔滨生活,,m3u-45.2,name_not_found,0,
+45.3,哈尔滨影视,H5703,CN,哈尔滨影视,,m3u-45.3,name_not_found,0,
+45.4,哈尔滨新闻,H5704,CN,哈尔滨新闻,,m3u-45.4,name_not_found,0,
+45.5,哈尔滨影视,H5705,CN,哈尔滨影视,,m3u-45.5,name_not_found,0,
+45.6,哈尔滨娱乐,H5706,CN,哈尔滨娱乐,,m3u-45.6,name_not_found,0,
+45.7,哈尔滨生活,H5707,CN,哈尔滨生活,,m3u-45.7,name_not_found,0,
+45.8,哈尔滨都市,H5708,CN,哈尔滨都市,,m3u-45.8,name_not_found,0,
+45.9,林甸综合,H5709,CN,林甸综合,,m3u-45.9,name_not_found,0,
+45.10,鸡西新闻,H5710,CN,鸡西新闻,,m3u-45.10,name_not_found,0,
+45.11,绥化综合,H5711,CN,绥化综合,,m3u-45.11,name_not_found,0,
+45.12,肇源综合,H5712,CN,肇源综合,,m3u-45.12,name_not_found,0,
+45.13,肇州综合,H5713,CN,肇州综合,,m3u-45.13,name_not_found,0,
+45.14,富锦电视台,H5714,CN,富锦电视台,,m3u-45.14,name_not_found,0,
+45.15,抚远电视台,H5715,CN,抚远电视台,,m3u-45.15,name_not_found,0,
+45.16,桦川新闻,H5716,CN,桦川新闻,,m3u-45.16,name_not_found,0,
+45.17,桦南综合,H5717,CN,桦南综合,,m3u-45.17,name_not_found,0,
+45.18,同江电视台,H5718,CN,同江电视台,,m3u-45.18,name_not_found,0,
+45.19,汤原综合,H5719,CN,汤原综合,,m3u-45.19,name_not_found,0,
+45.20,安达综合,H5720,CN,安达综合,,m3u-45.20,name_not_found,0,
+45.21,海伦综合,H5721,CN,海伦综合,,m3u-45.21,name_not_found,0,
+45.22,兰西综合,H5722,CN,兰西综合,,m3u-45.22,name_not_found,0,
+45.23,齐齐哈尔新闻,H5723,CN,齐齐哈尔新闻,,m3u-45.23,name_not_found,0,
+45.24,伊春综合,H5724,CN,伊春综合,,m3u-45.24,name_not_found,0,
+45.25,鹤岗新闻,H5725,CN,鹤岗新闻,,m3u-45.25,name_not_found,0,
+45.26,七台河新闻,H5726,CN,七台河新闻,,m3u-45.26,name_not_found,0,
+45.27,佳木斯新闻,H5727,CN,佳木斯新闻,,m3u-45.27,name_not_found,0,
+45.28,鸡西新闻,H5728,CN,鸡西新闻,,m3u-45.28,name_not_found,0,
+45.29,黑河新闻,H5729,CN,黑河新闻,,m3u-45.29,name_not_found,0,
+45.30,林甸综合,H5730,CN,林甸综合,,m3u-45.30,name_not_found,0,
+45.31,明水综合,H5731,CN,明水综合,,m3u-45.31,name_not_found,0,
+45.32,庆安综合,H5732,CN,庆安综合,,m3u-45.32,name_not_found,0,
+45.33,青冈综合,H5733,CN,青冈综合,,m3u-45.33,name_not_found,0,
+45.34,绥棱综合,H5734,CN,绥棱综合,,m3u-45.34,name_not_found,0,
+45.35,望奎综合,H5735,CN,望奎综合,,m3u-45.35,name_not_found,0,
+45.36,肇东综合,H5736,CN,肇东综合,,m3u-45.36,name_not_found,0,
+45.38,巴彦电视台,H5738,CN,巴彦电视台,,m3u-45.38,name_not_found,0,
+45.39,方正综合,H5739,CN,方正综合,,m3u-45.39,name_not_found,0,
+45.40,呼兰综合,H5740,CN,呼兰综合,,m3u-45.40,name_not_found,0,
+45.41,尚志新闻综合,H5741,CN,尚志新闻综合,,m3u-45.41,name_not_found,0,
+45.42,通河新闻,H5742,CN,通河新闻,,m3u-45.42,name_not_found,0,
+45.43,五常综合,H5743,CN,五常综合,,m3u-45.43,name_not_found,0,
+45.44,依兰新闻综合,H5744,CN,依兰新闻综合,,m3u-45.44,name_not_found,0,
+45.45,延寿综合,H5745,CN,延寿综合,,m3u-45.45,name_not_found,0,
+45.46,北安综合,H5746,CN,北安综合,,m3u-45.46,name_not_found,0,
+45.47,孙吴综合,H5747,CN,孙吴综合,,m3u-45.47,name_not_found,0,
+45.48,五大连池综合,H5748,CN,五大连池综合,,m3u-45.48,name_not_found,0,
+45.49,逊克综合,H5749,CN,逊克综合,,m3u-45.49,name_not_found,0,
+45.50,东宁综合,H5750,CN,东宁综合,,m3u-45.50,name_not_found,0,
+45.51,海林综合,H5751,CN,海林综合,,m3u-45.51,name_not_found,0,
+45.52,林口综合,H5752,CN,林口综合,,m3u-45.52,name_not_found,0,
+45.53,穆棱综合,H5753,CN,穆棱综合,,m3u-45.53,name_not_found,0,
+45.54,宁安综合,H5754,CN,宁安综合,,m3u-45.54,name_not_found,0,
+46.1,绥芬河综合,H5801,CN,绥芬河综合,,m3u-46.1,name_not_found,0,
+46.3,拜泉综合,H5803,CN,拜泉综合,,m3u-46.3,name_not_found,0,
+46.4,富裕综合,H5804,CN,富裕综合,,m3u-46.4,name_not_found,0,
+46.5,甘南县综合,H5805,CN,甘南县综合,,m3u-46.5,name_not_found,0,
+46.6,克东综合,H5806,CN,克东综合,,m3u-46.6,name_not_found,0,
+46.7,克山综合,H5807,CN,克山综合,,m3u-46.7,name_not_found,0,
+46.8,龙江综合,H5808,CN,龙江综合,,m3u-46.8,name_not_found,0,
+46.9,讷河综合,H5809,CN,讷河综合,,m3u-46.9,name_not_found,0,
+46.10,泰来综合,H5810,CN,泰来综合,,m3u-46.10,name_not_found,0,
+46.11,依安综合,H5811,CN,依安综合,,m3u-46.11,name_not_found,0,
+46.12,呼玛综合,H5812,CN,呼玛综合,,m3u-46.12,name_not_found,0,
+46.13,漠河综合,H5813,CN,漠河综合,,m3u-46.13,name_not_found,0,
+46.14,塔河综合,H5814,CN,塔河综合,,m3u-46.14,name_not_found,0,
+46.15,虎林综合,H5815,CN,虎林综合,,m3u-46.15,name_not_found,0,
+46.16,鸡东综合,H5816,CN,鸡东综合,,m3u-46.16,name_not_found,0,
+46.17,密山综合,H5817,CN,密山综合,,m3u-46.17,name_not_found,0,
+46.18,饶河综合,H5818,CN,饶河综合,,m3u-46.18,name_not_found,0,
+46.19,友谊综合,H5819,CN,友谊综合,,m3u-46.19,name_not_found,0,
+46.21,巴彦综合,H5821,CN,巴彦综合,,m3u-46.21,name_not_found,0,
+46.22,依兰综合,H5822,CN,依兰综合,,m3u-46.22,name_not_found,0,
+46.23,五常综合,H5823,CN,五常综合,,m3u-46.23,name_not_found,0,
+46.24,通河综合,H5824,CN,通河综合,,m3u-46.24,name_not_found,0,
+46.25,尚志综合,H5825,CN,尚志综合,,m3u-46.25,name_not_found,0,
+46.26,延寿综合,H5826,CN,延寿综合,,m3u-46.26,name_not_found,0,
+46.27,方正综合,H5827,CN,方正综合,,m3u-46.27,name_not_found,0,
+46.28,龙江综合,H5828,CN,龙江综合,,m3u-46.28,name_not_found,0,
+46.29,依安综合,H5829,CN,依安综合,,m3u-46.29,name_not_found,0,
+46.30,泰来综合,H5830,CN,泰来综合,,m3u-46.30,name_not_found,0,
+46.31,富裕综合,H5831,CN,富裕综合,,m3u-46.31,name_not_found,0,
+46.32,克山综合,H5832,CN,克山综合,,m3u-46.32,name_not_found,0,
+46.33,克东综合,H5833,CN,克东综合,,m3u-46.33,name_not_found,0,
+46.34,讷河综合,H5834,CN,讷河综合,,m3u-46.34,name_not_found,0,
+46.35,甘南综合,H5835,CN,甘南综合,,m3u-46.35,name_not_found,0,
+46.36,拜泉综合,H5836,CN,拜泉综合,,m3u-46.36,name_not_found,0,
+46.37,绥芬河综合,H5837,CN,绥芬河综合,,m3u-46.37,name_not_found,0,
+46.38,宁安综合,H5838,CN,宁安综合,,m3u-46.38,name_not_found,0,
+46.39,海林综合,H5839,CN,海林综合,,m3u-46.39,name_not_found,0,
+46.40,穆棱新闻综合,H5840,CN,穆棱新闻综合,,m3u-46.40,name_not_found,0,
+46.41,林口综合,H5841,CN,林口综合,,m3u-46.41,name_not_found,0,
+46.42,东宁综合,H5842,CN,东宁综合,,m3u-46.42,name_not_found,0,
+46.43,佳木斯新闻综合,H5843,CN,佳木斯新闻综合,,m3u-46.43,name_not_found,0,
+46.44,同江综合,H5844,CN,同江综合,,m3u-46.44,name_not_found,0,
+46.45,富锦综合,H5845,CN,富锦综合,,m3u-46.45,name_not_found,0,
+46.46,桦川综合,H5846,CN,桦川综合,,m3u-46.46,name_not_found,0,
+46.47,桦南综合,H5847,CN,桦南综合,,m3u-46.47,name_not_found,0,
+46.48,汤原综合,H5848,CN,汤原综合,,m3u-46.48,name_not_found,0,
+46.49,抚远综合,H5849,CN,抚远综合,,m3u-46.49,name_not_found,0,
+46.50,大庆新闻,H5850,CN,大庆新闻,,m3u-46.50,name_not_found,0,
+46.51,大庆新闻综合,H5851,CN,大庆新闻综合,544617,m3u-46.51,exact_name,18,544617
+46.52,大庆教育,H5852,CN,大庆教育,,m3u-46.52,name_not_found,0,
+46.53,牡丹江宁安综合,H5853,CN,牡丹江宁安综合,,m3u-46.53,name_not_found,0,
+46.54,肇州综合,H5854,CN,肇州综合,,m3u-46.54,name_not_found,0,
+47.1,肇源综合,H5901,CN,肇源综合,,m3u-47.1,name_not_found,0,
+47.2,鸡东综合,H5902,CN,鸡东综合,,m3u-47.2,name_not_found,0,
+47.3,虎林综合,H5903,CN,虎林综合,,m3u-47.3,name_not_found,0,
+47.4,密山综合,H5904,CN,密山综合,,m3u-47.4,name_not_found,0,
+47.5,集贤综合,H5905,CN,集贤综合,,m3u-47.5,name_not_found,0,
+47.6,友谊综合,H5906,CN,友谊综合,,m3u-47.6,name_not_found,0,
+47.7,宝清综合,H5907,CN,宝清综合,,m3u-47.7,name_not_found,0,
+47.8,饶河综合,H5908,CN,饶河综合,,m3u-47.8,name_not_found,0,
+47.9,伊春综合,H5909,CN,伊春综合,,m3u-47.9,name_not_found,0,
+47.10,嘉荫综合,H5910,CN,嘉荫综合,,m3u-47.10,name_not_found,0,
+47.11,铁力综合,H5911,CN,铁力综合,,m3u-47.11,name_not_found,0,
+47.12,七台河新闻综合,H5912,CN,七台河新闻综合,,m3u-47.12,name_not_found,0,
+47.13,勃利综合,H5913,CN,勃利综合,,m3u-47.13,name_not_found,0,
+47.14,鹤岗新闻综合,H5914,CN,鹤岗新闻综合,,m3u-47.14,name_not_found,0,
+47.15,绥滨综合,H5915,CN,绥滨综合,,m3u-47.15,name_not_found,0,
+47.16,绥化新闻综合,H5916,CN,绥化新闻综合,,m3u-47.16,name_not_found,0,
+47.17,望奎综合,H5917,CN,望奎综合,,m3u-47.17,name_not_found,0,
+47.18,兰西综合,H5918,CN,兰西综合,,m3u-47.18,name_not_found,0,
+47.19,青冈综合,H5919,CN,青冈综合,,m3u-47.19,name_not_found,0,
+47.20,庆安综合,H5920,CN,庆安综合,,m3u-47.20,name_not_found,0,
+47.21,明水综合,H5921,CN,明水综合,,m3u-47.21,name_not_found,0,
+47.22,绥棱综合,H5922,CN,绥棱综合,,m3u-47.22,name_not_found,0,
+47.23,安达综合,H5923,CN,安达综合,,m3u-47.23,name_not_found,0,
+47.24,肇东综合,H5924,CN,肇东综合,,m3u-47.24,name_not_found,0,
+47.25,海伦综合,H5925,CN,海伦综合,,m3u-47.25,name_not_found,0,
+47.26,黑河新闻综合,H5926,CN,黑河新闻综合,,m3u-47.26,name_not_found,0,
+47.27,嫩江综合,H5927,CN,嫩江综合,,m3u-47.27,name_not_found,0,
+47.28,孙吴综合,H5928,CN,孙吴综合,,m3u-47.28,name_not_found,0,
+47.29,北安综合,H5929,CN,北安综合,,m3u-47.29,name_not_found,0,
+47.30,五大连池综合,H5930,CN,五大连池综合,,m3u-47.30,name_not_found,0,
+47.31,大兴安岭新闻综合,H5931,CN,大兴安岭新闻综合,,m3u-47.31,name_not_found,0,
+47.32,呼玛综合,H5932,CN,呼玛综合,,m3u-47.32,name_not_found,0,
+47.33,塔河综合,H5933,CN,塔河综合,,m3u-47.33,name_not_found,0,
+47.34,漠河综合,H5934,CN,漠河综合,,m3u-47.34,name_not_found,0,
+47.35,吉林卫视,H5935,CN,吉林卫视,,m3u-47.35,ambiguous_name,0,539864 | 545988 | 572149 | 583673
+47.41,延边卫视,H5941,CN,延边卫视,,m3u-47.41,ambiguous_name,0,539752 | 545989 | 572179 | 583684
+47.42,吉林新闻综合,H5942,CN,吉林新闻综合,,m3u-47.42,name_not_found,0,
+47.43,四平新闻综合,H5943,CN,四平新闻综合,,m3u-47.43,name_not_found,0,
+47.44,辽源新闻综合,H5944,CN,辽源新闻综合,,m3u-47.44,name_not_found,0,
+47.45,通化新闻综合,H5945,CN,通化新闻综合,,m3u-47.45,name_not_found,0,
+47.46,白城新闻综合,H5946,CN,白城新闻综合,,m3u-47.46,name_not_found,0,
+47.47,松原新闻综合,H5947,CN,松原新闻综合,,m3u-47.47,name_not_found,0,
+47.48,白山新闻综合,H5948,CN,白山新闻综合,,m3u-47.48,name_not_found,0,
+47.49,长春综合,H5949,CN,长春综合,544376,m3u-47.49,exact_name,13,544376
+47.50,阿克苏汉语综合,H5950,CN,阿克苏汉语综合,,m3u-47.50,name_not_found,0,
+47.51,阿克苏维语综合,H5951,CN,阿克苏维语综合,,m3u-47.51,name_not_found,0,
+47.52,阿克苏党教,H5952,CN,阿克苏党教,,m3u-47.52,name_not_found,0,
+47.53,阿勒泰布尔津哈语,H5953,CN,阿勒泰布尔津哈语,,m3u-47.53,name_not_found,0,
+47.54,海南儋州台,H5954,CN,海南儋州台,,m3u-47.54,name_not_found,0,

@@ -1,0 +1,20 @@
+name: EPG automation migration regression
+on:
+  push:
+    branches: [experimental/epg-automation]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  offline-regression:
+    runs-on: windows-2022
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.9'
+      - name: Compile migration
+        run: python -m compileall -q main.py hdhr_proxy epg epg_schedule.py unified_runtime.py quiet_run.py stop_runtime.py tests
+      - name: Run offline tests
+        run: python -m unittest discover -s tests -v

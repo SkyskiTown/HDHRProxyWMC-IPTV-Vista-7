@@ -1,0 +1,191 @@
+{
+  "27.29": {
+    "channel_number": "27.29",
+    "region": "CN",
+    "assigned_name": "广东影视",
+    "source_region": "CN",
+    "source_xmltv_id": "539661",
+    "expected_display_names": "广东影视",
+    "reason": "V13 successful source"
+  },
+  "27.36": {
+    "channel_number": "27.36",
+    "region": "CN",
+    "assigned_name": "江门综合",
+    "source_region": "CN",
+    "source_xmltv_id": "544280",
+    "expected_display_names": "江门综合",
+    "reason": "V13 successful source"
+  },
+  "28.41": {
+    "channel_number": "28.41",
+    "region": "CN",
+    "assigned_name": "北京生活",
+    "source_region": "CN",
+    "source_xmltv_id": "539755",
+    "expected_display_names": "北京生活",
+    "reason": "V13 successful source"
+  },
+  "2.25": {
+    "channel_number": "2.25",
+    "region": "CN",
+    "assigned_name": "中国教育4台",
+    "source_region": "CN",
+    "source_xmltv_id": "583726",
+    "expected_display_names": "中国教育4台",
+    "reason": "V16 verified historical fallback 70/70/70"
+  },
+  "3.27": {
+    "channel_number": "3.27",
+    "region": "CN",
+    "assigned_name": "中国教育4台",
+    "source_region": "CN",
+    "source_xmltv_id": "583726",
+    "expected_display_names": "中国教育4台",
+    "reason": "V16 verified historical fallback 70/70/70"
+  },
+  "4.41": {
+    "channel_number": "4.41",
+    "region": "CN",
+    "assigned_name": "CHC动作电影",
+    "source_region": "SD_PLS",
+    "source_xmltv_id": "101",
+    "expected_display_names": "CHC动作电影",
+    "reason": "V16 verified historical fallback 23/25/23"
+  },
+  "7.52": {
+    "channel_number": "7.52",
+    "region": "CN",
+    "assigned_name": "澳門體育",
+    "source_region": "LAOBAI",
+    "source_xmltv_id": "aomentiyu",
+    "expected_display_names": "TDMSport | TDM体育 | 澳视体育 | 澳門體育 | 澳门体育",
+    "reason": "V16 verified historical fallback 17/18/18"
+  },
+  "7.53": {
+    "channel_number": "7.53",
+    "region": "CN",
+    "assigned_name": "澳門綜藝",
+    "source_region": "LAOBAI",
+    "source_xmltv_id": "aomenzongyi",
+    "expected_display_names": "95台 | TDM综艺 | 澳門綜藝 | 澳门综艺",
+    "reason": "V16 verified historical fallback 17/17/17"
+  },
+  "25.4": {
+    "channel_number": "25.4",
+    "region": "CN",
+    "assigned_name": "优漫卡通",
+    "source_region": "SD_PLS",
+    "source_xmltv_id": "64",
+    "expected_display_names": "优漫卡通",
+    "reason": "V16 verified historical fallback 31/33/32"
+  },
+  "28.37": {
+    "channel_number": "28.37",
+    "region": "CN",
+    "assigned_name": "北京纪实科教",
+    "source_region": "SD_SUM",
+    "source_xmltv_id": "北京纪实科教",
+    "expected_display_names": "北京纪实科教",
+    "reason": "V16 verified historical fallback 29/29/29"
+  },
+  "28.42": {
+    "channel_number": "28.42",
+    "region": "CN",
+    "assigned_name": "北京新闻",
+    "source_region": "SD_SUM",
+    "source_xmltv_id": "北京新闻",
+    "expected_display_names": "北京新闻 | 北京新闻频道",
+    "reason": "V16 verified historical fallback 25/27/27"
+  },
+  "34.35": {
+    "channel_number": "34.35",
+    "region": "CN",
+    "assigned_name": "优漫卡通",
+    "source_region": "SD_PLS",
+    "source_xmltv_id": "64",
+    "expected_display_names": "优漫卡通",
+    "reason": "V16 verified historical fallback 31/33/32"
+  },
+  "34.36": {
+    "channel_number": "34.36",
+    "region": "CN",
+    "assigned_name": "优漫卡通",
+    "source_region": "SD_PLS",
+    "source_xmltv_id": "64",
+    "expected_display_names": "优漫卡通",
+    "reason": "V16 verified historical fallback 31/33/32"
+  },
+  "34.37": {
+    "channel_number": "34.37",
+    "region": "CN",
+    "assigned_name": "优漫卡通",
+    "source_region": "SD_PLS",
+    "source_xmltv_id": "64",
+    "expected_display_names": "优漫卡通",
+    "reason": "V16 verified historical fallback 31/33/32"
+  },
+  "35.50": {
+    "channel_number": "35.50",
+    "region": "CN",
+    "assigned_name": "十堰新闻",
+    "source_region": "SD_SGG",
+    "source_xmltv_id": "十堰新闻",
+    "expected_display_names": "十堰新闻 | 十堰新闻综合 | 十堰新闻频道",
+    "reason": "V16 verified historical fallback 21/21/21"
+  },
+  "35.51": {
+    "channel_number": "35.51",
+    "region": "CN",
+    "assigned_name": "十堰经济",
+    "source_region": "SD_SGG",
+    "source_xmltv_id": "十堰经济",
+    "expected_display_names": "十堰经济 | 十堰经济旅游 | 十堰经济频道",
+    "reason": "V16 verified historical fallback 20/21/21"
+  },
+  "35.53": {
+    "channel_number": "35.53",
+    "region": "CN",
+    "assigned_name": "襄阳综合",
+    "source_region": "SD_SGG",
+    "source_xmltv_id": "襄阳新闻综合",
+    "expected_display_names": "襄阳新闻 | 襄阳新闻综合 | 襄阳新闻综合频道 | 襄阳综合",
+    "reason": "V16 verified historical fallback 21/21/21"
+  },
+  "35.55": {
+    "channel_number": "35.55",
+    "region": "CN",
+    "assigned_name": "襄阳经济生活",
+    "source_region": "SD_SGG",
+    "source_xmltv_id": "襄阳经济",
+    "expected_display_names": "襄阳经济 | 襄阳经济生活 | 襄阳经济频道",
+    "reason": "V16 verified historical fallback 24/24/24"
+  },
+  "36.6": {
+    "channel_number": "36.6",
+    "region": "CN",
+    "assigned_name": "黄石新闻综合",
+    "source_region": "SD_SGG",
+    "source_xmltv_id": "黄石新闻",
+    "expected_display_names": "黄石新闻 | 黄石新闻综合 | 黄石新闻频道",
+    "reason": "V16 verified historical fallback 21/21/21"
+  },
+  "36.10": {
+    "channel_number": "36.10",
+    "region": "CN",
+    "assigned_name": "随州综合",
+    "source_region": "SD_SGG",
+    "source_xmltv_id": "随州综合",
+    "expected_display_names": "随州综合 | 随州综合频道",
+    "reason": "V16 verified historical fallback 22/22/22"
+  },
+  "36.11": {
+    "channel_number": "36.11",
+    "region": "CN",
+    "assigned_name": "随州农村",
+    "source_region": "SD_SUM",
+    "source_xmltv_id": "随州农村",
+    "expected_display_names": "随州农村",
+    "reason": "V16 verified historical fallback 21/21/21"
+  }
+}

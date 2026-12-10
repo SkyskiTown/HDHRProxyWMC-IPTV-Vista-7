@@ -4,11 +4,9 @@
 >
 > 本仓库是 [jns630/HDHRProxyWMC-IPTV-Vista-7](https://github.com/jns630/HDHRProxyWMC-IPTV-Vista-7) 的个人 Fork，并非原作者的官方发布版本。
 
-## 当前分支：main（主分支 / 源码预览版）
+## 当前分支：experimental/epg-automation（EPG 自动化迁移 / 待测试）
 
-这是本 Fork 的默认分支，也是日常使用和源码预览版的发布基线。通过虚拟 HDHomeRun 调谐器将 IPTV 接入 Windows Media Center（WMC），保留稳定频道编号、频道目录生成、M3U/XMLTV 对齐等功能，并在脱敏迁移基线上增加旧系统解释器及启动脚本适配、EPG123 无调谐器处理、XMLTV Basic/Digest challenge 鉴权和 FFmpeg 参数兼容性改进。Digest 服务端 challenge 尚未实测，真实 WMC 环境也仍需验收。此分支不包含 akra3523 的大范围实验性 DVB-T/TS/MHEG-5/EIT 合并。
-
-本分支是相对稳定的日常使用选择，并不意味着已经正式稳定发布。目前公开发行版仍为预览版，最新为 [v0.1.0-preview.4](https://github.com/SkyskiTown/HDHRProxyWMC-IPTV-Vista-7/releases/tag/v0.1.0-preview.4)。
+基于 main 保留旧版代理和通用 EPG 功能，另迁移多来源 XMLTV 下载、1959 条映射、频道匹配规则、定时更新、MXF 校验和 EPG123 导入保护。仅公开 EPG 数据与代码，不提供任何私人 IPTV 来源、订阅、配置或运行记录。额外自动化需要 Python 3.9+，不适用于旧版解释器的现有兼容性承诺。详细步骤及节目单地址见 [EPG 自动化说明](epg/README.md)。本分支没有独立发行版。
 
 ## 分支选择
 
@@ -17,6 +15,7 @@
 | [main](https://github.com/SkyskiTown/HDHRProxyWMC-IPTV-Vista-7/tree/main) | 主分支：日常部署、兼容性改进、Python 源码预览版发布 | 优先选择；旧系统仍需实机验证 |
 | [sanitized-migration](https://github.com/SkyskiTown/HDHRProxyWMC-IPTV-Vista-7/tree/sanitized-migration) | 历史脱敏迁移：早期核心增强及通用 EPG 工具的迁移基线 | 仅用于回溯、比较和审查，不建议新部署 |
 | [experimental/akra3523-integration](https://github.com/SkyskiTown/HDHRProxyWMC-IPTV-Vista-7/tree/experimental/akra3523-integration) | 实验集成：Tvheadend、DVB-T、原始 TS、DSM-CC/MHEG-5、EIT | 待实机测试；不要替换日常使用环境 |
+| [experimental/epg-automation](https://github.com/SkyskiTown/HDHRProxyWMC-IPTV-Vista-7/tree/experimental/epg-automation) | 多来源 EPG 自动化、频道匹配规则与映射数据 | 待测试；需 Python 3.9+ |
 
 ## 项目来源、贡献者与成果归属
 
@@ -48,11 +47,11 @@
 
 另审查了 eden-chen3 的 Fork，当时未发现需要合入的独有提交，因此不列为本 Fork 新增成果来源。完整审查记录见 [第三方 Fork 审查](docs/FORK_REVIEW.zh-CN.md)。
 
-以上归属以 main 当前源码及其 Git 历史为准。上游及第三方项目未提供明确再分发许可证，列出贡献者不等于获得额外授权。v0.1.0-preview.4 发布基线早于 ad99c4a，现有发行包不应被视为已经包含该提交的两项后续适配。
+以上归属以 main 当前源码及其 Git 历史为准。上游及第三方项目未提供明确再分发许可证，列出贡献者不等于获得额外授权。v0.1.0-preview.4 发布基线早于 ad99c4a，现有发行包不应被视为已经包含该提交的两项后续适配，也不包含本分支新增的 EPG 自动化。
 
 ## 下载与安装
 
-[前往 Releases 下载 Python 源码部署包](https://github.com/SkyskiTown/HDHRProxyWMC-IPTV-Vista-7/releases)。
+本实验分支不单独发布部署包。请使用当前分支源码；以下是继承自 main 的普通代理测试目标，不适用于新增 EPG 自动化。新增模块的配置及启动方法见 [EPG 自动化说明](epg/README.md)。
 
 不再提供编译成 EXE 的代理程序。四种系统及 x86/x64 共用同一个源码包，根据系统和位数安装 Python。
 
@@ -75,7 +74,7 @@
 
 ### 1. 准备 XMLTV 节目单
 
-EPG 节目单与 IPTV 播放列表是两种独立的数据：M3U/M3U8 提供频道及直播地址，XMLTV 提供频道标识、节目名称和播出时间。用户自行准备有权使用的 XMLTV 数据（普通 XML 或 gzip 压缩 XML）。本仓库不提供固定 EPG 服务地址、订阅或个人频道匹配表。
+EPG 节目单与 IPTV 播放列表是两种独立的数据：M3U/M3U8 提供频道及直播地址，XMLTV 提供频道标识、节目名称和播出时间。用户自行准备有权使用的 XMLTV 数据（普通 XML 或 gzip 压缩 XML）。本分支提供 EPG 服务地址及固定频道匹配表（见 [EPG 自动化说明](epg/README.md)），不提供私人 IPTV 播放列表或订阅。
 
 编辑项目目录的 config.json，只修改以下相关字段，保留原有其他设置。以下是配置片段，不是完整的 config.json；example.com 为示例域名，不是可用节目单来源。
 
@@ -160,7 +159,7 @@ python main.py --config config.json --vista --import-auto-match-mxf
 
 ### 4. 节目单更新与注意事项
 
-更换本地 XMLTV 文件或等待远程源更新后，重新执行对应导入步骤。普通模式启动仅加载节目单及生成相应输出，不会在默认导入选项关闭时主动写入 WMC。公共分支没有私密版的定时 EPG 下载及 WMC 导入调度；XMLTV 地址配置本身不等于定时更新。程序会拒绝导入已全部过期的匹配节目单，以保护已有 WMC 指南。若频道无节目单，检查 tvg-id、XMLTV 标识、频道扫描结果及日志。
+更换本地 XMLTV 文件或等待远程源更新后，重新执行对应导入步骤。普通模式启动仅加载节目单及生成相应输出，不会在默认导入选项关闭时主动写入 WMC。本分支额外迁移了定时 EPG 下载及 WMC 导入调度，但普通 XMLTV 地址配置本身不等于定时更新。启用方式见 [EPG 自动化说明](epg/README.md)。程序会拒绝导入已全部过期的匹配节目单，以保护已有 WMC 指南。若频道无节目单，检查 tvg-id、XMLTV 标识、频道扫描结果及日志。
 
 ## 兼容性与安全
 
@@ -173,4 +172,4 @@ python main.py --config config.json --vista --import-auto-match-mxf
 
 [Python](https://github.com/SkyskiTown/HDHRProxyWMC-IPTV-Vista-7/actions/runs/47993135931)；[Windows 脚本](https://github.com/SkyskiTown/HDHRProxyWMC-IPTV-Vista-7/actions/runs/47988199810)；[真实 FFmpeg](https://github.com/SkyskiTown/HDHRProxyWMC-IPTV-Vista-7/actions/runs/47989287485)。均在现代托管运行器执行；历史代理 EXE 构建不再用于发布。
 
-不包含私密版的个人 EPG 自动下载、导入调度及统一任务。详细 WMC 功能见[原作者说明](https://github.com/jns630/HDHRProxyWMC-IPTV-Vista-7#readme)。
+本分支包含 EPG 自动下载、导入调度与统一运行代码；未迁入私密版安装包或自动注册任务的安装器。旧测试记录仅对应 main，不是此分支新增功能的验收结论。详细 WMC 功能见[原作者说明](https://github.com/jns630/HDHRProxyWMC-IPTV-Vista-7#readme)。
