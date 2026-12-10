@@ -18,6 +18,38 @@
 | [sanitized-migration](https://github.com/SkyskiTown/HDHRProxyWMC-IPTV-Vista-7/tree/sanitized-migration) | 历史脱敏迁移：早期核心增强及通用 EPG 工具的迁移基线 | 仅用于回溯、比较和审查，不建议新部署 |
 | [experimental/akra3523-integration](https://github.com/SkyskiTown/HDHRProxyWMC-IPTV-Vista-7/tree/experimental/akra3523-integration) | 实验集成：Tvheadend、DVB-T、原始 TS、DSM-CC/MHEG-5、EIT | 待实机测试；不要替换日常使用环境 |
 
+## 项目来源、贡献者与成果归属
+
+本 Fork 感谢原作者及其他 Fork 维护者的贡献。以下区分通过上游继承的代码、本 Fork 独立适配的改进，以及未合并的实验功能。
+
+### jns630（原作者）
+
+- 原始项目：[jns630/HDHRProxyWMC-IPTV-Vista-7](https://github.com/jns630/HDHRProxyWMC-IPTV-Vista-7)。
+- 本 Fork 基于上游 [3806efd（build-3806efd）](https://github.com/jns630/HDHRProxyWMC-IPTV-Vista-7/commit/3806efd6e843d3ec9a738c1115e2f4114e1a9d2f)，该提交包含 1.4.0 之后的上游改进，并已合并 DestoryG 的 PR #6。
+- 继承原有虚拟 HDHomeRun 调谐器、IPTV 接入 WMC、FFmpeg 转码、XMLTV/MXF 节目单、Vista 指南导入及上游基础 DVB-T 支持（默认仍为 ATSC）。
+
+### DestoryG（上游合并及后续参考适配）
+
+- 项目：[DestoryG/HDHRProxyWMC-IPTV-Vista-7](https://github.com/DestoryG/HDHRProxyWMC-IPTV-Vista-7)。
+- 通过上游 [PR #6](https://github.com/jns630/HDHRProxyWMC-IPTV-Vista-7/pull/6) 继承 GPU 硬件加速与可选硬件解码、H.264 直拷探测及失败后转码回退、中文频道名及 XMLTV 匹配改进、EPG123 的 UTF-8 BOM MXF 兼容性、过期 EPG 导入保护、未匹配 EPG 频道保留选项等成果。原 PR 还包括 Nuitka 构建流程；本 Fork 后续已移除代理 EXE 发布流程，改为 Python 源码部署。
+- 另参考 [2728809](https://github.com/DestoryG/HDHRProxyWMC-IPTV-Vista-7/commit/272880918ef1408de107c260bbb5a91f808b7d13)，独立适配 EPG123 无调谐器时停止导入回退和索引重建，并提示先完成 WMC 电视设置；不影响其他正常导入和错误回退路径。
+
+### akra3523（部分功能参考适配）
+
+- 项目：[akra3523/HDHRProxyWMC-IPTV-Vista-7](https://github.com/akra3523/HDHRProxyWMC-IPTV-Vista-7)。
+- 参考 [638e258](https://github.com/akra3523/HDHRProxyWMC-IPTV-Vista-7/commit/638e2588e5a0991b73370955bc2d6263912d196c) 和 [bbe164b](https://github.com/akra3523/HDHRProxyWMC-IPTV-Vista-7/commit/bbe164bfb7cce60555ea9f2a2fd4f99d8de59db5)，main 按需求独立实现 XMLTV HTTP Basic/Digest challenge 鉴权、尊重系统代理及常规 URL 日志脱敏，保留无鉴权加载方式。Basic challenge/gzip 有本地测试，Digest 服务端 challenge 尚未实测。
+- 对方新增的 DVB-T 原始 MPEG-TS 透传、启动时 TS 探测、DSM-CC/MHEG-5、EIT 实时注入及扩展的 HTTP 流鉴权等代码合并仅位于 [experimental/akra3523-integration](https://github.com/SkyskiTown/HDHRProxyWMC-IPTV-Vista-7/tree/experimental/akra3523-integration)，尚未合入 main。此处不指上游原有的基础 DVB-T 支持。
+
+### SkyskiTown（本 Fork）
+
+- 从 sanitized-migration 合并脱敏后的核心代理增强、ATSC 调谐修复、稳定频道编号、频道目录生成和通用 M3U/XMLTV 离线对齐工具；见 [迁移合并提交](https://github.com/SkyskiTown/HDHRProxyWMC-IPTV-Vista-7/commit/f1ab8fdc62169b9ebd88f0581c01b860e4aa8444)。
+- 增加旧版 Python/FFmpeg 参数兼容性改进、Windows 脚本测试、一键初始化和启动、频道目录校验及 Python 源码部署流程。
+- 对 DestoryG、akra3523 后续成果进行上述独立适配；见 [适配提交 ad99c4a](https://github.com/SkyskiTown/HDHRProxyWMC-IPTV-Vista-7/commit/ad99c4ac2c60b82f802a90b04ee6384a2eb49a7e)。
+
+另审查了 eden-chen3 的 Fork，当时未发现需要合入的独有提交，因此不列为本 Fork 新增成果来源。完整审查记录见 [第三方 Fork 审查](docs/FORK_REVIEW.zh-CN.md)。
+
+以上归属以 main 当前源码及其 Git 历史为准。上游及第三方项目未提供明确再分发许可证，列出贡献者不等于获得额外授权。v0.1.0-preview.4 发布基线早于 ad99c4a，现有发行包不应被视为已经包含该提交的两项后续适配。
+
 ## 下载与安装
 
 [前往 Releases 下载 Python 源码部署包](https://github.com/SkyskiTown/HDHRProxyWMC-IPTV-Vista-7/releases)。
