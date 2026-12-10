@@ -1,5 +1,6 @@
 """Import the verified V20 MXF without rebuilding the proxy or fetching EPG."""
 import ctypes, datetime as dt, hashlib, json, os, pathlib, subprocess, sys, traceback, zipfile, xml.etree.ElementTree as ET, re
+from legacy_compat import parse_iso, vista_backend
 import prepare_mce_v20 as v20
 BASE = pathlib.Path(__file__).resolve().parent
 OUT = BASE / 'mce_v21'
@@ -19,7 +20,7 @@ def digest_lineup(lineup):
 def validate_inputs(summary, target, lineup, now):
     if summary.get('version') != 20 or summary.get('exit_code') != 0 or not summary.get('mxf_ready'):
         raise RuntimeError('No successfully verified V20 MXF. Run prepare_mce_v20.cmd first.')
-    if not summary.get('mxf_names_fixed'): raise RuntimeError('Prepare a new MXF with the channel name fix before importing.')
+    if not (summary.get('mxf_names_fixed') or summary.get('native_guide_validated')): raise RuntimeError('Prepare a new verified MXF before importing.')
     if not target.is_file() or target.stat().st_size != summary.get('mxf_bytes') or digest_file(target) != summary.get('mxf_sha256'):
         raise RuntimeError('V20 MXF missing or modified. Run prepare_mce_v20.cmd again.')
     if digest_lineup(lineup) != summary.get('lineup_identity_sha256'):
@@ -32,7 +33,7 @@ def validate_inputs(summary, target, lineup, now):
         if event == 'end':
             if tag == 'ScheduleEntry':
                 entries += 1
-                start = dt.datetime.fromisoformat(elem.get('startTime','').replace('Z','+00:00'))
+                start = parse_iso(elem.get('startTime',''))
                 if start.tzinfo is None: raise RuntimeError('Schedule timestamp has no timezone')
                 if start + dt.timedelta(seconds=int(elem.get('duration','0'))) > now: current.add(service)
             elif tag == 'ScheduleEntries': service = None
@@ -45,10 +46,10 @@ def validate_inputs(summary, target, lineup, now):
     return {'current_future_services':len(current), 'schedule_entries':entries, 'mxf_sha256':summary['mxf_sha256']}
 
 def check_windows_processes():
-    r = subprocess.run(['tasklist.exe','/FO','CSV','/NH'],capture_output=True,check=True)
+    r = subprocess.run(['tasklist.exe','/FO','CSV','/NH'],stdout=subprocess.PIPE,stderr=subprocess.PIPE,check=True)
     import csv, io
     names={row[0].lower() for row in csv.reader(io.StringIO(r.stdout.decode('mbcs',errors='replace'))) if row}
-    if names.intersection({'ehshell.exe','epg123client.exe','epg123.exe','loadmxf.exe','mcupdate.exe'}):
+    if names.intersection({'ehshell.exe','epg123client.exe','epg123.exe','loadmxf.exe','mcupdate.exe','hdhrproxywmc-vistaguideimport.exe'}):
         raise RuntimeError('Close MCE and EPG123 Client, and wait for any existing import to finish.')
 
 def client_logs(client):
@@ -92,6 +93,14 @@ def main(automatic=False, before_import=None, match=True):
         summary=json.loads((V20/'summary_v20.json').read_text(encoding='utf-8-sig'))
         target=V20/'TH67_AutoMatch_V20.mxf'
         s.update(validate_inputs(summary,target,v20.fetch_lineup(cfg),dt.datetime.now(UTC)))
+        backend=vista_backend()
+        if backend:
+            from vista_native import import_native
+            s.update(import_native(backend,summary,target,cfg,automatic,before_import,s))
+            rc=0
+            return rc
+        if summary.get('guide_backend'):
+            raise RuntimeError('Native Vista MXF cannot be imported via EPG123')
         candidates=[pathlib.Path(os.environ.get(k,default))/'epg123'/'epg123Client.exe' for k,default in [('ProgramFiles(x86)',r'C:\Program Files (x86)'),('ProgramFiles',r'C:\Program Files')]]
         client=next((x for x in candidates if x.is_file()),None)
         if client is None: raise FileNotFoundError('EPG123 Client not found in default installation paths.')
@@ -124,7 +133,7 @@ def main(automatic=False, before_import=None, match=True):
             raise RuntimeError('EPG123 reported an error or skipped import; review the report before retrying.')
         if automatic and not s['client_import_log_success']:
             raise RuntimeError('Client returned zero but fresh successful import log not detected. Review report and MCE; automatic retry blocked.')
-        task=subprocess.run(['schtasks.exe','/run','/tn',r'\Microsoft\Windows\Media Center\ReindexSearchRoot'],capture_output=True)
+        task=subprocess.run(['schtasks.exe','/run','/tn',r'\Microsoft\Windows\Media Center\ReindexSearchRoot'],stdout=subprocess.PIPE,stderr=subprocess.PIPE)
         s['reindex_request_returncode']=task.returncode
         with log.open('ab') as f: f.write(b'\n--- Reindex request ---\n'+task.stdout+task.stderr)
         s['lineup_unchanged_after_import']=digest_lineup(v20.fetch_lineup(cfg))==summary['lineup_identity_sha256']

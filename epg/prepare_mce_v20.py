@@ -1,4 +1,5 @@
 import copy, collections, csv, datetime as dt, hashlib, json, logging, os, pathlib, re, sys, traceback, urllib.request, xml.etree.ElementTree as ET, zipfile, tempfile
+from legacy_compat import parse_iso, unlink_if_exists, vista_backend
 BASE=pathlib.Path(__file__).resolve().parent
 PROXY=BASE.parent
 OUT=BASE/'mce_v20'
@@ -75,7 +76,7 @@ def fetch_lineup(cfg):
         except Exception: pass
     raise RuntimeError('Cannot read live lineup. Start HDHRProxy with your normal config and keep it running.')
 
-def generate_mxf(root, lineup, target):
+def generate_mxf(root, lineup, target, backend=None):
     # Use the installed native HDHRProxy MXF writer. Do not start the tuner again.
     from hdhr_proxy.m3u_parser import M3UChannel
     from hdhr_proxy.xmltv import resolve_channel_xmltv_ids
@@ -87,10 +88,22 @@ def generate_mxf(root, lineup, target):
     xml=ET.tostring(root,encoding='unicode')
     resolved=resolve_channel_xmltv_ids(xml,cmap)
     if resolved!={n:'m3u-'+n for n in cmap}: raise RuntimeError('Native XMLTV resolver did not preserve explicit channel IDs')
-    result,count=write_wmc_auto_match_mxf(lineup,cmap,xml,output_path=str(target),vista_mode=False,epg123_mode=True,include_unmatched=True)
+    result,count=write_wmc_auto_match_mxf(lineup,cmap,xml,output_path=str(target),vista_mode=bool(backend),epg123_mode=not backend,include_unmatched=True)
     if count!=len(lineup): raise RuntimeError('MXF lineup count differs from live lineup')
     result=pathlib.Path(result)
-    summary=validate_mxf(result, lineup, root, OUT/'mxf_audit_v20.csv')
+    summary=validate_mxf(result, lineup, root, OUT/'mxf_audit_v20.csv', epg123_mode=not backend)
+    if backend:
+        # Do not rewrite native service IDs or call signs into EPG123 IDs.
+        summary.update(native_guide_validated=True, guide_backend=backend)
+        if backend == 'vista_ehepg':
+            from hdhr_proxy.vista_guide import write_vista_guide_xml
+            from vista_native import validate_vista_xml
+            legacy=OUT/'TH67_AutoMatch_V20.vista.xml'
+            unlink_if_exists(legacy)
+            write_vista_guide_xml(xml,lineup,cmap,str(legacy))
+            validate_vista_xml(legacy,lineup,root)
+            summary['vista_xml_sha256']=hashlib.sha256(legacy.read_bytes()).hexdigest()
+        return summary
     from mxf_names import apply_names
     registry=BASE/'mxf_service_ids.json'
     if not registry.exists() and (BASE/'auto_epg_state.json').exists():
@@ -100,7 +113,7 @@ def generate_mxf(root, lineup, target):
     return summary
 
 
-def validate_mxf(target, lineup, xmltv, audit_path):
+def validate_mxf(target, lineup, xmltv, audit_path, epg123_mode=True):
     # EPG123 adds a reserved DUMMY service/lineup; check its exact identity and links.
     r=ET.parse(target).getroot()
     def local(e): return e.tag.rsplit('}',1)[-1]
@@ -116,7 +129,7 @@ def validate_mxf(target, lineup, xmltv, audit_path):
     checks=[]
     def record(kind, key, expected_value, actual_value, ok):
         checks.append(dict(check=kind,key=key,expected=expected_value,actual=actual_value,status='ok' if ok else 'FAIL'))
-    record('dummy_service','s0',1,len(dummy),len(dummy)==1)
+    record('dummy_service','s0',int(epg123_mode),len(dummy),len(dummy)==int(epg123_mode))
     record('service_count','real',len(lineup),len(real),len(real)==len(lineup))
     record('service_id_unique','all',len(services),len(ids),len(ids)==len(services) and all(ids))
     uids=[x.get('uid','') for x in services]
@@ -124,7 +137,7 @@ def validate_mxf(target, lineup, xmltv, audit_path):
     for c in sorted(set(expected)|set(actual)):
         record('callsign',c,int(c in expected),actual[c],actual[c]==int(c in expected))
     dummy_lines=[x for x in lines if x.get('uid')=='!MCLineup!ZZZ-DUMMY-EPG123']
-    record('dummy_lineup','ZZZ-DUMMY-EPG123',1,len(dummy_lines),len(dummy_lines)==1)
+    record('dummy_lineup','ZZZ-DUMMY-EPG123',int(epg123_mode),len(dummy_lines),len(dummy_lines)==int(epg123_mode))
     real_lines=[x for x in lines if x not in dummy_lines]
     record('real_lineups','count','>=1',len(real_lines),bool(real_lines))
     for line in lines:
@@ -159,7 +172,7 @@ def validate_mxf(target, lineup, xmltv, audit_path):
         for p in kids(group,'ScheduleEntry'):
             entries+=1
             try:
-                start=dt.datetime.fromisoformat(p.get('startTime','').replace('Z','+00:00')).astimezone(dt.timezone.utc)
+                start=parse_iso(p.get('startTime','')).astimezone(dt.timezone.utc)
                 dur=int(p.get('duration',''))
                 if c not in expected or p.get('program') not in pids or dur<=0: raise ValueError('bad reference')
                 seen[c][(start,dur)]+=1
@@ -176,9 +189,9 @@ def validate_mxf(target, lineup, xmltv, audit_path):
 def main():
     OUT.mkdir(exist_ok=True); target=OUT/'TH67_AutoMatch_V20.mxf'; pending=OUT/'TH67_AutoMatch_V20.pending.mxf'
     # A previous MXF must never be mistaken for this run's output.
-    target.unlink(missing_ok=True); pending.unlink(missing_ok=True)
-    aligned=OUT/'guide_live_v20.xml'; aligned.unlink(missing_ok=True)
-    audit_path=OUT/'mxf_audit_v20.csv'; audit_path.unlink(missing_ok=True)
+    unlink_if_exists(target); unlink_if_exists(pending)
+    aligned=OUT/'guide_live_v20.xml'; unlink_if_exists(aligned)
+    audit_path=OUT/'mxf_audit_v20.csv'; unlink_if_exists(audit_path)
     summary={'version':20,'utc':dt.datetime.now(dt.timezone.utc).isoformat(),'mce_database_modified':False,'mxf_ready':False}; rows=[]; invalid=[]; rc=1
     try:
         cfg=json.loads((PROXY/'config.json').read_text(encoding='utf-8-sig'))
@@ -191,12 +204,12 @@ def main():
         root=ET.parse(BASE/'guide.xml').getroot(); lineup=fetch_lineup(cfg)
         rebound,rows,a,invalid=rebind(mapping,lineup,root,dt.datetime.now(dt.timezone.utc)); summary.update(a)
         ET.ElementTree(rebound).write(aligned,encoding='utf-8',xml_declaration=True)
-        summary.update(generate_mxf(rebound,lineup,pending))
+        summary.update(generate_mxf(rebound,lineup,pending,backend=vista_backend()))
         if lineup_identity(fetch_lineup(cfg))!=lineup_identity(lineup): raise RuntimeError('Live lineup changed during MXF generation; do not import')
         summary['lineup_identity_sha256']=hashlib.sha256(json.dumps(lineup_identity(lineup),ensure_ascii=False).encode('utf-8')).hexdigest()
         os.replace(pending,target); summary['mxf_ready']=True; rc=0
     except Exception as exc:
-        summary['error']=str(exc); summary['traceback']=traceback.format_exc(); traceback.print_exc(); pending.unlink(missing_ok=True)
+        summary['error']=str(exc); summary['traceback']=traceback.format_exc(); traceback.print_exc(); unlink_if_exists(pending)
     finally:
         summary['exit_code']=rc
         (OUT/'summary_v20.json').write_text(json.dumps(summary,ensure_ascii=False,indent=2),encoding='utf-8')

@@ -1,5 +1,6 @@
 """One interactive logon task owns proxy and EPG; do not kill an active import."""
 import contextlib,datetime as dt,hashlib,json,logging,os,pathlib,socket,subprocess,sys,time,urllib.request,uuid
+from epg.legacy_compat import unlink_if_exists
 from logging.handlers import RotatingFileHandler
 from runtime_common import atomic,read,pid_live,marker_live
 from epg_schedule import action, slot, PENDING_RETRY_SECONDS
@@ -127,7 +128,7 @@ def main():
                     break
             except auto_epg.Busy:time.sleep(2)
         logger.info('Unified runtime stopped')
-        (ROOT/'unified_runtime.json').unlink(missing_ok=True)
+        unlink_if_exists(ROOT/'unified_runtime.json')
 
 if __name__=='__main__':
     logging.basicConfig(level=logging.INFO,format='%(asctime)s %(levelname)s %(message)s',handlers=[RotatingFileHandler(ROOT/'unified_runtime.log',maxBytes=2*1024*1024,backupCount=2,encoding='utf-8')])

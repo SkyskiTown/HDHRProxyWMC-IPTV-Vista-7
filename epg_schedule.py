@@ -1,5 +1,6 @@
 """Four local-time download slots; only pending imports can cause extra work."""
 import datetime as dt
+from epg.legacy_compat import parse_iso
 
 SLOTS = (0, 6, 12, 18)
 PENDING_RETRY_SECONDS = 300
@@ -22,7 +23,7 @@ def download_due(state, now, guide_exists):
     if type(attempts) is not int or not 1 <= attempts < MAX_DOWNLOAD_ATTEMPTS:
         return False
     try:
-        return now >= dt.datetime.fromisoformat(state['download_retry_at'])
+        return now >= parse_iso(state['download_retry_at'])
     except (KeyError, ValueError, TypeError):
         return False
 

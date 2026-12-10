@@ -1,4 +1,4 @@
-name: EPG automation migration regression
+name: EPG Vista and legacy interpreter regression
 on:
   push:
     branches: [experimental/epg-automation]
@@ -6,15 +6,32 @@ on:
 permissions:
   contents: read
 jobs:
-  offline-regression:
+  legacy:
+    strategy:
+      fail-fast: false
+      matrix:
+        python: ['3.6.8','3.8.10','3.9.13']
+        arch: [x86,x64]
     runs-on: windows-2022
-    timeout-minutes: 15
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
-          python-version: '3.9'
-      - name: Compile migration
+          python-version: ${{ matrix.python }}
+          architecture: ${{ matrix.arch }}
+      - name: Interpreter version and architecture
+        env:
+          EXPECTED: ${{ matrix.python }}
+          ARCH: ${{ matrix.arch }}
+        run: python -c "import os,sys,struct; assert '.'.join(map(str,sys.version_info[:3]))==os.environ['EXPECTED']; assert struct.calcsize('P')*8==(32 if os.environ['ARCH']=='x86' else 64)"
+      - name: Compile all source
         run: python -m compileall -q main.py hdhr_proxy epg epg_schedule.py unified_runtime.py quiet_run.py stop_runtime.py tests
-      - name: Run offline tests
+      - name: Offline regression
         run: python -m unittest discover -s tests -v
+      - name: CLI smoke tests
+        run: |
+          python epg/update_epg.py --help
+          python epg/auto_epg.py --help
+          python epg/align_m3u.py --help
+          python epg/align_m3u_fixed.py --help

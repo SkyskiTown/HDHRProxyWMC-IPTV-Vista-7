@@ -1,5 +1,6 @@
 """Preserve existing EPG123 service identities; use real names only as display call signs."""
 import hashlib, json, os, pathlib, re, tempfile, xml.etree.ElementTree as ET
+from legacy_compat import remove_prefix
 
 def local(e): return e.tag.rsplit('}',1)[-1]
 def digest(p): return hashlib.sha256(p.read_bytes()).hexdigest()
@@ -31,7 +32,7 @@ def index(root):
                 if svc is None or not re.fullmatch(r'!Service!EPG123_-?\d+',svc.get('uid','')): raise ValueError('Unknown service identity: '+slot)
                 if slot in seen or (slot in slots and slots[slot] is not svc) or (sid in service_slots and service_slots[sid]!=slot): raise ValueError('Ambiguous service link: '+slot)
                 if not svc.get('name','').strip(): raise ValueError('Empty channel name: '+slot)
-                expected='!Channel!'+line.get('uid','').removeprefix('!MCLineup!')+'!'+svc.get('uid').split('_')[-1]+'_'+ch.get('number')+'_'+ch.get('subNumber')
+                expected='!Channel!'+remove_prefix(line.get('uid',''),'!MCLineup!')+'!'+svc.get('uid').split('_')[-1]+'_'+ch.get('number')+'_'+ch.get('subNumber')
                 if ch.get('uid')!=expected: raise ValueError('Unexpected channel UID: '+slot)
                 seen.add(slot); slots[slot]=svc; service_slots[sid]=slot; refs.setdefault(slot,[]).append(ch)
     if not slots or set(service_slots)!={s.get('id') for s in services if s.get('uid')!='!Service!DUMMY'}: raise ValueError('Incomplete service links')

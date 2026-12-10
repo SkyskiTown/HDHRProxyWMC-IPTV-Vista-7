@@ -1,5 +1,6 @@
 """EPG scheduler with live-proxy checks, shared lock and conservative import."""
 import argparse,contextlib,datetime as dt,hashlib,json,os,pathlib,subprocess,sys,tempfile,traceback
+from legacy_compat import vista_backend
 import prepare_mce_v20 as v20
 import import_mce_v21 as v21
 sys.path.insert(0,str(pathlib.Path(__file__).resolve().parent.parent))
@@ -48,7 +49,7 @@ def run_worker(name):
     if os.environ.get('HDHR_BACKGROUND')=='1': cmd.append(str(BASE.parent/'quiet_run.py'))
     cmd.append(str(BASE/name))
     with LOG.open('a',encoding='utf-8') as f:
-        result=subprocess.run(cmd,cwd=BASE,stdout=f,stderr=subprocess.STDOUT,env={**os.environ,'PYTHONIOENCODING':'utf-8'})
+        result=subprocess.run(cmd,cwd=str(BASE),stdout=f,stderr=subprocess.STDOUT,env={**os.environ,'PYTHONIOENCODING':'utf-8'})
     if result.returncode:raise RuntimeError(name+' failed; see auto_epg.log')
 def refresh(state,force=False):
     check_stop();identity()
@@ -87,6 +88,12 @@ def require_admin():
 def import_pending(state,manual=False):
     if not manual and (not state.get('enabled') or state.get('inflight')):log('Automatic import not enabled, or previous import needs review');return
     require_admin();lineup=identity()
+    if not manual and vista_backend():
+        # Native import cannot yet prove recording safety or post-import mapping.
+        # Downloads continue at the scheduled slots; actual writes need review.
+        state['import_retry_after_slot']=slot(dt.datetime.now());save(state)
+        log('Vista native import requires manual confirmation; use import_mce.cmd after reviewing recording schedule')
+        return
     if not manual and lineup!=state.get('approved_lineup'):log('Live lineup changed; automatic import paused. Verify MCE lineup and run enable_auto_epg.cmd again.');return
     key=input_key(lineup)
     if not manual and key==state.get('imported_input'):
@@ -108,13 +115,13 @@ def import_pending(state,manual=False):
     log('EPG import mode: '+('initial/changed lineup matching' if match else 'existing service update without MATCH'))
     rc=v21.main(automatic=not manual,before_import=mark,match=match)
     result=json.loads((BASE/'mce_v21'/'summary_v21.json').read_text(encoding='utf-8'))
-    if rc or result.get('result')!='client_returned_zero_guide_not_yet_verified':
+    if rc or result.get('result') not in ('client_returned_zero_guide_not_yet_verified','native_returned_zero_guide_not_yet_verified'):
         if state.get('inflight'):log('Import outcome uncertain; automatic retries blocked until manual review')
         else:check_stop()
         raise RuntimeError('V21 did not report successful client completion; see EPG_V21_Report.zip')
     if not state.get('inflight') or result.get('mxf_sha256')!=digest:raise RuntimeError('Import result does not match this attempt')
     state.update(imported_input=key,imported_mxf=digest,approved_lineup=lineup,last_import=dt.datetime.now().isoformat(),inflight=None,pending_import=False);state.pop('import_retry_after_slot',None);save(state)
-    log('EPG123 returned zero; verify listings in MCE (client exit code is not proof of mapping)')
+    log('Guide import completed; verify listings in MCE (exit code is not proof of mapping)')
 def initialize(state):
     require_admin();identity()
     if state.get('inflight'):
@@ -129,7 +136,7 @@ def initialize(state):
     import_pending(state,manual=True)
     print('Open MCE now and confirm listings, channel match and time. Close MCE after checking.')
     if input('Type OK only if guide is correct: ').strip().upper()!='OK':log('Automatic import remains disabled');return 1
-    state['enabled']=True;state.pop('import_retry_after_slot',None);save(state);log('Unattended import authorized for current lineup');return 0
+    state['enabled']=True;state.pop('import_retry_after_slot',None);save(state);log('Vista scheduled downloads enabled; native imports require manual review' if vista_backend() else 'Unattended import authorized for current lineup');return 0
 def main():
     parser=argparse.ArgumentParser();parser.add_argument('mode',choices=['tick','pending','update','prepare','manual','initialize','disable']);mode=parser.parse_args().mode
     try:

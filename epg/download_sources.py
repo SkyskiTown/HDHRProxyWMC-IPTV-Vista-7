@@ -1,5 +1,6 @@
 """Run independent bounded download workers; preserve original matching order."""
 import collections,json,os,pathlib,subprocess,sys,time
+from legacy_compat import unlink_if_exists
 MAX_WORKERS=3;SOURCE_SECONDS=100;PRIMARY_SECONDS=120;TOTAL_SECONDS=360
 HEALTH_NAME='source_health.json'
 def atomic_json(path,data):
@@ -39,7 +40,7 @@ def fetch_all(primary,optional,directory,health_path,worker_script,max_workers=M
         target=directory/f'epg_{code}.xml'
         if not reason and (proc.returncode!=0 or not target.is_file()):reason=(msg.strip().splitlines() or ['worker failed'])[-1]
         if reason:
-            errors[code]=reason;target.unlink(missing_ok=True);health[code]=failure_health(health.get(code,{}),reason,time.time());print(f'Source {code}: failed after {time.monotonic()-started:.1f}s: {reason}',flush=True)
+            errors[code]=reason;unlink_if_exists(target);health[code]=failure_health(health.get(code,{}),reason,time.time());print(f'Source {code}: failed after {time.monotonic()-started:.1f}s: {reason}',flush=True)
         else:health.pop(code,None);print(f'Source {code}: ready after {time.monotonic()-started:.1f}s',flush=True)
     try:
         while queued or active:
