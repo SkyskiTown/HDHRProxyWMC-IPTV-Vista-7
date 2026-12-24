@@ -1,3 +1,4 @@
+import copy
 import json
 import logging
 import os
@@ -35,6 +36,7 @@ DEFAULT_CONFIG = {
     "guide_only_lineup": False,
     "include_unmatched_channels": False,
     "force_vista_mode": False,
+    "vista_insecure_tls": False,
     "programs_per_physical": None,
     "max_physical_channel": 59,
     "ffmpeg_path": "ffmpeg",
@@ -77,6 +79,7 @@ _BOOL_SETTINGS = (
     "guide_only_lineup",
     "include_unmatched_channels",
     "force_vista_mode",
+    "vista_insecure_tls",
     "ffmpeg_enabled",
 )
 
@@ -106,7 +109,9 @@ def _coerce_int(key: str, value, minimum: int, maximum: int) -> int:
         raise ConfigError("Setting %r must be an integer (got %r)." % (key, value))
     try:
         number = int(value)
-    except (TypeError, ValueError):
+    except (TypeError, ValueError, OverflowError):
+        raise ConfigError("Setting %r must be an integer (got %r)." % (key, value))
+    if isinstance(value, float) and value != number:
         raise ConfigError("Setting %r must be an integer (got %r)." % (key, value))
     if not minimum <= number <= maximum:
         raise ConfigError(
@@ -118,7 +123,7 @@ def _coerce_int(key: str, value, minimum: int, maximum: int) -> int:
 
 class Config:
     def __init__(self, config_path: Optional[str] = None):
-        self._data = dict(DEFAULT_CONFIG)
+        self._data = copy.deepcopy(DEFAULT_CONFIG)
         if config_path:
             user_cfg = self._load_file(config_path)
             self._data["config_file"] = config_path

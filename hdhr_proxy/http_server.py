@@ -9,7 +9,7 @@ import urllib.request
 from http.server import BaseHTTPRequestHandler, HTTPServer
 from socketserver import ThreadingMixIn
 from typing import Callable, Dict, List, Optional
-from urllib.parse import parse_qs, urlparse
+from urllib.parse import parse_qs, unquote, urlparse
 
 from . import __version__
 from .streamer import StreamSession
@@ -85,15 +85,15 @@ class HDHRRequestHandler(BaseHTTPRequestHandler):
 
     def do_GET(self):
         parsed = urlparse(self.path)
-        path = parsed.path.rstrip("/") or "/"
-        query = parse_qs(parsed.query)
+        path = unquote(parsed.path).rstrip("\x00").rstrip("/") or "/"
+        query = parse_qs(parsed.query, keep_blank_values=True)
 
         logger.debug("HTTP GET %s", path)
 
         handlers = {
             "/discover.json": self._handle_discover_json,
             "/lineup.json": self._handle_lineup_json,
-            "/lineup.xml": self._handle_lineup_xml,
+            "/lineup.xml": lambda: self._handle_lineup_xml("tuning" in query),
             "/lineup.m3u": self._handle_lineup_m3u,
             "/xmltv.xml": self._handle_xmltv_xml,
             "/epg.xml": self._handle_xmltv_xml,
@@ -156,12 +156,21 @@ class HDHRRequestHandler(BaseHTTPRequestHandler):
     def _handle_lineup_json(self):
         self._send_json(json.dumps(self.lineup, indent=2))
 
-    def _handle_lineup_xml(self):
+    def _handle_lineup_xml(self, include_tuning=False):
         rows = ['<?xml version="1.0" encoding="UTF-8"?>', "<Lineup>"]
         for item in self.lineup:
             rows.append("  <Program>")
-            for key in ("GuideNumber", "GuideName", "URL"):
-                value = xml.sax.saxutils.escape(str(item.get(key, "")))
+            fields = {"GuideNumber": item.get("GuideNumber", ""),
+                      "GuideName": item.get("GuideName", "")}
+            if include_tuning:
+                for field in ("Modulation", "Frequency", "ProgramNumber"):
+                    if item.get(field) is not None:
+                        fields[field] = item[field]
+                if item.get("PhysicalChannel"):
+                    fields["TransportStreamID"] = "0x{:04X}".format(int(item["PhysicalChannel"]))
+            fields["URL"] = item.get("URL", "")
+            for key, raw_value in fields.items():
+                value = xml.sax.saxutils.escape(str(raw_value))
                 rows.append(f"    <{key}>{value}</{key}>")
             rows.append("  </Program>")
         rows.append("</Lineup>")
@@ -209,9 +218,14 @@ class HDHRRequestHandler(BaseHTTPRequestHandler):
                 )
                 with urllib.request.urlopen(req, timeout=15) as resp:
                     content_type = resp.headers.get("Content-Type") or _logo_content_type(remote_url)
-                    data = resp.read(2 * 1024 * 1024)
+                    content_type = content_type.split(";", 1)[0].strip().lower()
+                    if content_type not in ("image/png", "image/jpeg", "image/gif", "image/webp", "image/avif", "image/bmp", "image/x-icon", "image/vnd.microsoft.icon"):
+                        raise ValueError("Unsupported raster logo type")
+                    data = resp.read(2 * 1024 * 1024 + 1)
+                    if len(data) > 2 * 1024 * 1024:
+                        raise ValueError("Channel logo exceeds size limit")
             except Exception as exc:
-                logger.warning("Unable to fetch channel logo %s from %s: %s", logo_id, remote_url, exc)
+                logger.warning("Unable to fetch channel logo %s (%s)", logo_id, type(exc).__name__)
                 self.send_error(502, "Unable to fetch logo")
                 return
             with self.logo_cache_lock:
@@ -223,6 +237,7 @@ class HDHRRequestHandler(BaseHTTPRequestHandler):
         self.send_header("Content-Type", content_type)
         self.send_header("Content-Length", str(len(data)))
         self.send_header("Cache-Control", "public, max-age=86400")
+        self.send_header("X-Content-Type-Options", "nosniff")
         self.end_headers()
         self._write_body(data)
 
@@ -307,6 +322,8 @@ class HDHRRequestHandler(BaseHTTPRequestHandler):
                 hw_accel=self.config.get("ffmpeg_hw_accel", "auto"),
                 hw_decode=self.config.get("ffmpeg_hw_decode", "off"),
                 vista_mode=bool(getattr(self.config, "force_vista_mode", False)),
+                copy_video=self.config.get("ffmpeg_copy_video", "off"),
+                ffprobe_path=self.config.get("ffprobe_path", "ffprobe"),
             )
 
             self._send_stream_headers()
@@ -333,7 +350,7 @@ class HDHRRequestHandler(BaseHTTPRequestHandler):
             # sending another status line would corrupt the MPEG-TS response.
             if not response_started:
                 try:
-                    self.send_error(500, f"Stream error: {e}")
+                    self.send_error(500, "Stream error")
                 except OSError:
                     pass
         finally:
@@ -403,15 +420,17 @@ class HDHRHTTPServer:
         self._thread = None
 
     def start(self):
-        HDHRRequestHandler.lineup = self.lineup
-        HDHRRequestHandler.channel_map = self.channel_map
-        HDHRRequestHandler.config = self.config
-        HDHRRequestHandler.xmltv_data = self.xmltv_data
-        HDHRRequestHandler.active_streams = {}
-        HDHRRequestHandler.logo_urls = _build_logo_url_map(self.channel_map)
-        HDHRRequestHandler.logo_cache = {}
-
-        self._server = _ThreadingHTTPServer((self.host, self.port), HDHRRequestHandler)
+        if self._server is not None:
+            raise RuntimeError("HTTP server is already running")
+        # Each listener owns its state, including tuner quota and logo cache.
+        self._handler = type("BoundHDHRRequestHandler", (HDHRRequestHandler,), {
+            "lineup": self.lineup, "channel_map": self.channel_map,
+            "config": self.config, "xmltv_data": self.xmltv_data,
+            "active_streams": {}, "stream_admission_lock": threading.Lock(),
+            "logo_urls": _build_logo_url_map(self.channel_map),
+            "logo_cache": {}, "logo_cache_lock": threading.Lock(),
+        })
+        self._server = _ThreadingHTTPServer((self.host, self.port), self._handler)
         self._thread = threading.Thread(
             target=self._server.serve_forever,
             daemon=True,
@@ -423,6 +442,9 @@ class HDHRHTTPServer:
     def stop(self):
         if self._server:
             self._server.shutdown()
+            with self._handler.stream_admission_lock:
+                for event in self._handler.active_streams.values():
+                    event.set()
             self._server.server_close()
             self._server = None
             if self._thread:
@@ -435,7 +457,7 @@ def _build_logo_url_map(channel_map: Dict) -> Dict[str, str]:
     logos: Dict[str, str] = {}
     for channel in channel_map.values():
         logo_url = (getattr(channel, "tvg_logo", "") or "").strip()
-        if not logo_url:
+        if not logo_url or urlparse(logo_url).scheme.lower() not in ("http", "https"):
             continue
         logo_id = _logo_image_id(logo_url)
         logos.setdefault(logo_id, logo_url)

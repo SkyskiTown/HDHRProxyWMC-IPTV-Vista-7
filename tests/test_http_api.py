@@ -65,8 +65,8 @@ class HttpApiTests(unittest.TestCase):
         cls.server.stop()
 
     def setUp(self):
-        HDHRRequestHandler.active_streams = {}
-        HDHRRequestHandler.xmltv_data = None
+        self.server._handler.active_streams = {}
+        self.server._handler.xmltv_data = None
 
     def _url(self, path):
         return "http://127.0.0.1:%s%s" % (self.port, path)
@@ -134,12 +134,12 @@ class HttpApiTests(unittest.TestCase):
         self.assertEqual(response.status, 200)
         self.assertEqual(response.read(), b"")
         session.assert_not_called()
-        self.assertEqual(HDHRRequestHandler.active_streams, {})
+        self.assertEqual(self.server._handler.active_streams, {})
 
     def test_tuner_limit_is_enforced(self):
         old_count = self.config.tuner_count
         self.config.tuner_count = 2
-        HDHRRequestHandler.active_streams = {
+        self.server._handler.active_streams = {
             "a": threading.Event(),
             "b": threading.Event(),
         }
@@ -148,7 +148,7 @@ class HttpApiTests(unittest.TestCase):
                 self._get("/stream/2.1")
         finally:
             self.config.tuner_count = old_count
-            HDHRRequestHandler.active_streams = {}
+            self.server._handler.active_streams = {}
         self.assertEqual(error.exception.code, 503)
 
     def test_same_channel_can_be_tuned_twice_and_is_tracked_separately(self):
@@ -185,9 +185,9 @@ class HttpApiTests(unittest.TestCase):
             try:
                 self.assertTrue(both_started.wait(5))
                 deadline = time.time() + 5
-                while time.time() < deadline and len(HDHRRequestHandler.active_streams) < 2:
+                while time.time() < deadline and len(self.server._handler.active_streams) < 2:
                     time.sleep(0.01)
-                self.assertEqual(len(HDHRRequestHandler.active_streams), 2)
+                self.assertEqual(len(self.server._handler.active_streams), 2)
             finally:
                 release.set()
                 for thread in threads:
@@ -197,16 +197,16 @@ class HttpApiTests(unittest.TestCase):
         self.assertTrue(all(not thread.is_alive() for thread in threads))
         # Socket EOF can arrive before the server handler's finally block.
         deadline = time.monotonic() + 5
-        while HDHRRequestHandler.active_streams and time.monotonic() < deadline:
+        while self.server._handler.active_streams and time.monotonic() < deadline:
             time.sleep(0.01)
-        self.assertEqual(HDHRRequestHandler.active_streams, {})
+        self.assertEqual(self.server._handler.active_streams, {})
 
     def test_xmltv_endpoint_is_404_without_guide_and_serves_filtered_guide(self):
         with self.assertRaises(urllib.error.HTTPError) as missing:
             self._get("/xmltv.xml")
         self.assertEqual(missing.exception.code, 404)
 
-        HDHRRequestHandler.xmltv_data = XMLTVData(
+        self.server._handler.xmltv_data = XMLTVData(
             raw_xml=SAMPLE_XMLTV,
             filtered_xml=SAMPLE_XMLTV,
             source="test",

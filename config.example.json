@@ -12,6 +12,7 @@
   "hls_base_url": null,
   "xmltv_url": null,
   "include_unmatched_channels": true,
+  "vista_insecure_tls": false,
   "ffmpeg_path": "ffmpeg",
   "ffmpeg_enabled": true,
   "ffmpeg_copy_video": "off",

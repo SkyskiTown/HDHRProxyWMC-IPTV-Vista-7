@@ -348,6 +348,7 @@ class DiscoveryServer:
         dvb_bandwidth: int = 8,
         dvb_start_frequency: int = 474000000,
         max_physical_channel: int = 59,
+        vista_insecure_tls: bool = False,
     ):
         self.device_id = device_id
         self.base_url = base_url
@@ -398,9 +399,12 @@ class DiscoveryServer:
         self._vista_hls_relay_server = None
         self._vista_hls_relay_urls: Dict[str, str] = {}
         self._vista_hls_relay_lock = threading.Lock()
-        # Vista's stale trust store rejects certificates used by modern HLS
-        # CDNs. Keep this compatibility exception inside the localhost relay.
-        self._vista_hls_ssl_context = ssl._create_unverified_context() if force_vista_mode else None
+        # Certificate validation stays enabled unless the operator explicitly
+        # chooses the legacy Vista-only compatibility exception.
+        self._vista_hls_ssl_context = None
+        if force_vista_mode and vista_insecure_tls:
+            logger.warning("Vista HLS relay TLS verification explicitly disabled; use only on a trusted network.")
+            self._vista_hls_ssl_context = ssl._create_unverified_context()
         self._state_lock = threading.Lock()
         self._rf_channels = self._build_rf_channel_map()
         self._udp_discovery_bound = threading.Event()
@@ -2757,6 +2761,9 @@ class DiscoveryServer:
                         ts_packets = self._packetize_atsc_psip_sections(psip_sections, continuity_by_pid)
                         for offset in range(0, len(ts_packets), 7):
                             payload = b"".join(ts_packets[offset:offset + 7])
+                            # Keep every SI UDP/RTP payload on a 7-packet boundary.
+                            null_ts = bytes((0x47, 0x1F, 0xFF, 0x10)) + bytes([0xFF]) * 184
+                            payload += null_ts * ((1316 - len(payload)) // 188)
                             datagram = self._wrap_rtp_mpegts(payload, sequence, timestamp, ssrc) if is_rtp else payload
                             sock.sendto(datagram, addr)
                             sequence = (sequence + 1) & 0xFFFF
@@ -2922,7 +2929,11 @@ class DiscoveryServer:
         return 0x02
 
     def _make_tvct_sections(self, rf_group: List[Dict]) -> List[bytes]:
-        max_channels_per_section = 80
+        # Fit a complete TVCT section in one TS packet (183 bytes after
+        # the pointer). Derive capacity from the actual serialized entry.
+        overhead = 3 + 7 + 2 + 4
+        entry_size = max((len(self._make_tvct_channel(rf)) for rf in rf_group), default=1)
+        max_channels_per_section = max(1, (183 - overhead) // entry_size)
         chunks = [
             rf_group[offset:offset + max_channels_per_section]
             for offset in range(0, len(rf_group), max_channels_per_section)

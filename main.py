@@ -472,8 +472,11 @@ def run_proxy(cfg: Config):
     xmltv_data = load_xmltv(cfg.xmltv_file, cfg.xmltv_url, channel_map)
     xmltv_is_fresh = True
     if xmltv_data:
-        latest_end = latest_programme_end(xmltv_data.filtered_xml)
-        if latest_end and latest_end <= datetime.now(timezone.utc) - timedelta(minutes=1):
+        latest_end = latest_programme_end(xmltv_data.filtered_xml, xmltv_data.matched_ids)
+        if latest_end is None:
+            xmltv_is_fresh = False
+            logger.error("XMLTV guide has no valid programme times; refusing automatic import.")
+        elif latest_end <= datetime.now(timezone.utc) - timedelta(minutes=1):
             xmltv_is_fresh = False
             logger.error(
                 "XMLTV guide is stale: its newest programme ended at %s UTC. "
@@ -640,6 +643,7 @@ def run_proxy(cfg: Config):
         dvb_bandwidth=cfg.dvb_bandwidth,
         dvb_start_frequency=cfg.dvb_start_frequency,
         max_physical_channel=cfg.get("max_physical_channel", 59),
+        vista_insecure_tls=cfg.vista_insecure_tls,
     )
     discovery.start()
 
@@ -650,7 +654,7 @@ def run_proxy(cfg: Config):
         )
         discovery.stop()
         http_server.stop()
-        return
+        sys.exit(1)
 
     compiled = globals().get("__compiled__")
     nuitka_onefile = bool(compiled is not None and getattr(compiled, "onefile", False))
@@ -848,8 +852,10 @@ Examples:
         cfg.hls_base_url = args.hls_base_url
     if args.xmltv_file:
         cfg.xmltv_file = args.xmltv_file
+        cfg.xmltv_url = None
     if args.xmltv_url:
         cfg.xmltv_url = args.xmltv_url
+        cfg.xmltv_file = None
     if args.mxf_file is not None:
         cfg.mxf_file = args.mxf_file
     if args.auto_match_mxf_file is not None:

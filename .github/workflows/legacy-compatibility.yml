@@ -1,7 +1,7 @@
 name: Legacy Windows Python compatibility
 on:
   push:
-    branches: [main]
+    branches: [main, audit/2026-12-24]
     paths:
       - '**.py'
       - '.github/workflows/legacy-compatibility.yml'

@@ -38,14 +38,16 @@ class M3UChannel:
 
 class M3UParser:
     EXTINF_RE = re.compile(
-        r'#EXTINF:(?P<duration>-?\d+)\s*'
-        r'(?P<props>.*?)\s*,\s*(?P<name>.*)'
+        r'#EXTINF:(?P<duration>-?\d+(?:\.\d+)?)\s*'
+        r'(?P<props>(?:[^",]|"[^"]*")*)\s*,\s*(?P<name>.*)'
     )
     PROP_RE = re.compile(r'([\w-]+)\s*=\s*"(.*?)"')
 
     @classmethod
     def parse_url(cls, url: str) -> List[M3UChannel]:
-        logger.info(f"Fetching M3U playlist from URL: {url}")
+        parsed = urllib.parse.urlsplit(url)
+        label = "{}://{}".format(parsed.scheme, parsed.netloc.rsplit("@", 1)[-1])
+        logger.info("Fetching M3U playlist from %s", label)
         req = urllib.request.Request(
             url,
             headers={
@@ -58,19 +60,20 @@ class M3UParser:
             with urllib.request.urlopen(req, timeout=60) as resp:
                 data = resp.read()
                 headers = resp.headers
+                final_url = resp.geturl() or url
         except urllib.error.HTTPError as exc:
-            logger.error("M3U playlist fetch failed (HTTP %s) for URL: %s", exc.code, url)
+            logger.error("M3U playlist fetch failed (HTTP %s) for URL: %s", exc.code, label)
             raise
         except urllib.error.URLError as exc:
-            logger.error("M3U playlist fetch failed (%s) for URL: %s", exc.reason, url)
+            logger.error("M3U playlist connection failed at %s", label)
             raise
         raw = decode_http_body(data, headers=headers, name=url, context="remote M3U playlist").decode(
             "utf-8-sig", errors="replace"
         )
-        master_channel = cls._hls_master_as_channel(raw, url)
+        master_channel = cls._hls_master_as_channel(raw, final_url)
         if master_channel:
             return [master_channel]
-        return cls._resolve_relative_urls(cls.parse_text(raw), url)
+        return cls._resolve_relative_urls(cls.parse_text(raw), final_url)
 
     @classmethod
     def parse_file(cls, path: str, hls_base_url: Optional[str] = None) -> List[M3UChannel]:
