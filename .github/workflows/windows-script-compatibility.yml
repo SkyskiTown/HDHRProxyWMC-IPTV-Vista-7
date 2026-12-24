@@ -1,7 +1,7 @@
 name: Windows script compatibility
 on:
   push:
-    branches: [main]
+    branches: [main, audit/2026-12-24]
     paths:
       - '**.ps1'
       - '**.bat'
