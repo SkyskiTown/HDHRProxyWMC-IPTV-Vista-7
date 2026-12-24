@@ -463,7 +463,7 @@ def _build_channel_metadata(
     return meta_by_service
 
 
-def latest_programme_end(xmltv_xml: str) -> Optional[datetime]:
+def latest_programme_end(xmltv_xml: str, allowed_ids=None) -> Optional[datetime]:
     """Return the newest XMLTV programme stop time, or None if unavailable."""
     if not xmltv_xml:
         return None
@@ -473,8 +473,11 @@ def latest_programme_end(xmltv_xml: str) -> Optional[datetime]:
         return None
     latest: Optional[datetime] = None
     for programme in root.findall("programme"):
+        if allowed_ids is not None and programme.get("channel", "").strip() not in allowed_ids:
+            continue
+        start_dt = _parse_xmltv_datetime(programme.attrib.get("start"))
         stop_dt = _parse_xmltv_datetime(programme.attrib.get("stop"))
-        if stop_dt and (latest is None or stop_dt > latest):
+        if start_dt and stop_dt and stop_dt > start_dt and (latest is None or stop_dt > latest):
             latest = stop_dt
     return latest
 
@@ -1307,8 +1310,11 @@ def _parse_xmltv_datetime(value: Optional[str]) -> Optional[datetime]:
             dt = datetime.strptime(stamp[:width], fmt)
         except ValueError:
             continue
-        tz = _parse_xmltv_offset(offset)
-        return dt.replace(tzinfo=tz).astimezone(timezone.utc)
+        try:
+            tz = _parse_xmltv_offset(offset)
+            return dt.replace(tzinfo=tz).astimezone(timezone.utc)
+        except (ValueError, OverflowError):
+            return None
     return None
 
 
@@ -1318,10 +1324,12 @@ def _parse_xmltv_offset(value: str) -> timezone:
         return timezone.utc
     sign = -1 if text.startswith("-") else 1
     digits = text.lstrip("+-")
-    if len(digits) < 4:
-        return timezone.utc
+    if len(digits) != 4 or not digits.isdigit():
+        raise ValueError("Invalid XMLTV offset")
     hours = int(digits[:2])
     minutes = int(digits[2:4])
+    if hours > 23 or minutes > 59:
+        raise ValueError("Invalid XMLTV offset")
     return timezone(sign * timedelta(hours=hours, minutes=minutes))
 
 

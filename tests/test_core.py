@@ -248,6 +248,8 @@ class M3UParserTests(unittest.TestCase):
                 return self
             def __exit__(self, *args):
                 return False
+            def geturl(self):
+                return "https://example.com/list.m3u"
             def read(self):
                 return gzip.compress(b"#EXTM3U\n#EXTINF:-1,One\nhttp://x/one.ts\n")
 

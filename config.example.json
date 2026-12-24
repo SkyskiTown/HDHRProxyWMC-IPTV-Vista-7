@@ -12,6 +12,7 @@
   "hls_base_url": null,
   "xmltv_url": null,
   "include_unmatched_channels": true,
+  "vista_insecure_tls": false,
   "ffmpeg_path": "ffmpeg",
   "ffmpeg_enabled": true,
   "ffmpeg_copy_video": "off",
@@ -22,5 +23,13 @@
   "ffmpeg_audio_codec": "ac3",
   "ffmpeg_bitrate": "8000k",
   "lineup_source": "Antenna",
-  "channel_mapping": {}
+  "channel_mapping": {},
+  "m3u_files": [],
+  "m3u_urls": [],
+  "atsc_expand_rf": false,
+  "jiotv_hls_rewrite": false,
+  "raw_ts_passthrough": false,
+  "dvb_eit_enabled": false,
+  "dvb_eit_refresh_seconds": 3600,
+  "probe_ts_on_startup": false
 }

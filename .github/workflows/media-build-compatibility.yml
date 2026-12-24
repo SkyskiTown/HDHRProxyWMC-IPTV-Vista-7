@@ -1,7 +1,7 @@
 name: Real FFmpeg compatibility
 on:
   push:
-    branches: [main]
+    branches: [main, audit/2026-12-24]
     paths:
       - '.github/workflows/media-build-compatibility.yml'
       - 'tools/**'

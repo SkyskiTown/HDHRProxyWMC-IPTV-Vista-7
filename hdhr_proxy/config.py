@@ -1,3 +1,4 @@
+import copy
 import json
 import logging
 import os
@@ -18,10 +19,16 @@ DEFAULT_CONFIG = {
     "dvb_last_channel": 69,
     "dvb_bandwidth": 8,
     "dvb_start_frequency": 474000000,
+    "dvb_eit_enabled": False,
+    "dvb_eit_refresh_seconds": 3600,
     "http_port": 5004,
     "listen_ip": "0.0.0.0",
     "m3u_url": None,
     "m3u_file": None,
+    "m3u_files": [],
+    "m3u_urls": [],
+    "atsc_expand_rf": False,
+    "jiotv_hls_rewrite": False,
     "hls_base_url": None,
     "xmltv_file": None,
     "xmltv_url": None,
@@ -35,10 +42,13 @@ DEFAULT_CONFIG = {
     "guide_only_lineup": False,
     "include_unmatched_channels": False,
     "force_vista_mode": False,
+    "vista_insecure_tls": False,
     "programs_per_physical": None,
     "max_physical_channel": 59,
     "ffmpeg_path": "ffmpeg",
     "ffmpeg_enabled": True,
+    "raw_ts_passthrough": False,
+    "probe_ts_on_startup": False,
     "ffmpeg_output_codec": "mpeg2video",
     "ffmpeg_audio_codec": "ac3",
     "ffmpeg_bitrate": "8000k",
@@ -64,6 +74,7 @@ _INT_SETTINGS = {
     "dvb_last_channel": (1, 999),
     "dvb_bandwidth": (6, 8),
     "dvb_start_frequency": (100000000, 1000000000),
+    "dvb_eit_refresh_seconds": (60, 86400),
 }
 _OPTIONAL_INT_SETTINGS = {
     "programs_per_physical": (1, 252),
@@ -77,7 +88,13 @@ _BOOL_SETTINGS = (
     "guide_only_lineup",
     "include_unmatched_channels",
     "force_vista_mode",
+    "vista_insecure_tls",
     "ffmpeg_enabled",
+    "raw_ts_passthrough",
+    "probe_ts_on_startup",
+    "dvb_eit_enabled",
+    "atsc_expand_rf",
+    "jiotv_hls_rewrite",
 )
 
 
@@ -106,7 +123,9 @@ def _coerce_int(key: str, value, minimum: int, maximum: int) -> int:
         raise ConfigError("Setting %r must be an integer (got %r)." % (key, value))
     try:
         number = int(value)
-    except (TypeError, ValueError):
+    except (TypeError, ValueError, OverflowError):
+        raise ConfigError("Setting %r must be an integer (got %r)." % (key, value))
+    if isinstance(value, float) and value != number:
         raise ConfigError("Setting %r must be an integer (got %r)." % (key, value))
     if not minimum <= number <= maximum:
         raise ConfigError(
@@ -118,7 +137,7 @@ def _coerce_int(key: str, value, minimum: int, maximum: int) -> int:
 
 class Config:
     def __init__(self, config_path: Optional[str] = None):
-        self._data = dict(DEFAULT_CONFIG)
+        self._data = copy.deepcopy(DEFAULT_CONFIG)
         if config_path:
             user_cfg = self._load_file(config_path)
             self._data["config_file"] = config_path
@@ -171,6 +190,11 @@ class Config:
             value = self._data.get(key)
             if value is not None and not isinstance(value, str):
                 raise ConfigError("Setting %r must be a string or null." % key)
+
+        for key in ("m3u_files", "m3u_urls"):
+            value = self._data.get(key)
+            if not isinstance(value, list) or any(not isinstance(v, str) or not v.strip() for v in value):
+                raise ConfigError("Setting %r must be a list of non-empty strings." % key)
 
         mapping = self._data.get("channel_mapping")
         if mapping is None:

@@ -6,7 +6,7 @@ import tempfile
 from unittest import mock
 from hdhr_proxy.discovery import DiscoveryServer
 from hdhr_proxy.probe import probe_stream
-from hdhr_proxy.streamer import ffmpeg_available
+from hdhr_proxy.streamer import ffmpeg_available, ffmpeg_transcode_stream
 from hdhr_proxy.hardware import ffmpeg_encoder_list
 
 def main():
@@ -20,7 +20,7 @@ def main():
         src = str(pathlib.Path(temp) / 'test.mpg')
         subprocess.run([args.ffmpeg, '-hide_banner', '-loglevel', 'error', '-y',
                         '-f', 'lavfi', '-i', 'testsrc2=size=320x240:rate=25',
-                        '-f', 'lavfi', '-i', 'sine=frequency=440:sample_rate=48000',
+                        '-f', 'lavfi', '-i', 'anullsrc=r=48000:cl=stereo',
                         '-t', '2', '-c:v', 'mpeg2video', '-c:a', 'mp2', src],
                        check=True, timeout=60)
         info = probe_stream(src, args.ffprobe)
@@ -44,6 +44,13 @@ def main():
         result = probe_stream(str(dest), args.ffprobe)
         assert result and result['video_codec'] == 'mpeg2video' and result['audio_codec'] == 'ac3', result
         print('Real local MPEG-2/AC3 transport stream validated:', len(out.stdout))
+        # Exercise the HTTP stream generator as well, not only legacy UDP argv.
+        http_ts = b''.join(ffmpeg_transcode_stream(src, args.ffmpeg, vista_mode=True, hw_accel='off'))
+        assert len(http_ts) >= 1880 and http_ts[0] == 0x47, len(http_ts)
+        dest.write_bytes(http_ts)
+        result = probe_stream(str(dest), args.ffprobe)
+        assert result and result['video_codec'] == 'mpeg2video' and result['audio_codec'] == 'ac3', result
+        print('Real HTTP MPEG-2/AC3 stream generator validated:', len(http_ts))
 
 if __name__ == '__main__':
     main()

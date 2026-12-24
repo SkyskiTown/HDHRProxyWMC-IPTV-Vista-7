@@ -39,19 +39,28 @@ def _atomic(path, data):
             os.unlink(tmp)
 
 
-def resolve_layout(channels, initial_slots, plan, mapping, path, device_id):
+def resolve_layout(channels, initial_slots, plan, mapping, path, device_id, pool=None, full_pool=None):
     if not channels:
         raise RuntimeError('Empty playlist; persistent layout not changed.')
     first, last = plan.first_physical_channel, plan.last_physical_channel
     signature = {'device_id': str(device_id), 'type': plan.tuner_type, 'first': first, 'last': last,
                  'frequencies': [plan.frequency_for_physical_channel(p) for p in range(first, last+1)]}
+    base_pool = list(range(first, last+1))
+    pool = list(pool or base_pool)
+    full_pool = list(full_pool or base_pool)
+    old_pool = base_pool
     exists = os.path.exists(path)
     entries = []
     if exists:
         with open(path, encoding='utf-8') as f:
             saved = json.load(f)
-        if saved.get('version') != 1 or saved.get('plan') != signature:
+        if saved.get('version') not in (1, 2) or saved.get('plan') != signature:
             raise RuntimeError('Saved channel layout belongs to a different tuner plan/device. Do not delete it unless you intend to rescan.')
+        if saved['version'] == 2:
+            if saved.get('pool') != full_pool or full_pool == base_pool:
+                raise RuntimeError('Invalid saved expanded RF pool; refusing to renumber channels.')
+            old_pool = full_pool
+            pool = full_pool  # expansion survives lineup shrink and config changes
         entries = saved['entries']
         if not isinstance(entries, list):
             raise RuntimeError('Invalid saved layout entries.')
@@ -60,7 +69,7 @@ def resolve_layout(channels, initial_slots, plan, mapping, path, device_id):
     for e in entries:
         slot = (e['physical'], e['minor'])
         guide = e['guide']
-        if (type(slot[0]) is not int or type(slot[1]) is not int or not first <= slot[0] <= last or not 1 <= slot[1] <= MAX_MINOR
+        if (type(slot[0]) is not int or type(slot[1]) is not int or slot[0] not in old_pool or not 1 <= slot[1] <= MAX_MINOR
                 or not isinstance(guide, str) or not guide or slot in used_slots or guide in used_guides
                 or not isinstance(e['identity'], str) or not isinstance(e['url_hash'], str)):
             raise RuntimeError('Corrupt or conflicting saved layout; refusing to renumber channels.')
@@ -85,9 +94,9 @@ def resolve_layout(channels, initial_slots, plan, mapping, path, device_id):
             assigned[indices[0]] = old[0]
             old[0]['url_hash'] = _url(channels[indices[0]])
     # New slots spread across RFs without changing any existing slot.
-    free_slots = ((p, m) for m in range(1, MAX_MINOR+1) for p in range(first, last+1))
+    free_slots = ((p, m) for m in range(1, MAX_MINOR+1) for p in pool)
     def guide_for(ch, slot):
-        return str(ch.tvg_chno or mapping.get(ch.name, '') or '{}.{}'.format(2+slot[0]-first, slot[1]))
+        return str(ch.tvg_chno or mapping.get(ch.name, '') or '{}.{}'.format(2+full_pool.index(slot[0]), slot[1]))
     new_count = 0
     for i, ch in enumerate(channels):
         if i in assigned:
@@ -95,7 +104,7 @@ def resolve_layout(channels, initial_slots, plan, mapping, path, device_id):
         if not exists:
             slot = initial_slots[i]
             guide = guide_for(ch, slot)
-            if slot in used_slots or guide in used_guides or not first <= slot[0] <= last or not 1 <= slot[1] <= MAX_MINOR:
+            if slot in used_slots or guide in used_guides or slot[0] not in pool or not 1 <= slot[1] <= MAX_MINOR:
                 raise RuntimeError('Initial lineup has duplicate guide/RF assignments or exceeds supported slot capacity.')
         else:
             explicit = ch.tvg_chno or mapping.get(ch.name, '')
@@ -110,7 +119,9 @@ def resolve_layout(channels, initial_slots, plan, mapping, path, device_id):
         e = {'identity': _identity(ch), 'url_hash': _url(ch), 'physical': slot[0], 'minor': slot[1], 'guide': guide}
         entries.append(e); assigned[i] = e
         used_slots.add(slot); used_guides.add(guide); new_count += 1
-    state = {'version': 1, 'plan': signature, 'entries': entries}
+    state = {'version': 2 if pool != base_pool else 1, 'plan': signature, 'entries': entries}
+    if state['version'] == 2:
+        state['pool'] = pool
     _atomic(path, state)
-    logger.info('Stable ATSC layout V1: %s active, %s new, %s reserved absent; path=%s', len(assigned), new_count, len(entries)-len(assigned), path)
+    logger.info('Stable ATSC layout V%s: %s active, %s new, %s reserved absent; path=%s', state['version'], len(assigned), new_count, len(entries)-len(assigned), path)
     return [(assigned[i]['physical'], assigned[i]['minor'], assigned[i]['guide']) for i in range(len(channels))]

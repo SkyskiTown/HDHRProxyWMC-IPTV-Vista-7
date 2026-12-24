@@ -1,7 +1,7 @@
 name: Sanitized core regression
 on:
   push:
-    branches: [main, sanitized-migration]
+    branches: [main, sanitized-migration, audit/2026-12-24]
   workflow_dispatch:
 permissions:
   contents: read

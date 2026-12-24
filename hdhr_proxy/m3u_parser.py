@@ -6,7 +6,7 @@ import logging
 import os
 from typing import List, Dict, Optional, Tuple
 
-from .http_utils import decode_http_body
+from .http_utils import decode_http_body, open_http_url
 from .tuner_types import FrequencyPlan
 
 logger = logging.getLogger(__name__)
@@ -19,6 +19,17 @@ VIRTUAL_FIRST_PROGRAM_NUMBER = 3
 MPEGTS_DYNAMIC_PID_BASE = 0x30
 HLS_REDIRECTED_URL_MAX_LENGTH = 1024
 ADAPTIVE_PROGRAMS_PER_PHYSICAL_OPTIONS = (1, 2, 3, 4, 5, 6, 7, 8, 10, 12, 16)
+
+
+def rewrite_jiotv_hls(url):
+    """Opt-in JioTV-Go endpoint conversion; leave ordinary DASH URLs intact."""
+    parsed = urllib.parse.urlsplit(url)
+    if parsed.scheme.lower() not in ("http", "https"):
+        return url
+    match = re.fullmatch(r"/live/mpd/([^/]+)", parsed.path)
+    if not match:
+        return url
+    return urllib.parse.urlunsplit(parsed._replace(path="/live/" + match.group(1) + ".m3u8"))
 
 
 class M3UChannel:
@@ -38,39 +49,43 @@ class M3UChannel:
 
 class M3UParser:
     EXTINF_RE = re.compile(
-        r'#EXTINF:(?P<duration>-?\d+)\s*'
-        r'(?P<props>.*?)\s*,\s*(?P<name>.*)'
+        r'#EXTINF:(?P<duration>-?\d+(?:\.\d+)?)\s*'
+        r'(?P<props>(?:[^",]|"[^"]*")*)\s*,\s*(?P<name>.*)'
     )
     PROP_RE = re.compile(r'([\w-]+)\s*=\s*"(.*?)"')
 
     @classmethod
     def parse_url(cls, url: str) -> List[M3UChannel]:
-        logger.info(f"Fetching M3U playlist from URL: {url}")
-        req = urllib.request.Request(
-            url,
-            headers={
-                "User-Agent": "VLC/3.0.20 LibVLC/3.0.20",
-                "Accept": "*/*",
-                "Accept-Encoding": "gzip",
-            },
-        )
+        parsed = urllib.parse.urlsplit(url)
+        label = "{}://{}".format(parsed.scheme, parsed.netloc.rsplit("@", 1)[-1])
+        logger.info("Fetching M3U playlist from %s", label)
         try:
-            with urllib.request.urlopen(req, timeout=60) as resp:
+            with open_http_url(
+                url,
+                headers={
+                    "User-Agent": "VLC/3.0.20 LibVLC/3.0.20",
+                    "Accept": "*/*",
+                    "Accept-Encoding": "gzip",
+                },
+                timeout=60,
+                urlopen_fn=urllib.request.urlopen,
+            ) as resp:
                 data = resp.read()
                 headers = resp.headers
+                final_url = resp.geturl() or url
         except urllib.error.HTTPError as exc:
-            logger.error("M3U playlist fetch failed (HTTP %s) for URL: %s", exc.code, url)
+            logger.error("M3U playlist fetch failed (HTTP %s) for URL: %s", exc.code, label)
             raise
         except urllib.error.URLError as exc:
-            logger.error("M3U playlist fetch failed (%s) for URL: %s", exc.reason, url)
+            logger.error("M3U playlist connection failed at %s", label)
             raise
         raw = decode_http_body(data, headers=headers, name=url, context="remote M3U playlist").decode(
             "utf-8-sig", errors="replace"
         )
-        master_channel = cls._hls_master_as_channel(raw, url)
+        master_channel = cls._hls_master_as_channel(raw, final_url)
         if master_channel:
             return [master_channel]
-        return cls._resolve_relative_urls(cls.parse_text(raw), url)
+        return cls._resolve_relative_urls(cls.parse_text(raw), final_url)
 
     @classmethod
     def parse_file(cls, path: str, hls_base_url: Optional[str] = None) -> List[M3UChannel]:
@@ -290,10 +305,40 @@ class M3UParser:
         return max(variants, key=score)[0]
 
 
+def _parse_optional_int(value: object) -> Optional[int]:
+    if value is None or value == "":
+        return None
+    try:
+        return int(str(value).strip(), 0)
+    except (TypeError, ValueError):
+        return None
+
+
+def _parse_extra_pids(value: object, excluded: Tuple[int, ...]) -> List[int]:
+    if value is None or value == "":
+        return []
+    raw_items = value if isinstance(value, (list, tuple, set)) else re.split(r"[,;\s]+", str(value).strip())
+    result: List[int] = []
+    seen = set(excluded)
+    for raw in raw_items:
+        pid = _parse_optional_int(raw)
+        if pid is not None and 1 <= pid <= 0x1FFE and pid not in seen:
+            seen.add(pid)
+            result.append(pid)
+    return result
+
+
+def _channel_metadata_override(ch: M3UChannel, mapping: Dict) -> Dict:
+    entry = mapping.get(ch.name)
+    if isinstance(entry, dict):
+        return entry
+    return {}
+
+
 def build_lineup(
     channels: List[M3UChannel],
     base_url: str,
-    channel_mapping: Optional[Dict[str, str]] = None,
+    channel_mapping: Optional[Dict[str, object]] = None,
     tuner_count: int = 2,
     max_physical_channel: int = US_BCAST_LAST_PHYSICAL_CHANNEL,
     programs_per_physical: Optional[int] = None,
@@ -304,6 +349,7 @@ def build_lineup(
     dvb_start_frequency: int = 474000000,
     stable_layout_path: Optional[str] = None,
     stable_device_id: str = "",
+    atsc_expand_rf: bool = False,
 ) -> Tuple[List[Dict], Dict[str, M3UChannel]]:
     plan = FrequencyPlan(
         tuner_type=tuner_type,
@@ -320,7 +366,13 @@ def build_lineup(
     seen_guide_numbers = set()
     mapping = channel_mapping or {}
     fixed_programs_per_physical = _normalize_programs_per_physical(programs_per_physical)
-    physical_count = plan.physical_channel_count()
+    base_pool = list(range(first_physical, last_physical + 1))
+    full_pool = base_pool + (list(range(60, 70)) + list(range(2, 14))
+                            if not plan.is_dvbt and last_physical == 59 else [])
+    pool = (full_pool if atsc_expand_rf and len(channels) > len(base_pool) * 16
+            else base_pool)
+    physical_count = len(pool)
+    virtual_last = first_physical + physical_count - 1
     if fixed_programs_per_physical and len(channels) > physical_count * fixed_programs_per_physical:
         logger.warning(
             "Preferred fixed virtual RF layout of %s programs/RF only fits %s channels; "
@@ -339,7 +391,7 @@ def build_lineup(
     else:
         physicals_used = min(len(channels), physical_count) if channels else 0
         max_programs_per_physical = _max_programs_per_physical_for_lineup_size(
-            len(channels), last_physical, first_physical
+            len(channels), virtual_last, first_physical
         )
         layout_mode = "spread"
     logger.info(
@@ -354,32 +406,61 @@ def build_lineup(
 
     def initial_slot(i):
         if fixed_programs_per_physical:
-            return (_physical_channel_for_index(i, fixed_programs_per_physical, last_physical, first_physical),
-                    _virtual_minor_for_index(i, fixed_programs_per_physical))
-        return _virtual_rf_assignment_for_index(i, len(channels), last_physical, first_physical)
+            offset = _physical_channel_for_index(i, fixed_programs_per_physical, virtual_last, first_physical) - first_physical
+            return pool[offset], _virtual_minor_for_index(i, fixed_programs_per_physical)
+        physical, minor = _virtual_rf_assignment_for_index(i, len(channels), virtual_last, first_physical)
+        return pool[physical-first_physical], minor
 
     assignments = None
     if stable_layout_path and not plan.is_dvbt:
         from .channel_layout import resolve_layout
         assignments = resolve_layout(channels, [initial_slot(i) for i in range(1, len(channels)+1)],
-                                     plan, mapping, stable_layout_path, stable_device_id)
+                                     plan, mapping, stable_layout_path, stable_device_id, pool, full_pool)
     ordered = list(enumerate(channels, start=1))
     if assignments is not None:
-        ordered.sort(key=lambda pair: assignments[pair[0]-1][:2])
+        ordered.sort(key=lambda pair: (full_pool.index(assignments[pair[0]-1][0]), assignments[pair[0]-1][1]))
     for i, ch in ordered:
         if assignments is None:
             physical_channel, virtual_minor = initial_slot(i)
         else:
             physical_channel, virtual_minor, stable_guide = assignments[i-1]
-        program_number = VIRTUAL_FIRST_PROGRAM_NUMBER + virtual_minor - 1
-        virtual_major = _virtual_major_for_physical_channel(physical_channel, first_physical)
-        guide_number = stable_guide if assignments is not None else (ch.tvg_chno or mapping.get(ch.name, "") or f"{virtual_major}.{virtual_minor}")
+        meta = _channel_metadata_override(ch, mapping) if plan.is_dvbt else {}
+        ext = ch.ext if plan.is_dvbt else {}
+        explicit_physical = _parse_optional_int(
+            meta.get("physical_channel") or meta.get("PhysicalChannel") or ext.get("physical-channel")
+        )
+        if explicit_physical is not None and 1 <= explicit_physical <= 999:
+            physical_channel = explicit_physical
+        mapped_guide = meta.get("guide_number") or meta.get("GuideNumber")
+        if mapped_guide is None and isinstance(mapping.get(ch.name), str):
+            mapped_guide = mapping.get(ch.name, "")
+        program_number = (
+            _parse_optional_int(meta.get("program") or meta.get("ProgramNumber") or ext.get("program-number"))
+            or (VIRTUAL_FIRST_PROGRAM_NUMBER + virtual_minor - 1)
+        )
+        original_network_id = _parse_optional_int(
+            meta.get("onid")
+            or meta.get("original_network_id")
+            or meta.get("OriginalNetworkID")
+            or ext.get("original-network-id")
+        )
+        virtual_major = (_virtual_major_for_physical_channel(physical_channel, first_physical) if plan.is_dvbt
+                         else VIRTUAL_FIRST_MAJOR_CHANNEL + full_pool.index(physical_channel))
+        guide_number = stable_guide if assignments is not None else (ch.tvg_chno or (str(mapped_guide) if mapped_guide else "") or f"{virtual_major}.{virtual_minor}")
         frequency = plan.frequency_for_physical_channel(physical_channel)
         low_freq = plan.low_frequency_for_physical_channel(physical_channel)
         high_freq = plan.high_frequency_for_physical_channel(physical_channel)
-        pmt_pid, video_pid, audio_pid = _mpegts_pids_for_program(program_number)
+        default_pmt, default_video, default_audio = _mpegts_pids_for_program(program_number)
+        pmt_pid = _parse_optional_int(meta.get("pmt_pid") or meta.get("PMTPID") or ext.get("pmt-pid")) or default_pmt
+        video_pid = _parse_optional_int(meta.get("video_pid") or meta.get("VideoPID") or ext.get("video-pid")) or default_video
+        audio_pid = _parse_optional_int(meta.get("audio_pid") or meta.get("AudioPID") or ext.get("audio-pid")) or default_audio
+        extra_pids = _parse_extra_pids(
+            meta.get("extra_pids") if "extra_pids" in meta else (meta.get("ExtraPIDs") or ext.get("extra-pids")),
+            (pmt_pid, video_pid, audio_pid),
+        )
         scanned_call_sign = _atsc_scanned_call_sign(physical_channel, virtual_minor)
-        program_pids = f"0,16,17,{pmt_pid},{video_pid},{audio_pid}"
+        pid_list = [0, 16, 17, pmt_pid, video_pid, audio_pid] + extra_pids
+        program_pids = ",".join(str(pid) for pid in pid_list)
         program_table = (
             f"[{program_number}:{pmt_pid}:{scanned_call_sign}:{program_pids}]"
             f"[tsid=0x{physical_channel:04x}]"
@@ -394,7 +475,7 @@ def build_lineup(
         else:
             seen_guide_numbers.add(guide_number)
         url = f"{base_url}/stream/{guide_number}"
-        lineup.append({
+        lineup_entry = {
             "GuideNumber": guide_number,
             "GuideName": ch.name,
             "CallSign": ch.name,
@@ -417,7 +498,12 @@ def build_lineup(
             "SignalQuality": 95,
             "SymbolQuality": 100,
             "NetworkRate": 8000000,
-        })
+        }
+        if plan.is_dvbt:
+            lineup_entry["ExtraPIDs"] = extra_pids
+        if original_network_id is not None and 1 <= original_network_id <= 0xFFFF:
+            lineup_entry["OriginalNetworkID"] = original_network_id
+        lineup.append(lineup_entry)
 
     return lineup, ch_map
 

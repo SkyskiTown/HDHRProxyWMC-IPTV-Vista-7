@@ -1,0 +1,861 @@
+﻿channel_number,region,assigned_name,source_region,source_xmltv_id,expected_display_names,reason
+2.3,CN,CCTV-1 综合,CN,545932,CCTV-1 综合,V13 successful source
+2.4,CN,CCTV-2 财经,CN,545933,CCTV-2 财经,V13 successful source
+2.5,CN,CCTV-3 综艺,CN,545934,CCTV-3 综艺,V13 successful source
+2.6,CN,CCTV-4 (亚洲),CN,545935,CCTV-4 (亚洲),V13 successful source
+2.7,CN,CCTV-5 体育,CN,545936,CCTV-5 体育,V13 successful source
+2.8,CN,CCTV-5+ 体育赛事,CN,545937,CCTV-5+ 体育赛事,V13 successful source
+2.9,CN,CCTV-6 电影,CN,545938,CCTV-6 电影,V13 successful source
+2.10,CN,CCTV-7 国防军事,CN,545939,CCTV-7 国防军事,V13 successful source
+2.11,CN,CCTV-8 电视剧,CN,545940,CCTV-8 电视剧,V13 successful source
+2.12,CN,CCTV-9 纪录,CN,545941,CCTV-9 纪录,V13 successful source
+2.13,CN,CCTV-10 科教,CN,545942,CCTV-10 科教,V13 successful source
+2.14,CN,CCTV-11 戏曲,CN,545943,CCTV-11 戏曲,V13 successful source
+2.15,CN,CCTV-12 社会与法,CN,545944,CCTV-12 社会与法,V13 successful source
+2.16,CN,CCTV-13 新闻,CN,545945,CCTV-13 新闻,V13 successful source
+2.17,CN,CCTV-14 少儿,CN,545946,CCTV-14 少儿,V13 successful source
+2.18,CN,CCTV-15 音乐,CN,545947,CCTV-15 音乐,V13 successful source
+2.19,CN,CCTV-16 奥林匹克,CN,545948,CCTV-16奥林匹克,V13 successful source
+2.20,CN,CCTV-17 农业农村,CN,545949,CCTV-17农业农村,V13 successful source
+2.21,CN,CGTN英语,HK,368346,CGTN (中國環球電視網)英語頻道,V13 successful source
+2.22,CN,中国教育一套,CN,544414,中国教育一套,V13 successful source
+2.23,CN,中国教育2台,CN,544313,中国教育2台,V13 successful source
+2.24,CN,CETV-3,CN,545955,CETV-3,V13 successful source
+2.25,CN,中国教育4台,CN,544267,中国教育4台,V13 successful source
+2.27,CN,北京卫视,CN,545957,北京卫视,V13 successful source
+2.28,CN,广东卫视,CN,545964,广东卫视,V13 successful source
+2.29,CN,东方卫视,CN,545959,东方卫视,V13 successful source
+2.30,CN,云南卫视,CN,545974,云南卫视,V13 successful source
+2.31,CN,湖北卫视,CN,545987,湖北卫视,V13 successful source
+2.32,CN,四川卫视,CN,545980,四川卫视,V13 successful source
+2.33,CN,陕西卫视,CN,545978,陕西卫视,V13 successful source
+2.34,CN,山西卫视,CN,545977,山西卫视,V13 successful source
+2.35,CN,厦门卫视,CN,545973,厦门卫视,V13 successful source
+2.36,CN,江苏卫视,CN,545963,江苏卫视,V13 successful source
+2.37,CN,青海卫视,CN,545972,青海卫视,V13 successful source
+2.38,CN,辽宁卫视,CN,545968,辽宁卫视,V13 successful source
+2.39,CN,宁夏卫视,CN,545971,宁夏卫视,V13 successful source
+2.40,CN,山东卫视,CN,545961,山东卫视,V13 successful source
+2.41,CN,湖南卫视,CN,545960,湖南卫视,V13 successful source
+2.42,CN,深圳卫视,CN,545979,深圳卫视,V13 successful source
+2.43,CN,天津卫视,CN,545981,天津卫视,V13 successful source
+2.44,CN,内蒙古卫视,CN,545970,内蒙古卫视,V13 successful source
+2.45,CN,重庆卫视,CN,545975,重庆卫视,V13 successful source
+2.46,CN,浙江卫视,CN,545962,浙江卫视,V13 successful source
+2.47,CN,海南卫视,CN,545969,海南卫视,V13 successful source
+2.48,CN,河南卫视,CN,545985,河南卫视,V13 successful source
+2.49,CN,江西卫视,CN,545976,江西卫视,V13 successful source
+2.50,CN,吉林卫视,CN,545988,吉林卫视,V13 successful source
+2.51,CN,河北卫视,CN,545984,河北卫视,V13 successful source
+2.52,CN,贵州卫视,CN,545983,贵州卫视,V13 successful source
+2.53,CN,广西卫视,CN,545982,广西卫视,V13 successful source
+2.54,CN,东南卫视,CN,545965,东南卫视,V13 successful source
+2.55,CN,甘肃卫视,CN,545967,甘肃卫视,V13 successful source
+3.1,CN,兵团卫视,CN,545992,兵团卫视,V13 successful source
+3.2,CN,安徽卫视,CN,545966,安徽卫视,V13 successful source
+3.3,CN,黑龙江卫视,CN,545986,黑龙江卫视,V13 successful source
+3.4,CN,新疆卫视,CN,545991,新疆卫视,V13 successful source
+3.5,CN,西藏卫视,CN,545990,西藏卫视,V13 successful source
+3.6,CN,CCTV-1 综合,CN,545932,CCTV-1 综合,V13 successful source
+3.7,CN,CCTV-2 财经,CN,545933,CCTV-2 财经,V13 successful source
+3.8,CN,CCTV-3 综艺,CN,545934,CCTV-3 综艺,V13 successful source
+3.9,CN,CCTV-4 (亚洲),CN,545935,CCTV-4 (亚洲),V13 successful source
+3.10,CN,CCTV-5 体育,CN,545936,CCTV-5 体育,V13 successful source
+3.11,CN,CCTV-5+ 体育赛事,CN,545937,CCTV-5+ 体育赛事,V13 successful source
+3.12,CN,CCTV-6 电影,CN,545938,CCTV-6 电影,V13 successful source
+3.13,CN,CCTV-7 国防军事,CN,545939,CCTV-7 国防军事,V13 successful source
+3.14,CN,CCTV-8 电视剧,CN,545940,CCTV-8 电视剧,V13 successful source
+3.15,CN,CCTV-9 纪录,CN,545941,CCTV-9 纪录,V13 successful source
+3.16,CN,CCTV-10 科教,CN,545942,CCTV-10 科教,V13 successful source
+3.17,CN,CCTV-11 戏曲,CN,545943,CCTV-11 戏曲,V13 successful source
+3.18,CN,CCTV-12 社会与法,CN,545944,CCTV-12 社会与法,V13 successful source
+3.19,CN,CCTV-13 新闻,CN,545945,CCTV-13 新闻,V13 successful source
+3.20,CN,CCTV-14 少儿,CN,545946,CCTV-14 少儿,V13 successful source
+3.21,CN,CCTV-15 音乐,CN,545947,CCTV-15 音乐,V13 successful source
+3.22,CN,CCTV-16 奥林匹克,CN,545948,CCTV-16奥林匹克,V13 successful source
+3.23,CN,CCTV-17 农业农村,CN,545949,CCTV-17农业农村,V13 successful source
+3.24,CN,CGTN英语,HK,368346,CGTN (中國環球電視網)英語頻道,V13 successful source
+3.25,CN,中国教育一套,CN,544414,中国教育一套,V13 successful source
+3.26,CN,中国教育2台,CN,544313,中国教育2台,V13 successful source
+3.27,CN,中国教育4台,CN,544267,中国教育4台,V13 successful source
+3.28,CN,北京卫视,CN,545957,北京卫视,V13 successful source
+3.30,CN,东方卫视,CN,545959,东方卫视,V13 successful source
+3.31,CN,江苏卫视,CN,545963,江苏卫视,V13 successful source
+3.32,CN,浙江卫视,CN,545962,浙江卫视,V13 successful source
+3.33,CN,广东卫视,CN,545964,广东卫视,V13 successful source
+3.34,CN,湖南卫视,CN,545960,湖南卫视,V13 successful source
+3.35,CN,天津卫视,CN,545981,天津卫视,V13 successful source
+3.36,CN,重庆卫视,CN,545975,重庆卫视,V13 successful source
+3.37,CN,黑龙江卫视,CN,545986,黑龙江卫视,V13 successful source
+3.38,CN,吉林卫视,CN,545988,吉林卫视,V13 successful source
+3.39,CN,辽宁卫视,CN,545968,辽宁卫视,V13 successful source
+3.40,CN,内蒙古卫视,CN,545970,内蒙古卫视,V13 successful source
+3.41,CN,宁夏卫视,CN,545971,宁夏卫视,V13 successful source
+3.42,CN,甘肃卫视,CN,545967,甘肃卫视,V13 successful source
+3.43,CN,青海卫视,CN,545972,青海卫视,V13 successful source
+3.44,CN,陕西卫视,CN,545978,陕西卫视,V13 successful source
+3.45,CN,河北卫视,CN,545984,河北卫视,V13 successful source
+3.46,CN,山西卫视,CN,545977,山西卫视,V13 successful source
+3.47,CN,山东卫视,CN,545961,山东卫视,V13 successful source
+3.48,CN,安徽卫视,CN,545966,安徽卫视,V13 successful source
+3.49,CN,河南卫视,CN,545985,河南卫视,V13 successful source
+3.50,CN,湖北卫视,CN,545987,湖北卫视,V13 successful source
+3.51,CN,江西卫视,CN,545976,江西卫视,V13 successful source
+3.52,CN,东南卫视,CN,545965,东南卫视,V13 successful source
+3.53,CN,深圳卫视,CN,545979,深圳卫视,V13 successful source
+3.54,CN,广西卫视,CN,545982,广西卫视,V13 successful source
+3.55,CN,云南卫视,CN,545974,云南卫视,V13 successful source
+4.1,CN,贵州卫视,CN,545983,贵州卫视,V13 successful source
+4.2,CN,四川卫视,CN,545980,四川卫视,V13 successful source
+4.3,CN,新疆卫视,CN,545991,新疆卫视,V13 successful source
+4.4,CN,兵团卫视,CN,545992,兵团卫视,V13 successful source
+4.5,CN,西藏卫视,CN,545990,西藏卫视,V13 successful source
+4.6,CN,海南卫视,CN,545969,海南卫视,V13 successful source
+4.7,CN,三沙卫视,CN,583690,三沙卫视,V13 successful source
+4.8,CN,BRTV卡酷少儿,CN,539885,卡酷少儿,V13 successful source
+4.9,CN,东方财经,FMML,东方财经,东方财经,V13 successful source
+4.19,CN,第一剧场,CN,583699,第一剧场,V13 successful source
+4.20,CN,风云剧场,CN,583700,风云剧场,V13 successful source
+4.21,CN,怀旧剧场,CN,583702,怀旧剧场,V13 successful source
+4.22,CN,风云足球,CN,583730,风云足球,V13 successful source
+4.23,CN,世界地理,CN,583701,世界地理,V13 successful source
+4.24,CN,高尔夫网球,CN,583705,高尔夫网球,V13 successful source
+4.25,CN,央视精品,CN,583706,央视精品,V13 successful source
+4.26,CN,央视台球,CN,583712,央视台球,V13 successful source
+4.27,CN,第一剧场,CN,583699,第一剧场,V13 successful source
+4.28,CN,风云剧场,CN,583700,风云剧场,V13 successful source
+4.29,CN,怀旧剧场,CN,583702,怀旧剧场,V13 successful source
+4.30,CN,风云足球,CN,583730,风云足球,V13 successful source
+4.31,CN,风云音乐,CN,583698,风云音乐,V13 successful source
+4.32,CN,世界地理,CN,583701,世界地理,V13 successful source
+4.33,CN,兵器科技,CN,583703,兵器科技,V13 successful source
+4.34,CN,高尔夫网球,CN,583705,高尔夫网球,V13 successful source
+4.35,CN,央视精品,CN,583706,央视精品,V13 successful source
+4.36,CN,女性时尚,CN,583704,女性时尚,V13 successful source
+4.37,CN,第一剧场,CN,583699,第一剧场,V13 successful source
+4.38,CN,女性时尚,CN,583704,女性时尚,V13 successful source
+4.40,CN,CHC家庭影院,CN,539900,CHC家庭影院,V13 successful source
+4.41,CN,CHC动作电影,CN,539759,CHC动作电影,V13 successful source
+7.15,HK,鳳凰衛視中文台,HK,410378,鳳凰衛視中文台,V13 successful source
+7.16,HK,鳳凰衛視資訊台,HK,410355,鳳凰衛視資訊台,V13 successful source
+7.18,HK,翡翠台,HK,368366,翡翠台,V13 successful source
+7.19,HK,無綫新聞台,HK,368359,無綫新聞台,V13 successful source
+7.20,HK,TVB Plus,HK,368361,TVB Plus,V13 successful source
+7.21,HK,娛樂新聞台,HK,368323,娛樂新聞台,V13 successful source
+7.25,HK,ViuTV,HK,565569,ViuTV,V13 successful source
+7.26,HK,ViuTVsix,HK,565551,ViuTVsix,V13 successful source
+7.27,HK,HOY 76,HOYPLUS,HOY 76,HOY 76,V13 successful source
+7.28,HK,HOY 78,HOYPLUS,HOY 78,HOY 78,V13 successful source
+7.29,CN,RTHK32,HK,368551,港台电视32,V13 successful source
+7.30,HK,Now新闻,HK,410344,Now新聞台,V13 successful source
+7.31,HK,Now财经,HK,410345,Now財經台,V13 successful source
+7.32,HK,Now 爆谷台,HK,410285,Now 爆谷台,V13 successful source
+7.33,HK,Now爆谷星影台,HK,410286,Now爆谷星影台,V13 successful source
+7.34,HK,Now爆谷星影台,HK,410286,Now爆谷星影台,V13 successful source
+7.35,HK,Now 爆谷台,HK,410285,Now 爆谷台,V13 successful source
+7.36,HK,Now华剧,HK,410276,Now華劇台,V13 successful source
+7.50,CN,澳門-Macau,HOYPLUS,澳門-Macau,澳門-Macau,V13 successful source
+7.52,CN,澳門體育,CN,582303,澳视体育,V13 successful source
+7.53,CN,澳門綜藝,CN,582305,澳视综艺,V13 successful source
+8.3,HK,鳳凰衛視中文台,HK,410378,鳳凰衛視中文台,V13 successful source
+8.4,HK,鳳凰衛視資訊台,HK,410355,鳳凰衛視資訊台,V13 successful source
+8.7,HK,翡翠台,HK,368366,翡翠台,V13 successful source
+8.9,HK,無綫新聞台,HK,368359,無綫新聞台,V13 successful source
+8.10,HK,TVB Plus,HK,368361,TVB Plus,V13 successful source
+8.11,CN,亞洲劇台,HK,368335,亞洲劇台,V13 successful source
+8.12,CN,娛樂新聞台,HK,368323,娛樂新聞台,V13 successful source
+8.13,CN,戲曲台,HK,368353,戲曲台,V13 successful source
+8.15,CN,美亞電影台,HK,368348,美亞電影台,V13 successful source
+8.16,CN,Thrill,HK,368339,Thrill,V13 successful source
+8.17,CN,天映經典頻道,HK,368371,天映經典頻道,V13 successful source
+8.18,CN,PopC,HK,368322,PopC,V13 successful source
+8.20,HK,myTV SUPER 18台,HK,368334,myTV SUPER 18台,V13 successful source
+8.32,TW,东森超视,TW,456533,東森超視,V13 successful source
+8.34,HK,TVB Plus,HK,368361,TVB Plus,V13 successful source
+8.35,HK,TVB Plus备用,HK,368361,TVB Plus,V13 successful source
+8.36,HK,TVB Plus 2,HK,368361,TVB Plus,V13 successful source
+8.41,HK,鳳凰衛視資訊台,HK,410355,鳳凰衛視資訊台,V13 successful source
+8.42,HK,鳳凰衛視中文台,HK,410378,鳳凰衛視中文台,V13 successful source
+8.44,HK,香港卫视,HOYPLUS,香港卫视,香港卫视,V13 successful source
+8.51,CN,广州综合,CN,544638,广州综合台,V13 successful source
+8.52,CN,广州新闻,CN,539887,广州新闻,V13 successful source
+8.53,CN,广州南国都市,HOYPLUS,广州南国都市4K,广州南国都市4K,V13 successful source
+8.54,HK,HOY 76,HOYPLUS,HOY 76,HOY 76,V13 successful source
+8.55,HK,HOY 77,HOYPLUS,HOY 77,HOY 77,V13 successful source
+9.1,HK,HOY 78,HOYPLUS,HOY 78,HOY 78,V13 successful source
+9.2,HK,港台电视31,HK,368550,港台电视31,V13 successful source
+9.3,HK,港台电视32,HK,368551,港台电视32,V13 successful source
+9.5,HK,翡翠台,HK,368366,翡翠台,V13 successful source
+9.6,HK,翡翠台,HK,368366,翡翠台,V13 successful source
+9.7,HK,明珠台,HK,368369,明珠台,V13 successful source
+9.8,HK,TVB Plus,HK,368361,TVB Plus,V13 successful source
+9.9,HK,TVB Plus,HK,368361,TVB Plus,V13 successful source
+9.10,HK,無綫新聞台,HK,368359,無綫新聞台,V13 successful source
+9.11,HK,無綫新聞台,HK,368359,無綫新聞台,V13 successful source
+9.12,HK,Now新聞台,HK,410344,Now新聞台,V13 successful source
+9.13,HK,Now新聞台,HK,410344,Now新聞台,V13 successful source
+9.14,HK,Now財經台,HK,410345,Now財經台,V13 successful source
+9.15,HK,Now財經台,HK,410345,Now財經台,V13 successful source
+9.16,HK,HOY 76,HOYPLUS,HOY 76,HOY 76,V13 successful source
+9.17,HK,HOY 77,HOYPLUS,HOY 77,HOY 77,V13 successful source
+9.18,HK,HOY 78,HOYPLUS,HOY 78,HOY 78,V13 successful source
+9.19,HK,ViuTV,HK,565569,ViuTV,V13 successful source
+9.20,HK,ViuTVsix,HK,565551,ViuTVsix,V13 successful source
+9.25,CN,娛樂新聞台,HK,368323,娛樂新聞台,V13 successful source
+9.26,CN,娛樂新聞台,HK,368323,娛樂新聞台,V13 successful source
+9.27,HK,黃金華劇台,HK,368351,黃金華劇台,V13 successful source
+9.28,HK,黃金翡翠台,HK,368358,黃金翡翠台,V13 successful source
+9.29,CN,千禧經典台,HK,368325,千禧經典台,V13 successful source
+9.30,CN,粵語片台,HK,368381,粵語片台,V13 successful source
+9.31,CN,戲曲台,HK,368353,戲曲台,V13 successful source
+9.32,HK,亞洲劇台,HK,368335,亞洲劇台,V13 successful source
+9.33,HK,華語劇台,HK,368344,華語劇台,V13 successful source
+9.34,HK,SUPER FREE,HK,368376,SUPER FREE,V13 successful source
+9.35,HK,SuperEYT,HK,430550,SUPER EYT,V13 successful source
+9.36,HK,Super劇場,HK,430555,SUPER劇場,V13 successful source
+9.37,HK,Super煲劇,HK,430551,SUPER煲劇,V13 successful source
+9.38,HK,Super奖门人,HK,430854,SUPER獎門人,V13 successful source
+9.39,HK,Super話當年,HK,431446,SUPER話當年 (免費),V13 successful source
+9.40,HK,Super識嘆,HK,430552,SUPER識嘆,V13 successful source
+9.41,HK,SUPER識食,HK,430554,SUPER識食,V13 successful source
+9.42,HK,SUPER金曲,HK,431161,SUPER金曲,V13 successful source
+9.43,HK,SUPER Music,HK,430553,SUPER Music,V13 successful source
+9.44,CN,PopC,HK,368322,PopC,V13 successful source
+9.45,CN,Thrill,HK,368339,Thrill,V13 successful source
+9.48,CN,天映經典頻道,HK,368371,天映經典頻道,V13 successful source
+9.49,CN,天映經典頻道,HK,368371,天映經典頻道,V13 successful source
+9.51,CN,美亞電影台,HK,368348,美亞電影台,V13 successful source
+9.53,CN,Love Nature HD,HK,368355,Love Nature HD,V13 successful source
+10.2,CN,Nick Jr. 兒童頻道,TW,370160,Nick Jr. 兒童頻道,V13 successful source
+10.3,CN,RTHK31,HK,368550,港台电视31,V13 successful source
+10.4,CN,RTHK32,HK,368551,港台电视32,V13 successful source
+10.5,HK,鳳凰衛視中文台,HK,410378,鳳凰衛視中文台,V13 successful source
+10.6,HK,鳳凰衛視資訊台,HK,410355,鳳凰衛視資訊台,V13 successful source
+10.8,HK,翡翠台,HK,368366,翡翠台,V13 successful source
+10.9,HK,翡翠台,HK,368366,翡翠台,V13 successful source
+10.10,HK,明珠台,HK,368369,明珠台,V13 successful source
+10.11,HK,明珠台,HK,368369,明珠台,V13 successful source
+10.12,HK,TVB Plus,HK,368361,TVB Plus,V13 successful source
+10.13,HK,TVB Plus,HK,368361,TVB Plus,V13 successful source
+10.14,HK,無綫新聞台,HK,368359,無綫新聞台,V13 successful source
+10.15,HK,無綫新聞台,HK,368359,無綫新聞台,V13 successful source
+10.16,HK,Now直播台,HK,410343,Now直播台,V13 successful source
+10.17,HK,Now直播台,HK,410343,Now直播台,V13 successful source
+10.18,HK,Now新聞台,HK,410344,Now新聞台,V13 successful source
+10.19,HK,Now新聞台,HK,410344,Now新聞台,V13 successful source
+10.20,HK,Now財經台,HK,410345,Now財經台,V13 successful source
+10.21,HK,Now財經台,HK,410345,Now財經台,V13 successful source
+10.22,HK,HOY 76,HOYPLUS,HOY 76,HOY 76,V13 successful source
+10.23,HK,HOY 76,HOYPLUS,HOY 76,HOY 76,V13 successful source
+10.24,HK,HOY 77,HOYPLUS,HOY 77,HOY 77,V13 successful source
+10.25,HK,HOY 77,HOYPLUS,HOY 77,HOY 77,V13 successful source
+10.26,HK,HOY 78,HOYPLUS,HOY 78,HOY 78,V13 successful source
+10.27,HK,HOY 78,HOYPLUS,HOY 78,HOY 78,V13 successful source
+10.28,HK,ViuTV,HK,565569,ViuTV,V13 successful source
+10.29,HK,ViuTV,HK,565569,ViuTV,V13 successful source
+10.30,HK,ViuTVsix,HK,565551,ViuTVsix,V13 successful source
+10.31,HK,ViuTVsix,HK,565551,ViuTVsix,V13 successful source
+10.36,CN,娛樂新聞台,HK,368323,娛樂新聞台,V13 successful source
+10.37,CN,娛樂新聞台,HK,368323,娛樂新聞台,V13 successful source
+10.38,HK,黃金華劇台,HK,368351,黃金華劇台,V13 successful source
+10.39,HK,黃金華劇台,HK,368351,黃金華劇台,V13 successful source
+10.40,HK,黃金翡翠台,HK,368358,黃金翡翠台,V13 successful source
+10.41,HK,黃金翡翠台,HK,368358,黃金翡翠台,V13 successful source
+10.42,CN,千禧經典台,HK,368325,千禧經典台,V13 successful source
+10.43,CN,千禧經典台,HK,368325,千禧經典台,V13 successful source
+10.44,CN,粵語片台,HK,368381,粵語片台,V13 successful source
+10.45,CN,粵語片台,HK,368381,粵語片台,V13 successful source
+10.46,CN,戲曲台,HK,368353,戲曲台,V13 successful source
+10.47,CN,戲曲台,HK,368353,戲曲台,V13 successful source
+10.48,HK,亞洲劇台,HK,368335,亞洲劇台,V13 successful source
+10.49,HK,亞洲劇台,HK,368335,亞洲劇台,V13 successful source
+10.50,HK,華語劇台,HK,368344,華語劇台,V13 successful source
+10.51,HK,華語劇台,HK,368344,華語劇台,V13 successful source
+10.52,HK,SUPER FREE,HK,368376,SUPER FREE,V13 successful source
+10.53,HK,SUPER FREE,HK,368376,SUPER FREE,V13 successful source
+10.54,HK,SuperEYT,HK,430550,SUPER EYT,V13 successful source
+10.55,HK,Super劇場,HK,430555,SUPER劇場,V13 successful source
+11.1,HK,Super煲劇,HK,430551,SUPER煲劇,V13 successful source
+11.2,HK,Super奖门人,HK,430854,SUPER獎門人,V13 successful source
+11.3,HK,Super話當年,HK,431446,SUPER話當年 (免費),V13 successful source
+11.4,HK,Super識嘆,HK,430552,SUPER識嘆,V13 successful source
+11.5,HK,SUPER識食,HK,430554,SUPER識食,V13 successful source
+11.6,HK,SUPER金曲,HK,431161,SUPER金曲,V13 successful source
+11.7,HK,SUPER Music,HK,430553,SUPER Music,V13 successful source
+11.8,CN,天映經典頻道,HK,368371,天映經典頻道,V13 successful source
+11.9,CN,天映經典頻道,HK,368371,天映經典頻道,V13 successful source
+11.12,CN,美亞電影台,HK,368348,美亞電影台,V13 successful source
+11.13,CN,美亞電影台,HK,368348,美亞電影台,V13 successful source
+11.14,HK,Now爆谷台,HK,410285,Now 爆谷台,V13 successful source
+11.15,HK,Now星影台,HK,410286,Now爆谷星影台,V13 successful source
+11.23,CN,PopC,HK,368322,PopC,V13 successful source
+11.24,CN,PopC,HK,368322,PopC,V13 successful source
+11.25,CN,Thrill,HK,368339,Thrill,V13 successful source
+11.26,CN,Thrill,HK,368339,Thrill,V13 successful source
+11.27,CN,RTHK31,HK,368550,港台电视31,V13 successful source
+11.28,CN,RTHK31,HK,368550,港台电视31,V13 successful source
+11.29,CN,RTHK32,HK,368551,港台电视32,V13 successful source
+11.30,CN,RTHK32,HK,368551,港台电视32,V13 successful source
+11.31,CN,RTHK33,HK,574571,港台电视33,V13 successful source
+11.32,CN,RTHK34,HK,368553,港台电视34,V13 successful source
+11.33,CN,五星体育,LAOBAI,wuxingtiyu,FiveStarSports | 五星体育,V13 successful source
+11.39,CN,咪咕综合体育,CN,539799,咪咕综合体育,V13 successful source
+20.55,HK,NowSports1,HK,410396,Now Sports 1,V13 successful source
+21.1,HK,NowSports2,HK,410397,Now Sports 2,V13 successful source
+21.2,HK,NowSports3,HK,410398,Now Sports 3,V13 successful source
+21.3,HK,NowSports4,HK,410399,Now Sports 4,V13 successful source
+21.4,HK,NowSports5,HK,410400,Now Sports 5,V13 successful source
+21.5,HK,NowSports6,HK,410401,Now Sports 6,V13 successful source
+21.6,HK,NowSports7,HK,410402,Now Sports 7,V13 successful source
+21.7,CN,TNTSports2,GB,400480,TNT Sports 2 HD,V13 successful source
+21.8,CN,TNTSports3,GB,400479,TNT Sports 3 HD,V13 successful source
+21.9,CN,TNTSports4,GB,400478,TNT Sports 4 HD,V13 successful source
+21.10,CN,beINSports1,HK,410403,beIN SPORTS 1,V13 successful source
+21.11,CN,beINSports2,HK,410404,beIN SPORTS 2,V13 successful source
+21.12,CN,beINSports3,HK,410408,beIN SPORTS 3,V13 successful source
+21.14,CN,TSN1,CA,470446,TSN 1,V13 successful source
+21.15,CN,TSN2,CA,470550,TSN 2,V13 successful source
+21.16,CN,TSN3,CA,470888,TSN 3,V13 successful source
+21.17,CN,TSN4,CA,470730,TSN 4,V13 successful source
+21.18,CN,TSN5,CA,470390,TSN 5,V13 successful source
+21.21,CN,ESPNU,US,465108,ESPNU HD,V13 successful source
+21.24,CN,NBA TV Philippines,PH,582683,NBA TV Philippines,V13 successful source
+21.25,CN,Sky_Mix,GB,12563,SkySp Mix HD,V13 successful source
+21.26,CN,Sky_Cricket,GB,12434,SkySpCricket HD,V13 successful source
+21.27,CN,Sky_MainEvent,GB,12306,SkySpMainEvHD,V13 successful source
+21.28,CN,SKY_PREMIER_LEAGUE,GB,12453,SkySp PL HD,V13 successful source
+21.29,CN,Sky_Racing,GB,12200,SkySp Racing HD,V13 successful source
+21.31,CN,Sky_sports+,GB,381881,SkySp+HD,V13 successful source
+21.32,CN,Sky_Tennis,GB,212145,SkySp Tennis HD,V13 successful source
+21.33,CN,Sky_Golf,GB,12022,SkySp Golf HD,V13 successful source
+21.34,CN,JSports1,JP,10761,J SPORTS 1 HD,V13 successful source
+21.35,CN,JSports2,JP,10768,J SPORTS 2 HD,V13 successful source
+21.36,CN,JSports3,JP,10822,J SPORTS 3 HD,V13 successful source
+21.37,CN,JSports4,JP,10829,J SPORTS 4 HD,V13 successful source
+21.40,CN,NBATV,HK,410407,NBA TV,V13 successful source
+21.43,CN,博斯運動一台,TW,456818,博斯運動一台,V13 successful source
+21.44,CN,博斯網球台,TW,456813,博斯網球台,V13 successful source
+21.45,CN,五星体育,LAOBAI,wuxingtiyu,FiveStarSports | 五星体育,V13 successful source
+21.46,CN,智林體育,TW,457258,智林體育HD,V13 successful source
+21.51,CN,劲爆体育,CN,539746,劲爆体育,V13 successful source
+21.52,CN,博斯無限,TW,456814,博斯無限台,V13 successful source
+21.53,HK,NowSports1,HK,410396,Now Sports 1,V13 successful source
+21.54,HK,NowSports2,HK,410397,Now Sports 2,V13 successful source
+21.55,HK,NowSports3,HK,410398,Now Sports 3,V13 successful source
+22.1,HK,NowSports4,HK,410399,Now Sports 4,V13 successful source
+22.2,HK,NowSports6,HK,410401,Now Sports 6,V13 successful source
+22.3,HK,NowSports7,HK,410402,Now Sports 7,V13 successful source
+22.4,CN,Hub Sports1,SG,492834,Hub Sports 1 HD,V13 successful source
+22.5,CN,Hub Sports2,SG,492827,Hub Sports 2 HD,V13 successful source
+22.6,CN,Hub Sports3,SG,492836,Hub Sports 3 HD,V13 successful source
+22.7,CN,beIN Sports1,HK,410403,beIN SPORTS 1,V13 successful source
+22.8,CN,beIN Sports2,HK,410404,beIN SPORTS 2,V13 successful source
+22.9,CN,beIN Sports3,HK,410408,beIN SPORTS 3,V13 successful source
+22.10,CN,Hub Premier1,SG,492903,Hub Premier 1,V13 successful source
+22.11,CN,Hub Premier2,SG,492888,Hub Premier 2,V13 successful source
+22.12,CN,Hub Premier3,SG,492885,Hub Premier 3,V13 successful source
+22.16,HK,NowSports1,HK,410396,Now Sports 1,V13 successful source
+22.17,HK,NowSports2,HK,410397,Now Sports 2,V13 successful source
+22.18,HK,NowSports3,HK,410398,Now Sports 3,V13 successful source
+22.19,HK,NowSports4,HK,410399,Now Sports 4,V13 successful source
+22.20,HK,NowSports5,HK,410400,Now Sports 5,V13 successful source
+22.21,HK,NowSports6,HK,410401,Now Sports 6,V13 successful source
+22.22,HK,NowSports7,HK,410402,Now Sports 7,V13 successful source
+22.25,HK,Now英超1,HK,410388,Now Sports 英超1台,V13 successful source
+22.26,HK,Now英超2,HK,410389,Now Sports 英超2台,V13 successful source
+22.27,HK,Now英超3,HK,410390,Now Sports 英超3台,V13 successful source
+22.28,HK,Now英超4,HK,410391,Now Sports 英超4台,V13 successful source
+22.29,HK,Now英超5,HK,410392,Now Sports 英超5台,V13 successful source
+22.30,HK,Now英超6,HK,415544,Now Sports 英超6台,V13 successful source
+22.31,HK,Now英超7,HK,415545,Now Sports 英超7台,V13 successful source
+22.32,HK,Now英超8,HK,567240,Now Sports 英超8台,V13 successful source
+22.35,HK,Now爆谷,HK,410285,Now 爆谷台,V13 successful source
+22.36,HK,Now星影,HK,410286,Now爆谷星影台,V13 successful source
+22.37,HK,Now华剧,HK,410276,Now華劇台,V13 successful source
+22.38,HK,NowGolf2,HK,410420,Now Golf 2,V13 successful source
+22.39,HK,NowGolf3,HK,410421,Now Golf 3,V13 successful source
+22.40,HK,Now668賽馬,HK,410414,Now668,V13 successful source
+22.41,HK,ViuTV,HK,565569,ViuTV,V13 successful source
+22.44,HK,Now直播,HK,410343,Now直播台,V13 successful source
+22.45,HK,Now新聞,HK,410344,Now新聞台,V13 successful source
+22.46,HK,Now財經,HK,410345,Now財經台,V13 successful source
+22.47,CN,曼聯電視,HK,410405,曼聯電視頻道,V13 successful source
+22.50,HK,Now ch647,HK,421332,Now Sports 647,V13 successful source
+22.51,CN,Premier Sports,HK,410418,Premier Sports,V13 successful source
+22.52,CN,beIN SPORTS 1,HK,410403,beIN SPORTS 1,V13 successful source
+22.53,CN,beIN SPORTS 2,HK,410404,beIN SPORTS 2,V13 successful source
+22.54,CN,beIN SPORTS 3,HK,410408,beIN SPORTS 3,V13 successful source
+23.1,CN,HBO Hits,HK,410279,HBO Hits,V13 successful source
+23.2,CN,HBO Family,HK,410280,HBO Family,V13 successful source
+23.3,CN,HBO Signature,HK,410282,HBO Signature,V13 successful source
+23.5,HK,鳳凰中文,CN,583714,凤凰中文,V13 successful source
+23.6,HK,鳳凰資訊,CN,583715,凤凰资讯,V13 successful source
+23.8,HK,NowSports1,HK,410396,Now Sports 1,V13 successful source
+23.9,HK,NowSports1,HK,410396,Now Sports 1,V13 successful source
+23.10,HK,NowSports2,HK,410397,Now Sports 2,V13 successful source
+23.11,HK,NowSports2,HK,410397,Now Sports 2,V13 successful source
+23.12,HK,NowSports3,HK,410398,Now Sports 3,V13 successful source
+23.13,HK,NowSports4,HK,410399,Now Sports 4,V13 successful source
+23.14,HK,NowSports5,HK,410400,Now Sports 5,V13 successful source
+23.15,HK,NowSports6,HK,410401,Now Sports 6,V13 successful source
+23.16,HK,NowSports7,HK,410402,Now Sports 7,V13 successful source
+23.19,HK,NowSports英超1台,HK,410388,Now Sports 英超1台,V13 successful source
+23.20,HK,NowSports英超1台,HK,410388,Now Sports 英超1台,V13 successful source
+23.21,HK,NowSports英超2台,HK,410389,Now Sports 英超2台,V13 successful source
+23.22,HK,NowSports英超2台,HK,410389,Now Sports 英超2台,V13 successful source
+23.23,HK,NowSports英超3台,HK,410390,Now Sports 英超3台,V13 successful source
+23.24,HK,NowSports英超4台,HK,410391,Now Sports 英超4台,V13 successful source
+23.25,HK,NowSports英超5台,HK,410392,Now Sports 英超5台,V13 successful source
+23.26,HK,NowSports英超6台,HK,415544,Now Sports 英超6台,V13 successful source
+23.27,CN,BeINSports 1,HK,410403,beIN SPORTS 1,V13 successful source
+23.28,CN,BeINSports 1,HK,410403,beIN SPORTS 1,V13 successful source
+23.29,CN,BeINSports 2,HK,410404,beIN SPORTS 2,V13 successful source
+23.30,CN,BeINSports 2,HK,410404,beIN SPORTS 2,V13 successful source
+23.31,CN,BeINSports 3,HK,410408,beIN SPORTS 3,V13 successful source
+23.32,CN,BeINSports 3,HK,410408,beIN SPORTS 3,V13 successful source
+23.33,HK,Now Golf 2,HK,410420,Now Golf 2,V13 successful source
+23.34,HK,Now Golf 3,HK,410421,Now Golf 3,V13 successful source
+23.35,CN,MUTV,HK,410405,曼聯電視頻道,V13 successful source
+23.36,CN,MUTV,HK,410405,曼聯電視頻道,V13 successful source
+23.38,HK,Now668跑马台,HK,410414,Now668,V13 successful source
+23.43,HK,mySUPER直播足球2台,HK,397763,myTV SUPER直播足球2台,V13 successful source
+23.44,HK,mySUPER直播足球3台,HK,368345,myTV SUPER直播足球3台,V13 successful source
+23.45,HK,mySUPER直播足球4台,HK,368328,myTV SUPER直播足球4台,V13 successful source
+23.46,HK,mySUPER直播足球5台,HK,368379,myTV SUPER直播足球5台,V13 successful source
+23.47,CN,DAZN1,TW,456576,DAZN 1,V13 successful source
+23.48,CN,DAZN1,TW,456576,DAZN 1,V13 successful source
+23.49,CN,DAZN2,TW,456577,DAZN 2,V13 successful source
+23.50,CN,DAZN2,TW,456577,DAZN 2,V13 successful source
+23.51,CN,广东体育,112114,广东体育,广东体育,V13 successful source
+23.52,CN,广东体育,112114,广东体育,广东体育,V13 successful source
+23.53,TW,纬来体育,TW,456575,緯來體育台,V13 successful source
+23.54,TW,纬来体育,TW,456575,緯來體育台,V13 successful source
+23.55,CN,博斯運動一台,TW,456818,博斯運動一台,V13 successful source
+24.1,CN,博斯運動一台,TW,456818,博斯運動一台,V13 successful source
+24.2,CN,博斯運動二台,TW,456812,博斯運動二台,V13 successful source
+24.3,CN,博斯運動二台,TW,456812,博斯運動二台,V13 successful source
+24.4,CN,博斯高球台,TW,544778,博斯高球台,V13 successful source
+24.5,CN,博斯高球台,TW,544778,博斯高球台,V13 successful source
+24.6,CN,博斯高球二台,TW,457248,博斯高球二台,V13 successful source
+24.7,CN,博斯高球二台,TW,457248,博斯高球二台,V13 successful source
+24.8,CN,博斯網球台,TW,456813,博斯網球台,V13 successful source
+24.9,CN,博斯網球台,TW,456813,博斯網球台,V13 successful source
+24.10,CN,博斯魅力,TW,457250,博斯魅力HD,V13 successful source
+24.11,CN,博斯无限,TW,456814,博斯無限台,V13 successful source
+24.12,CN,博斯无限2,TW,456819,博斯無限二台,V13 successful source
+24.13,CN,博斯无限2,TW,456819,博斯無限二台,V13 successful source
+24.14,CN,爱尔达体育1,TW,457243,愛爾達體育1台,V13 successful source
+24.15,CN,爱尔达体育1,TW,457243,愛爾達體育1台,V13 successful source
+24.16,CN,爱尔达体育2,TW,457244,愛爾達體育2台,V13 successful source
+24.17,CN,爱尔达体育2,TW,457244,愛爾達體育2台,V13 successful source
+24.18,CN,爱尔达体育3,TW,457245,愛爾達體育3台,V13 successful source
+24.19,CN,爱尔达体育3,TW,457245,愛爾達體育3台,V13 successful source
+24.20,CN,爱尔达体育4,TW,457246,愛爾達體育4台,V13 successful source
+24.21,CN,爱尔达体育4,TW,457246,愛爾達體育4台,V13 successful source
+24.30,CN,Skysports Golf,GB,12022,SkySp Golf HD,V13 successful source
+24.31,CN,Skysports action,GB,494413,Sky Action,V13 successful source
+24.32,CN,Skysports Tennis,GB,212145,SkySp Tennis HD,V13 successful source
+24.33,CN,Skysports F1,GB,12190,SkySp F1 HD,V13 successful source
+24.34,CN,Skysports Football,GB,450289,Sky Sports Football HD,V13 successful source
+24.35,CN,Skysports MainEvent,GB,12306,SkySpMainEvHD,V13 successful source
+24.36,CN,Skysports MainEvent,GB,12306,SkySpMainEvHD,V13 successful source
+24.37,CN,Skysports Cricket,GB,12434,SkySpCricket HD,V13 successful source
+24.38,CN,Skysports premiereleague,GB,12453,SkySp PL HD,V13 successful source
+24.39,CN,Skysports Racing,GB,12200,SkySp Racing HD,V13 successful source
+24.40,CN,Skysports Mix,GB,12563,SkySp Mix HD,V13 successful source
+24.41,CN,SkySportsNews,GB,12069,Sky News,V13 successful source
+24.44,CN,Sony Sports1,IN,577036,SONY SPORTS TEN 1,V13 successful source
+24.45,CN,Sony Sports2,IN,577012,SONY SPORTS TEN 2,V13 successful source
+24.46,CN,Sony Sports3,IN,577135,SONY SPORTS TEN 3,V13 successful source
+24.47,CN,TNT Sports1,GB,400477,TNT Sports 1 HD,V13 successful source
+24.48,CN,TNT Sports2,GB,400480,TNT Sports 2 HD,V13 successful source
+24.49,CN,TNT Sports3,GB,400479,TNT Sports 3 HD,V13 successful source
+24.50,CN,TNT Sports4,GB,400478,TNT Sports 4 HD,V13 successful source
+24.51,CN,TSN1,CA,470446,TSN 1,V13 successful source
+24.52,CN,TSN2,CA,470550,TSN 2,V13 successful source
+24.53,CN,TSN3,CA,470888,TSN 3,V13 successful source
+24.54,CN,TSN4,CA,470730,TSN 4,V13 successful source
+25.2,CN,ESPNU,US,465108,ESPNU HD,V13 successful source
+25.3,CN,浙江少儿,112114,浙江少儿,浙江少儿,V13 successful source
+25.4,CN,优漫卡通,CN,539886,江苏优漫卡通,V13 successful source
+25.5,CN,嘉佳卡通,LAOBAI,jiajiakatong,JiajiaCartoon | 嘉佳卡通,V13 successful source
+25.6,CN,CCTV-14 少儿,CN,545946,CCTV-14 少儿,V13 successful source
+25.7,CN,金鹰卡通,CN,583687,金鹰卡通,V13 successful source
+25.8,CN,BRTV卡酷少儿,CN,539885,卡酷少儿,V13 successful source
+27.24,CN,广东卫视,CN,545964,广东卫视,V13 successful source
+27.25,CN,深圳卫视,CN,545979,深圳卫视,V13 successful source
+27.26,CN,广东体育,112114,广东体育,广东体育,V13 successful source
+27.27,CN,广东珠江,112114,广东珠江,广东珠江,V13 successful source
+27.28,CN,广东少儿,112114,广东少儿,广东少儿,V13 successful source
+27.29,CN,广东影视,HOYPLUS,广东影视,广东影视,V15 verified longer schedule
+27.32,CN,广东新闻,HOYPLUS,广东新闻,广东新闻,V13 successful source
+27.33,CN,广东民生,HOYPLUS,广东民生,广东民生,V13 successful source
+27.34,CN,嘉佳卡通,LAOBAI,jiajiakatong,JiajiaCartoon | 嘉佳卡通,V13 successful source
+27.35,CN,嶺南戲曲,HOYPLUS,岭南戏曲,岭南戏曲,V13 successful source
+27.36,CN,江门综合,HOYPLUS,江门综合,江门综合,V15 verified longer schedule
+27.37,CN,广州新闻,CN,539887,广州新闻,V13 successful source
+27.38,CN,深圳都市,CN,539820,深圳都市,V13 successful source
+27.39,CN,深圳电视剧,HOYPLUS,深圳电视剧,深圳电视剧,V13 successful source
+27.40,CN,广州综合,CN,544638,广州综合台,V13 successful source
+27.41,CN,广州新闻,CN,539887,广州新闻,V13 successful source
+27.42,CN,广州南国都市,HOYPLUS,广州南国都市4K,广州南国都市4K,V13 successful source
+27.43,CN,大湾区卫视,CN,544268,大湾区卫视,V13 successful source
+27.45,CN,广东卫视,CN,545964,广东卫视,V13 successful source
+27.46,CN,广东珠江备用,112114,广东珠江,广东珠江,V13 successful source
+27.47,CN,广东新闻,HOYPLUS,广东新闻,广东新闻,V13 successful source
+27.48,CN,广东民生,HOYPLUS,广东民生,广东民生,V13 successful source
+27.49,CN,广东体育备,112114,广东体育,广东体育,V13 successful source
+27.50,CN,广东影视备,CN,539661,广东影视,V13 successful source
+27.51,CN,广东少儿,112114,广东少儿,广东少儿,V13 successful source
+27.52,CN,嘉佳卡通,LAOBAI,jiajiakatong,JiajiaCartoon | 嘉佳卡通,V13 successful source
+27.53,CN,南方购物,HOYPLUS,南方购物,南方购物,V13 successful source
+27.54,CN,岭南戏曲,HOYPLUS,岭南戏曲,岭南戏曲,V13 successful source
+27.55,CN,广东移动,112114,广东移动,广东移动,V13 successful source
+28.6,CN,汕头综合,CN,544388,汕头综合,V13 successful source
+28.7,CN,汕头经济生活,CN,544379,汕头经济生活,V13 successful source
+28.8,CN,广州综合,CN,544638,广州综合台,V13 successful source
+28.9,CN,广州综合,CN,544638,广州综合台,V13 successful source
+28.10,CN,广州南国都市,HOYPLUS,广州南国都市4K,广州南国都市4K,V13 successful source
+28.11,CN,嘉佳卡通,LAOBAI,jiajiakatong,JiajiaCartoon | 嘉佳卡通,V13 successful source
+28.12,CN,广州综合,CN,544638,广州综合台,V13 successful source
+28.13,CN,广州综合,CN,544638,广州综合台,V13 successful source
+28.14,CN,广州新闻,CN,539887,广州新闻,V13 successful source
+28.17,CN,广州综合,CN,544638,广州综合台,V13 successful source
+28.18,CN,广州新闻,CN,539887,广州新闻,V13 successful source
+28.20,CN,深圳卫视,CN,545979,深圳卫视,V13 successful source
+28.21,CN,东莞新闻综合,CN,544312,东莞新闻,V13 successful source
+28.24,CN,清远综合,CN,544413,清远新闻综合,V13 successful source
+28.27,CN,云浮综合,HOYPLUS,云浮综合,云浮综合,V13 successful source
+28.33,CN,广东珠江,112114,广东珠江,广东珠江,V13 successful source
+28.34,CN,北京卫视,CN,545957,北京卫视,V13 successful source
+28.36,CN,北京文艺,CN,539736,北京文艺,V13 successful source
+28.37,CN,北京纪实科教,CN,544384,纪实科教,V13 successful source
+28.38,CN,北京影视,CN,539645,北京影视,V13 successful source
+28.39,CN,北京财经,CN,539872,北京财经,V13 successful source
+28.40,CN,北京体育休闲,CN,545958,BRTV体育休闲,V13 successful source
+28.41,CN,北京生活,SD_SUM,北京生活,北京生活 | 北京生活频道,V15 verified longer schedule
+28.42,CN,北京新闻,CN,539647,北京新闻,V13 successful source
+28.43,CN,北京卡酷少儿,CN,539885,卡酷少儿,V13 successful source
+28.44,CN,上海新闻综合,112114,上海新闻综合,上海新闻综合,V13 successful source
+28.45,CN,上视东方影视,CN,539689,上视东方影视,V13 successful source
+28.46,CN,上海第一财经,CN,539858,第一财经,V13 successful source
+28.47,CN,上视东方影视,CN,539689,上视东方影视,V13 successful source
+28.48,CN,上海第一财经,CN,539858,第一财经,V13 successful source
+28.52,CN,浙江卫视,CN,545962,浙江卫视,V13 successful source
+28.53,CN,浙江钱江,112114,浙江钱江都市,浙江钱江都市,V13 successful source
+28.54,CN,浙江经济生活,CN,544270,浙江经济生活,V13 successful source
+28.55,CN,浙江教科影视,112114,浙江教科影视,浙江教科影视,V13 successful source
+29.1,CN,浙江民生休闲,112114,浙江民生休闲,浙江民生休闲,V13 successful source
+29.2,CN,浙江新闻,HOYPLUS,浙江新闻,浙江新闻,V13 successful source
+29.3,CN,浙江少儿,112114,浙江少儿,浙江少儿,V13 successful source
+29.4,CN,浙江国际,112114,浙江国际,浙江国际,V13 successful source
+29.5,CN,浙江好易购,HOYPLUS,浙江好易购,浙江好易购,V13 successful source
+29.6,CN,浙江之江纪录,HOYPLUS,浙江之江纪录,浙江之江纪录,V13 successful source
+29.7,CN,浙江卫视,CN,545962,浙江卫视,V13 successful source
+30.7,CN,浙江新闻,HOYPLUS,浙江新闻,浙江新闻,V13 successful source
+30.8,CN,浙江都市,HOYPLUS,浙江钱江都市,浙江钱江都市,V13 successful source
+30.9,CN,浙江教科,112114,浙江教科影视,浙江教科影视,V13 successful source
+30.10,CN,浙江民生,112114,浙江民生休闲,浙江民生休闲,V13 successful source
+30.11,CN,浙江经济,CN,544270,浙江经济生活,V13 successful source
+30.12,CN,浙江少儿,112114,浙江少儿,浙江少儿,V13 successful source
+30.45,CN,数码时代,112114,浙江数码时代,浙江数码时代,V13 successful source
+30.46,CN,数码时代,112114,浙江数码时代,浙江数码时代,V13 successful source
+31.21,CN,金华新闻综合,CN,544634,金华新闻,V13 successful source
+31.28,CN,苏州综合,CN,539662,苏州新闻综合,V13 successful source
+31.29,CN,苏州经济,CN,539667,苏州社会经济,V13 successful source
+31.41,CN,CCTV-1 综合,CN,545932,CCTV-1 综合,V13 successful source
+31.42,CN,CCTV-1 综合,CN,545932,CCTV-1 综合,V13 successful source
+31.43,CN,CCTV-1 综合,CN,545932,CCTV-1 综合,V13 successful source
+31.44,CN,CCTV-2 财经,CN,545933,CCTV-2 财经,V13 successful source
+31.45,CN,CCTV-2 财经,CN,545933,CCTV-2 财经,V13 successful source
+31.46,CN,CCTV-2 财经,CN,545933,CCTV-2 财经,V13 successful source
+31.47,CN,CCTV-3 综艺,CN,545934,CCTV-3 综艺,V13 successful source
+31.48,CN,CCTV-3 综艺,CN,545934,CCTV-3 综艺,V13 successful source
+31.49,CN,CCTV-3 综艺,CN,545934,CCTV-3 综艺,V13 successful source
+31.50,CN,CCTV-4 (亚洲),CN,545935,CCTV-4 (亚洲),V13 successful source
+31.51,CN,CCTV-4 (亚洲),CN,545935,CCTV-4 (亚洲),V13 successful source
+31.52,CN,CCTV-4 (亚洲),CN,545935,CCTV-4 (亚洲),V13 successful source
+31.53,CN,CCTV-5 体育,CN,545936,CCTV-5 体育,V13 successful source
+31.54,CN,CCTV-5 体育,CN,545936,CCTV-5 体育,V13 successful source
+31.55,CN,CCTV-5 体育,CN,545936,CCTV-5 体育,V13 successful source
+32.1,CN,CCTV-5+ 体育赛事,CN,545937,CCTV-5+ 体育赛事,V13 successful source
+32.2,CN,CCTV-5+ 体育赛事,CN,545937,CCTV-5+ 体育赛事,V13 successful source
+32.3,CN,CCTV-5+ 体育赛事,CN,545937,CCTV-5+ 体育赛事,V13 successful source
+32.4,CN,CCTV-6 电影,CN,545938,CCTV-6 电影,V13 successful source
+32.5,CN,CCTV-6 电影,CN,545938,CCTV-6 电影,V13 successful source
+32.6,CN,CCTV-6 电影,CN,545938,CCTV-6 电影,V13 successful source
+32.7,CN,CCTV-7 国防军事,CN,545939,CCTV-7 国防军事,V13 successful source
+32.8,CN,CCTV-7 国防军事,CN,545939,CCTV-7 国防军事,V13 successful source
+32.9,CN,CCTV-7 国防军事,CN,545939,CCTV-7 国防军事,V13 successful source
+32.10,CN,CCTV-8 电视剧,CN,545940,CCTV-8 电视剧,V13 successful source
+32.11,CN,CCTV-8 电视剧,CN,545940,CCTV-8 电视剧,V13 successful source
+32.12,CN,CCTV-8 电视剧,CN,545940,CCTV-8 电视剧,V13 successful source
+32.13,CN,CCTV-9 纪录,CN,545941,CCTV-9 纪录,V13 successful source
+32.14,CN,CCTV-9 纪录,CN,545941,CCTV-9 纪录,V13 successful source
+32.15,CN,CCTV-9 纪录,CN,545941,CCTV-9 纪录,V13 successful source
+32.16,CN,CCTV-10 科教,CN,545942,CCTV-10 科教,V13 successful source
+32.17,CN,CCTV-10 科教,CN,545942,CCTV-10 科教,V13 successful source
+32.18,CN,CCTV-10 科教,CN,545942,CCTV-10 科教,V13 successful source
+32.19,CN,CCTV-11 戏曲,CN,545943,CCTV-11 戏曲,V13 successful source
+32.20,CN,CCTV-11 戏曲,CN,545943,CCTV-11 戏曲,V13 successful source
+32.21,CN,CCTV-11 戏曲,CN,545943,CCTV-11 戏曲,V13 successful source
+32.22,CN,CCTV-12 社会与法,CN,545944,CCTV-12 社会与法,V13 successful source
+32.23,CN,CCTV-12 社会与法,CN,545944,CCTV-12 社会与法,V13 successful source
+32.24,CN,CCTV-12 社会与法,CN,545944,CCTV-12 社会与法,V13 successful source
+32.25,CN,CCTV-13 新闻,CN,545945,CCTV-13 新闻,V13 successful source
+32.26,CN,CCTV-13 新闻,CN,545945,CCTV-13 新闻,V13 successful source
+32.27,CN,CCTV-13 新闻,CN,545945,CCTV-13 新闻,V13 successful source
+32.28,CN,CCTV-14 少儿,CN,545946,CCTV-14 少儿,V13 successful source
+32.29,CN,CCTV-14 少儿,CN,545946,CCTV-14 少儿,V13 successful source
+32.30,CN,CCTV-14 少儿,CN,545946,CCTV-14 少儿,V13 successful source
+32.31,CN,CCTV-15 音乐,CN,545947,CCTV-15 音乐,V13 successful source
+32.32,CN,CCTV-15 音乐,CN,545947,CCTV-15 音乐,V13 successful source
+32.33,CN,CCTV-15 音乐,CN,545947,CCTV-15 音乐,V13 successful source
+32.34,CN,CCTV-16 奥林匹克,CN,545948,CCTV-16奥林匹克,V13 successful source
+32.35,CN,CCTV-16 奥林匹克,CN,545948,CCTV-16奥林匹克,V13 successful source
+32.36,CN,CCTV-16 奥林匹克,CN,545948,CCTV-16奥林匹克,V13 successful source
+32.37,CN,CCTV-17 农业农村,CN,545949,CCTV-17农业农村,V13 successful source
+32.38,CN,CCTV-17 农业农村,CN,545949,CCTV-17农业农村,V13 successful source
+32.39,CN,CCTV-17 农业农村,CN,545949,CCTV-17农业农村,V13 successful source
+32.40,CN,湖南卫视,CN,545960,湖南卫视,V13 successful source
+32.41,CN,湖南卫视,CN,545960,湖南卫视,V13 successful source
+32.42,CN,湖南卫视,CN,545960,湖南卫视,V13 successful source
+32.43,CN,浙江卫视,CN,545962,浙江卫视,V13 successful source
+32.44,CN,浙江卫视,CN,545962,浙江卫视,V13 successful source
+32.45,CN,浙江卫视,CN,545962,浙江卫视,V13 successful source
+32.46,CN,江苏卫视,CN,545963,江苏卫视,V13 successful source
+32.47,CN,江苏卫视,CN,545963,江苏卫视,V13 successful source
+32.48,CN,江苏卫视,CN,545963,江苏卫视,V13 successful source
+32.49,CN,北京卫视,CN,545957,北京卫视,V13 successful source
+32.50,CN,北京卫视,CN,545957,北京卫视,V13 successful source
+32.51,CN,北京卫视,CN,545957,北京卫视,V13 successful source
+32.52,CN,北京卫视,CN,545957,北京卫视,V13 successful source
+32.53,CN,北京卫视,CN,545957,北京卫视,V13 successful source
+32.54,CN,北京卫视,CN,545957,北京卫视,V13 successful source
+32.55,CN,东方卫视,CN,545959,东方卫视,V13 successful source
+33.1,CN,东方卫视,CN,545959,东方卫视,V13 successful source
+33.2,CN,东方卫视,CN,545959,东方卫视,V13 successful source
+33.3,CN,安徽卫视,CN,545966,安徽卫视,V13 successful source
+33.4,CN,安徽卫视,CN,545966,安徽卫视,V13 successful source
+33.5,CN,安徽卫视,CN,545966,安徽卫视,V13 successful source
+33.6,CN,广东卫视,CN,545964,广东卫视,V13 successful source
+33.7,CN,广东卫视,CN,545964,广东卫视,V13 successful source
+33.8,CN,广东卫视,CN,545964,广东卫视,V13 successful source
+33.9,CN,深圳卫视,CN,545979,深圳卫视,V13 successful source
+33.10,CN,深圳卫视,CN,545979,深圳卫视,V13 successful source
+33.11,CN,深圳卫视,CN,545979,深圳卫视,V13 successful source
+33.12,CN,辽宁卫视,CN,545968,辽宁卫视,V13 successful source
+33.13,CN,辽宁卫视,CN,545968,辽宁卫视,V13 successful source
+33.14,CN,辽宁卫视,CN,545968,辽宁卫视,V13 successful source
+33.15,CN,海南卫视,CN,545969,海南卫视,V13 successful source
+33.16,CN,海南卫视,CN,545969,海南卫视,V13 successful source
+33.17,CN,海南卫视,CN,545969,海南卫视,V13 successful source
+33.18,CN,山东卫视,CN,545961,山东卫视,V13 successful source
+33.19,CN,山东卫视,CN,545961,山东卫视,V13 successful source
+33.20,CN,山东卫视,CN,545961,山东卫视,V13 successful source
+33.21,CN,天津卫视,CN,545981,天津卫视,V13 successful source
+33.22,CN,天津卫视,CN,545981,天津卫视,V13 successful source
+33.23,CN,天津卫视,CN,545981,天津卫视,V13 successful source
+33.24,CN,重庆卫视,CN,545975,重庆卫视,V13 successful source
+33.25,CN,重庆卫视,CN,545975,重庆卫视,V13 successful source
+33.26,CN,重庆卫视,CN,545975,重庆卫视,V13 successful source
+33.27,CN,东南卫视,CN,545965,东南卫视,V13 successful source
+33.28,CN,东南卫视,CN,545965,东南卫视,V13 successful source
+33.29,CN,东南卫视,CN,545965,东南卫视,V13 successful source
+33.30,CN,甘肃卫视,CN,545967,甘肃卫视,V13 successful source
+33.31,CN,甘肃卫视,CN,545967,甘肃卫视,V13 successful source
+33.32,CN,甘肃卫视,CN,545967,甘肃卫视,V13 successful source
+33.33,CN,广西卫视,CN,545982,广西卫视,V13 successful source
+33.34,CN,广西卫视,CN,545982,广西卫视,V13 successful source
+33.35,CN,广西卫视,CN,545982,广西卫视,V13 successful source
+33.36,CN,贵州卫视,CN,545983,贵州卫视,V13 successful source
+33.37,CN,贵州卫视,CN,545983,贵州卫视,V13 successful source
+33.38,CN,贵州卫视,CN,545983,贵州卫视,V13 successful source
+33.39,CN,河北卫视,CN,545984,河北卫视,V13 successful source
+33.40,CN,河北卫视,CN,545984,河北卫视,V13 successful source
+33.41,CN,河北卫视,CN,545984,河北卫视,V13 successful source
+33.42,CN,黑龙江卫视,CN,545986,黑龙江卫视,V13 successful source
+33.43,CN,黑龙江卫视,CN,545986,黑龙江卫视,V13 successful source
+33.44,CN,黑龙江卫视,CN,545986,黑龙江卫视,V13 successful source
+33.45,CN,河南卫视,CN,545985,河南卫视,V13 successful source
+33.46,CN,河南卫视,CN,545985,河南卫视,V13 successful source
+33.47,CN,河南卫视,CN,545985,河南卫视,V13 successful source
+33.48,CN,湖北卫视,CN,545987,湖北卫视,V13 successful source
+33.49,CN,湖北卫视,CN,545987,湖北卫视,V13 successful source
+33.50,CN,湖北卫视,CN,545987,湖北卫视,V13 successful source
+33.51,CN,江西卫视,CN,545976,江西卫视,V13 successful source
+33.52,CN,江西卫视,CN,545976,江西卫视,V13 successful source
+33.53,CN,江西卫视,CN,545976,江西卫视,V13 successful source
+33.54,CN,吉林卫视,CN,545988,吉林卫视,V13 successful source
+33.55,CN,吉林卫视,CN,545988,吉林卫视,V13 successful source
+34.1,CN,吉林卫视,CN,545988,吉林卫视,V13 successful source
+34.2,CN,内蒙古卫视,CN,545970,内蒙古卫视,V13 successful source
+34.3,CN,内蒙古卫视,CN,545970,内蒙古卫视,V13 successful source
+34.4,CN,内蒙古卫视,CN,545970,内蒙古卫视,V13 successful source
+34.5,CN,宁夏卫视,CN,545971,宁夏卫视,V13 successful source
+34.6,CN,宁夏卫视,CN,545971,宁夏卫视,V13 successful source
+34.7,CN,宁夏卫视,CN,545971,宁夏卫视,V13 successful source
+34.8,CN,山西卫视,CN,545977,山西卫视,V13 successful source
+34.9,CN,山西卫视,CN,545977,山西卫视,V13 successful source
+34.10,CN,山西卫视,CN,545977,山西卫视,V13 successful source
+34.11,CN,陕西卫视,CN,545978,陕西卫视,V13 successful source
+34.12,CN,陕西卫视,CN,545978,陕西卫视,V13 successful source
+34.13,CN,陕西卫视,CN,545978,陕西卫视,V13 successful source
+34.14,CN,四川卫视,CN,545980,四川卫视,V13 successful source
+34.15,CN,四川卫视,CN,545980,四川卫视,V13 successful source
+34.16,CN,四川卫视,CN,545980,四川卫视,V13 successful source
+34.17,CN,新疆卫视,CN,545991,新疆卫视,V13 successful source
+34.18,CN,新疆卫视,CN,545991,新疆卫视,V13 successful source
+34.19,CN,新疆卫视,CN,545991,新疆卫视,V13 successful source
+34.20,CN,云南卫视,CN,545974,云南卫视,V13 successful source
+34.21,CN,云南卫视,CN,545974,云南卫视,V13 successful source
+34.22,CN,云南卫视,CN,545974,云南卫视,V13 successful source
+34.23,CN,青海卫视,CN,545972,青海卫视,V13 successful source
+34.24,CN,青海卫视,CN,545972,青海卫视,V13 successful source
+34.25,CN,青海卫视,CN,545972,青海卫视,V13 successful source
+34.26,CN,西藏卫视,CN,545990,西藏卫视,V13 successful source
+34.27,CN,西藏卫视,CN,545990,西藏卫视,V13 successful source
+34.28,CN,西藏卫视,CN,545990,西藏卫视,V13 successful source
+34.29,CN,三沙卫视,CN,583690,三沙卫视,V13 successful source
+34.30,CN,三沙卫视,CN,583690,三沙卫视,V13 successful source
+34.31,CN,三沙卫视,CN,583690,三沙卫视,V13 successful source
+34.32,CN,金鹰卡通,CN,583687,金鹰卡通,V13 successful source
+34.33,CN,金鹰卡通,CN,583687,金鹰卡通,V13 successful source
+34.34,CN,金鹰卡通,CN,583687,金鹰卡通,V13 successful source
+34.35,CN,优漫卡通,CN,539886,江苏优漫卡通,V13 successful source
+34.36,CN,优漫卡通,CN,539886,江苏优漫卡通,V13 successful source
+34.37,CN,优漫卡通,CN,539886,江苏优漫卡通,V13 successful source
+34.38,CN,中国教育1,CN,583691,中国教育1台,V13 successful source
+34.39,CN,中国教育1,CN,583691,中国教育1台,V13 successful source
+34.40,CN,中国教育1,CN,583691,中国教育1台,V13 successful source
+34.41,CN,中国教育4,CN,583726,中国教育4台,V13 successful source
+34.42,CN,中国教育4,CN,583726,中国教育4台,V13 successful source
+34.43,CN,中国教育4,CN,583726,中国教育4台,V13 successful source
+34.44,CN,CGTN英语,HK,368346,CGTN (中國環球電視網)英語頻道,V13 successful source
+34.45,CN,CGTN英语,HK,368346,CGTN (中國環球電視網)英語頻道,V13 successful source
+34.46,CN,CGTN英语,HK,368346,CGTN (中國環球電視網)英語頻道,V13 successful source
+34.47,CN,CGTN俄语,HOYPLUS,CGTN俄语,CGTN俄语,V13 successful source
+34.48,CN,CGTN俄语,HOYPLUS,CGTN俄语,CGTN俄语,V13 successful source
+34.49,CN,CGTN俄语,HOYPLUS,CGTN俄语,CGTN俄语,V13 successful source
+34.53,CN,江苏体育休闲,CN,539893,江苏休闲体育,V13 successful source
+34.54,CN,江苏体育休闲,CN,539893,江苏休闲体育,V13 successful source
+34.55,CN,江苏体育休闲,CN,539893,江苏休闲体育,V13 successful source
+35.4,CN,江苏城市,CN,539898,江苏城市,V13 successful source
+35.5,CN,江苏城市,CN,539898,江苏城市,V13 successful source
+35.6,CN,江苏城市,CN,539898,江苏城市,V13 successful source
+35.7,CN,江苏影视,CN,585236,江苏影视,V13 successful source
+35.8,CN,江苏影视,CN,585236,江苏影视,V13 successful source
+35.9,CN,江苏影视,CN,585236,江苏影视,V13 successful source
+35.10,CN,江苏教育,112114,江苏教育电视台,江苏教育电视台,V13 successful source
+35.11,CN,江苏教育,112114,江苏教育电视台,江苏教育电视台,V13 successful source
+35.12,CN,江苏教育,112114,江苏教育电视台,江苏教育电视台,V13 successful source
+35.13,CN,江苏综艺,CN,539715,江苏综艺,V13 successful source
+35.14,CN,江苏综艺,CN,539715,江苏综艺,V13 successful source
+35.15,CN,江苏综艺,CN,539715,江苏综艺,V13 successful source
+35.31,CN,湖南经视,CN,544377,湖南经视,V13 successful source
+35.33,CN,湖南电视剧,CN,544304,湖南电视剧,V13 successful source
+35.35,CN,湖南国际,CN,544263,湖南国际,V13 successful source
+35.36,CN,湖南娱乐,CN,544276,湖南娱乐,V13 successful source
+35.40,CN,金鹰纪实,HOYPLUS,金鹰纪实,金鹰纪实,V13 successful source
+35.41,CN,金鹰卡通,CN,583687,金鹰卡通,V13 successful source
+35.42,CN,快乐垂钓,CN,583719,快乐垂钓,V13 successful source
+35.45,CN,长沙政法,CN,544397,长沙政法,V13 successful source
+35.50,CN,十堰新闻,CN,544628,十堰新闻综合,V13 successful source
+35.51,CN,十堰经济,CN,544575,十堰经济旅游,V13 successful source
+35.53,CN,襄阳综合,CN,544592,襄阳综合,V13 successful source
+35.54,CN,襄阳公共,CN,544612,襄阳公共,V13 successful source
+35.55,CN,襄阳经济生活,CN,544646,襄阳经济生活,V13 successful source
+36.6,CN,黄石新闻综合,CN,544610,黄石新闻综合,V13 successful source
+36.7,CN,黄石都市,CN,544644,黄石都市,V13 successful source
+36.10,CN,随州综合,CN,544353,随州综合,V13 successful source
+36.11,CN,随州农村,CN,544283,随州农村,V13 successful source
+36.22,CN,来宾综合,CN,544633,来宾综合,V13 successful source
+36.24,CN,百色综合,CN,544585,百色综合,V13 successful source
+36.29,CN,柳州新闻综合,CN,544335,柳州新闻综合,V13 successful source
+36.31,CN,玉林新闻综合,CN,544641,玉林新闻综合,V13 successful source
+36.33,CN,河北卫视,CN,545984,河北卫视,V13 successful source
+36.35,CN,河北农民,CN,544351,河北农民,V13 successful source
+36.41,CN,石家庄新闻综合,CN,544428,石家庄新闻综合,V13 successful source
+36.43,CN,石家文化娱乐,CN,544361,石家庄娱乐,V13 successful source
+38.5,CN,南充综合,CN,544655,南充综合,V13 successful source
+38.6,CN,南充综合,CN,544655,南充综合,V13 successful source
+38.12,CN,重庆卫视,CN,545975,重庆卫视,V13 successful source
+38.13,CN,重庆新闻,CN,539779,重庆新闻,V13 successful source
+38.31,CN,贵阳新闻综合,CN,544415,贵阳综合,V13 successful source
+38.33,CN,云南都市,CCSH,933,云南都市,V13 successful source
+38.34,CN,云南康旅,CN,544299,云南康旅,V13 successful source
+38.53,CN,陕西卫视,CN,545978,陕西卫视,V13 successful source
+38.54,CN,农林卫视,LAOBAI,zhongguononglin,中国农林卫视 | 农林卫视 | 陕西农林卫视,V13 successful source
+39.1,CN,陕西新闻资讯,LAOBAI,shaanxixinwen,陕西新闻 | 陕西新闻资讯频道,V13 successful source
+39.2,CN,陕西都市青春,LAOBAI,shaanxidushi,陕西都市 | 陕西都市青春频道,V13 successful source
+39.3,CN,陕西银龄,LAOBAI,shaanxiyinling,陕西银龄 | 陕西银龄频道,V13 successful source
+39.4,CN,陕西秦腔,LAOBAI,shaanxiqinqiang,陕西秦腔 | 陕西秦腔频道,V13 successful source
+39.6,CN,陕西体育休闲,LAOBAI,shaanxitiyu,陕西体育 | 陕西体育休闲频道,V13 successful source
+39.15,CN,陕西卫视,CN,545978,陕西卫视,V13 successful source
+39.16,CN,农林卫视,LAOBAI,zhongguononglin,中国农林卫视 | 农林卫视 | 陕西农林卫视,V13 successful source
+39.17,CN,西安新闻综合,CN,539809,西安新闻综合,V13 successful source
+39.18,CN,西安都市,CN,539892,西安都市,V13 successful source
+39.20,CN,西安戏剧影视,CN,539714,西安影视,V13 successful source
+39.23,CN,西安移动电视,CN,539773,西安移动电视,V13 successful source
+39.28,CN,河南卫视,CN,545985,河南卫视,V13 successful source
+39.29,CN,河南都市,112114,河南都市,河南都市,V13 successful source
+39.30,CN,河南民生,CN,539735,河南民生,V13 successful source
+39.31,CN,河南法治,CN,539696,河南法治,V13 successful source
+39.32,CN,河南电视剧,CN,539786,河南电视剧,V13 successful source
+39.33,CN,河南新闻,CN,539789,河南新闻,V13 successful source
+39.35,CN,河南公共,CN,539675,河南公共,V13 successful source
+39.36,CN,河南乡村,112114,河南乡村,河南乡村,V13 successful source
+39.38,CN,河南梨园,112114,河南梨园,河南梨园,V13 successful source
+39.39,CN,文物宝库,CN,583717,文物宝库,V13 successful source
+39.40,CN,武术世界,CN,583713,武术世界,V13 successful source
+39.46,CN,开封新闻综合,CN,544647,开封1新闻综合,V13 successful source
+39.48,CN,平顶山新闻综合,CN,544626,平顶山1新闻综合,V13 successful source
+39.54,CN,许昌新闻综合,CN,544591,许昌1新闻综合,V13 successful source
+40.2,CN,三门峡新闻综合,CN,544605,三门峡1新闻综合,V13 successful source
+40.5,CN,信阳新闻综合,CN,544606,信阳1综合,V13 successful source
+40.6,CN,周口新闻综合,CN,544608,周口1新闻综合,V13 successful source
+40.9,CN,山东卫视,CN,545961,山东卫视,V13 successful source
+40.25,CN,商河综合,SD_SUM,商河综合,商河综合,V13 successful source
+40.29,CN,东营新闻综合,SD_SGG,东营新闻,DYTV-1 | 东营新闻 | 东营新闻综合 | 东营综合频道,V13 successful source
+40.30,CN,东营公共,SD_SGG,东营公共,DYTV-2 | 东营公共 | 东营公共频道,V13 successful source
+40.31,CN,东营公共,SD_SGG,东营公共,DYTV-2 | 东营公共 | 东营公共频道,V13 successful source
+40.40,CN,黄岛生活,SD_SUM,黄岛生活,黄岛生活,V13 successful source
+40.42,CN,胶州综合,SD_SUM,胶州综合,胶州综合,V13 successful source
+40.46,CN,莱西综合,SD_SUM,莱西综合,莱西综合,V13 successful source
+40.50,CN,潍坊新闻综合,SD_SGG,潍坊新闻综合,WFTV-1 | 潍坊新闻综合 | 潍坊新闻频道,V13 successful source
+41.3,CN,昌乐综合,SD_SUM,昌乐综合,昌乐综合,V13 successful source
+41.19,CN,龙口综合,SD_SUM,龙口综合,龙口综合,V13 successful source
+41.29,CN,招远综合,SD_SUM,招远综合,招远综合,V13 successful source
+41.38,CN,淄博新闻综合,SD_SUM,淄博新闻综合,淄博新闻综合,V13 successful source
+42.7,CN,沾化综合,SD_SUM,沾化综合,沾化综合,V13 successful source
+42.11,CN,德州新闻综合,SD_SGG,德州新闻,DZTV-1 | 德州新闻 | 德州新闻综合,V13 successful source
+42.14,CN,陵城综合,SD_SUM,陵城综合,陵城综合,V13 successful source
+42.35,CN,夏津综合,SD_SUM,夏津综合,夏津综合,V13 successful source
+42.37,CN,夏津公共,SD_SUM,夏津公共,夏津公共,V13 successful source
+42.39,CN,禹城综合,SD_SUM,禹城综合,禹城综合,V13 successful source
+42.41,CN,禹城综艺,SD_SUM,禹城综艺,禹城综艺,V13 successful source
+43.15,CN,鱼台生活,SD_SUM,鱼台生活,鱼台生活,V13 successful source
+43.18,CN,邹城综合,SD_SUM,邹城综合,邹城综合,V13 successful source
+43.28,CN,临清综合,SD_SUM,临清综合,临清综合,V13 successful source
+43.36,CN,河东综合,SD_SUM,河东综合,河东综合,V13 successful source
+44.1,CN,沂水综合,SD_SUM,沂水综合,沂水综合,V13 successful source
+44.2,CN,沂水生活,SD_SUM,沂水生活,沂水生活,V13 successful source
+44.3,CN,莒县综合,SD_SUM,莒县综合,莒县综合,V13 successful source
+44.18,CN,威海新闻综合,SD_SGG,威海新闻,WHTV-1 | 威海新闻 | 威海新闻综合 | 威海新闻频道,V13 successful source
+44.24,CN,乳山综合,SD_SUM,乳山综合,乳山综合,V13 successful source
+44.28,CN,天津卫视,CN,545981,天津卫视,V13 successful source
+44.41,CN,安徽卫视,CN,545966,安徽卫视,V13 successful source
+44.42,CN,安徽经济生活,CN,539649,安徽经济生活,V13 successful source
+44.45,CN,安徽农业科教,CN,539798,安徽农业科教,V13 successful source
+44.46,CN,安徽综艺体育,CN,539889,安徽综艺体育,V13 successful source
+44.49,CN,六安综合,CN,544618,六安新闻综合,V13 successful source
+46.50,CN,大庆新闻,CN,544617,大庆新闻综合,V13 successful source
+46.51,CN,大庆新闻综合,CN,544617,大庆新闻综合,V13 successful source
+47.35,CN,吉林卫视,CN,545988,吉林卫视,V13 successful source
+47.41,CN,延边卫视,CN,545989,延边卫视,V13 successful source
+47.42,CN,吉林新闻综合,CN,544579,吉林市新闻,V13 successful source
+47.49,CN,长春综合,CN,544376,长春综合,V13 successful source
+36.34,CN,河北经济生活,112114,河北经济,河北经济,V15 successful source
+36.36,CN,河北都市,112114,河北都市,河北都市,V15 successful source
+36.37,CN,河北影视剧,112114,河北影视,河北影视,V15 successful source
+36.38,CN,河北少儿科教,112114,河北少儿科教,河北少儿科教,V15 successful source

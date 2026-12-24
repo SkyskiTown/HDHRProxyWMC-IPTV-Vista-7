@@ -51,6 +51,14 @@
 
 以上归属以 main 当前源码及其 Git 历史为准。上游及第三方项目未提供明确再分发许可证，列出贡献者不等于获得额外授权。v0.1.0-preview.4 发布基线早于 ad99c4a，现有发行包不应被视为已经包含该提交的两项后续适配。
 
+## 安全与兼容性（2026-12-24 审计候选）
+
+- 监听地址默认面向局域网。请只在可信局域网部署，勿将代理端口直接映射至公网。
+- Vista HLS 中继默认验证 HTTPS 证书；建议修复系统信任根证书。旧系统确实无法建立可信连接且自行承担风险时，可显式设置 `"vista_insecure_tls": true`（仅 Vista 模式生效）。不要用于不可信网络。
+- HTTP 播放路径现在按指定编码器及直拷策略处理输入；不再因为 URL 的 .ts 后缀而默认绕过转码。
+- 自动导入需要有效且与当前频道匹配的 XMLTV 节目时段。空/错误节目单不自动导入。
+- 审计报告见 [2026-12-24 代码质量及 Fork 审计](docs/CODE_AUDIT_2026-12-24.zh-CN.md)。
+
 ## 下载与安装
 
 [前往 Releases 下载 Python 源码部署包](https://github.com/SkyskiTown/HDHRProxyWMC-IPTV-Vista-7/releases)。
@@ -181,3 +189,17 @@ python main.py --config config.json --vista --import-auto-match-mxf
 [Python](https://github.com/SkyskiTown/HDHRProxyWMC-IPTV-Vista-7/actions/runs/47993135931)；[Windows 脚本](https://github.com/SkyskiTown/HDHRProxyWMC-IPTV-Vista-7/actions/runs/47988199810)；[真实 FFmpeg](https://github.com/SkyskiTown/HDHRProxyWMC-IPTV-Vista-7/actions/runs/47989287485)。均在现代托管运行器执行；历史代理 EXE 构建不再用于发布。
 
 本分支不包含完整 EPG 自动下载、导入调度及统一任务；相关公开迁移见 EPG 实验分支。详细 WMC 功能见[原作者说明](https://github.com/jns630/HDHRProxyWMC-IPTV-Vista-7#readme)。
+
+
+## 12 月 17 日 Fork 整合候选（审计分支）
+
+详见 [整合与测试记录](docs/FORK_INTEGRATION_2026-12-17.zh-CN.md)。
+项目原有 ATSC / MPEG-2 / AC3 / Vista 兼容路径默认不变。
+
+- 多列表：保留旧 `m3u_file` / `m3u_url`（URL 优先），可另外配置 `m3u_files`、`m3u_urls` 两个字符串数组；任何来源下载失败时停止启动，不静默丢频道。列表顺序为旧来源、额外本地文件、额外 URL。
+- `atsc_expand_rf: true`：当超过 736 频道时新增 RF 60–69、2–13；只在标准 14–59 RF 计划下适用。既有 V1 布局不会重新编号；V2 扩展布局会持久保留。旧 WMC 实际扫描这些频段仍需验收。
+- `jiotv_hls_rewrite: true`：仅为明确使用兼容 JioTV-Go 接口的部署打开；将精确的 `/live/mpd/<id>` 路径转换到 HLS，保留 query。普通 DASH 不改动。
+- `raw_ts_passthrough`、`probe_ts_on_startup`、`dvb_eit_enabled` 默认 false。DVB-T / Tvheadend 实验设置见 [AKRA 集成说明](docs/EXPERIMENTAL-AKRA3523.zh-CN.md)。
+- [固定 1959 频道 EPG 自动化](epg/README.md) 已迁入候选源码。单独运行时按原有首次审核及录制安全要求；非固定频道列表不要使用该固定映射。Vista 不开放无人看守数据库导入。通用源码 ZIP 仍不包含固定数据及自动更新套件，使用本审计分支完整源码运行固定映射功能。
+
+候选尚未合入 main；不发布 EXE 或正式 Release。升级前备份本地 config、频道布局和 WMC 数据库。

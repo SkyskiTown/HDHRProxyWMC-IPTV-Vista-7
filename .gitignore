@@ -104,3 +104,18 @@ channel_list/.channel-list-*.tmp
 /playlists/*.m3u
 /playlists/*.m3u8
 /config.local.json
+
+# Reviewed EPG-only data; continue excluding local subscriptions and generated state.
+!/epg/mapping_1959.csv
+!/epg/initial_matches.csv
+!/epg/id_overrides.csv
+!/epg/source_preferences.csv
+!/epg/verified_backups.json
+!/epg/shandong_targets.json
+!/epg/short_targets.json
+!/epg/supplement_targets.json
+!/epg/timezone_policy.json
+/epg/*.xml
+/epg/epg_*.xml*
+/epg/*.tmp
+/proxy_stop.json
