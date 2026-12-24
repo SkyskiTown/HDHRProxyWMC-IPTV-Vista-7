@@ -1,6 +1,9 @@
 import gzip
+import ipaddress
 import logging
-from typing import Optional
+import urllib.parse
+import urllib.request
+from typing import Dict, Optional
 
 logger = logging.getLogger(__name__)
 
@@ -70,3 +73,55 @@ def decode_http_body(
         return data
     logger.info("Decompressed gzip body from %s", label)
     return decoded
+
+
+_CGNAT_NETWORK = ipaddress.IPv4Network("100.64.0.0/10")
+
+
+def _is_private_or_cgnat_host(hostname: Optional[str]) -> bool:
+    if not hostname:
+        return False
+    lowered = hostname.strip().lower()
+    if lowered in ("localhost", "::1"):
+        return True
+    try:
+        ip = ipaddress.ip_address(lowered)
+    except ValueError:
+        return False
+    if isinstance(ip, ipaddress.IPv4Address) and ip in _CGNAT_NETWORK:
+        return True
+    return ip.is_private or ip.is_loopback or ip.is_link_local
+
+
+def open_http_url(
+    url: str,
+    headers: Optional[Dict[str, str]] = None,
+    timeout: float = 15.0,
+    urlopen_fn=None,
+):
+    """Open a stream with challenge-based credentials; respect configured proxies."""
+    parsed = urllib.parse.urlsplit(url or "")
+    req_headers = dict(headers or {})
+    has_creds = parsed.username is not None or parsed.password is not None
+    if not has_creds:
+        req = urllib.request.Request(url, headers=req_headers)
+        return (urlopen_fn or urllib.request.urlopen)(req, timeout=timeout)
+    if parsed.scheme.lower() not in ("http", "https") or not parsed.hostname:
+        raise ValueError("Stream URL credentials require HTTP or HTTPS")
+    netloc = parsed.netloc.rsplit("@", 1)[-1]
+    target_url = urllib.parse.urlunsplit(parsed._replace(netloc=netloc))
+    manager = urllib.request.HTTPPasswordMgrWithDefaultRealm()
+    manager.add_password(None, target_url,
+                         urllib.parse.unquote(parsed.username or ""),
+                         urllib.parse.unquote(parsed.password or ""))
+    opener = urllib.request.build_opener(
+        urllib.request.HTTPBasicAuthHandler(manager),
+        urllib.request.HTTPDigestAuthHandler(manager),
+    )
+    return opener.open(urllib.request.Request(target_url, headers=req_headers), timeout=timeout)
+
+
+def safe_url_origin(url):
+    """Return only scheme and host, excluding URL credentials and tokens."""
+    parsed = urllib.parse.urlsplit(url or "")
+    return "{}://{}".format(parsed.scheme, parsed.netloc.rsplit("@", 1)[-1])

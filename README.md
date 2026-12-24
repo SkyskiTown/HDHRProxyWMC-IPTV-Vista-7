@@ -189,3 +189,17 @@ python main.py --config config.json --vista --import-auto-match-mxf
 [Python](https://github.com/SkyskiTown/HDHRProxyWMC-IPTV-Vista-7/actions/runs/47993135931)；[Windows 脚本](https://github.com/SkyskiTown/HDHRProxyWMC-IPTV-Vista-7/actions/runs/47988199810)；[真实 FFmpeg](https://github.com/SkyskiTown/HDHRProxyWMC-IPTV-Vista-7/actions/runs/47989287485)。均在现代托管运行器执行；历史代理 EXE 构建不再用于发布。
 
 本分支不包含完整 EPG 自动下载、导入调度及统一任务；相关公开迁移见 EPG 实验分支。详细 WMC 功能见[原作者说明](https://github.com/jns630/HDHRProxyWMC-IPTV-Vista-7#readme)。
+
+
+## 12 月 17 日 Fork 整合候选（审计分支）
+
+详见 [整合与测试记录](docs/FORK_INTEGRATION_2026-12-17.zh-CN.md)。
+项目原有 ATSC / MPEG-2 / AC3 / Vista 兼容路径默认不变。
+
+- 多列表：保留旧 `m3u_file` / `m3u_url`（URL 优先），可另外配置 `m3u_files`、`m3u_urls` 两个字符串数组；任何来源下载失败时停止启动，不静默丢频道。列表顺序为旧来源、额外本地文件、额外 URL。
+- `atsc_expand_rf: true`：当超过 736 频道时新增 RF 60–69、2–13；只在标准 14–59 RF 计划下适用。既有 V1 布局不会重新编号；V2 扩展布局会持久保留。旧 WMC 实际扫描这些频段仍需验收。
+- `jiotv_hls_rewrite: true`：仅为明确使用兼容 JioTV-Go 接口的部署打开；将精确的 `/live/mpd/<id>` 路径转换到 HLS，保留 query。普通 DASH 不改动。
+- `raw_ts_passthrough`、`probe_ts_on_startup`、`dvb_eit_enabled` 默认 false。DVB-T / Tvheadend 实验设置见 [AKRA 集成说明](docs/EXPERIMENTAL-AKRA3523.zh-CN.md)。
+- [固定 1959 频道 EPG 自动化](epg/README.md) 已迁入候选源码。单独运行时按原有首次审核及录制安全要求；非固定频道列表不要使用该固定映射。Vista 不开放无人看守数据库导入。通用源码 ZIP 仍不包含固定数据及自动更新套件，使用本审计分支完整源码运行固定映射功能。
+
+候选尚未合入 main；不发布 EXE 或正式 Release。升级前备份本地 config、频道布局和 WMC 数据库。

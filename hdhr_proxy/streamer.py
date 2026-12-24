@@ -9,6 +9,7 @@ import re
 from typing import Optional, Dict, List
 
 from .hardware import hw_decode_args, hw_encoder_args, select_hw_encoder
+from .http_utils import open_http_url
 from .m3u_parser import M3UParser
 from .probe import is_wmc_compatible_h264, probe_stream, resolve_ffprobe_path
 
@@ -312,14 +313,15 @@ def resolve_stream_url(channel_id: str, channel_map: Dict[str, object]) -> Optio
 
 
 def direct_stream(source_url: str):
-    req = urllib.request.Request(
+    with open_http_url(
         source_url,
         headers={
             "User-Agent": "VLC/3.0.20 LibVLC/3.0.20",
             "Accept": "*/*",
         },
-    )
-    with urllib.request.urlopen(req, timeout=30) as resp:
+        timeout=30,
+        urlopen_fn=urllib.request.urlopen,
+    ) as resp:
         while True:
             chunk = resp.read(STREAM_READ_CHUNK)
             if not chunk:
@@ -494,6 +496,7 @@ class StreamSession:
         vista_mode: bool = False,
         copy_video: str = "off",
         ffprobe_path: str = "ffprobe",
+        raw_ts_passthrough: bool = False,
     ):
         self.copy_video = copy_video
         self.ffprobe_path = ffprobe_path
@@ -507,6 +510,7 @@ class StreamSession:
         self.hw_accel = hw_accel
         self.hw_decode = hw_decode
         self.vista_mode = vista_mode
+        self.raw_ts_passthrough = raw_ts_passthrough
         self._generator = None
 
     def stream(self):
@@ -516,14 +520,17 @@ class StreamSession:
             return
 
         source_url = ch.url
+        bypass_ffmpeg = not self.ffmpeg_enabled or (
+            self.raw_ts_passthrough and not _is_hls_like_source(source_url)
+        )
         logger.info(
             "Starting %s for channel %s: %s",
-            "transcode" if self.ffmpeg_enabled else "direct stream",
+            "raw TS passthrough" if (self.raw_ts_passthrough and bypass_ffmpeg) else ("direct stream" if bypass_ffmpeg else "transcode"),
             self.channel_id,
             source_url,
         )
 
-        if not self.ffmpeg_enabled:
+        if bypass_ffmpeg:
             yield from direct_stream(source_url)
             return
 

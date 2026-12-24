@@ -14,14 +14,20 @@ logger = logging.getLogger(__name__)
 
 
 class XMLTVData:
-    def __init__(self, raw_xml: str, filtered_xml: str, source: str, matched_ids: Optional[Set[str]] = None):
+    def __init__(self, raw_xml: str, filtered_xml: str, source: str, matched_ids: Optional[Set[str]] = None, export_xml: Optional[str] = None):
         self.raw_xml = raw_xml
         self.filtered_xml = filtered_xml
+        self.export_xml = export_xml if export_xml is not None else filtered_xml
         self.source = source
         self.matched_ids = matched_ids or set()
 
+    def restrict_export(self, channel_map):
+        # Guide-only advertisement must not export entries for hidden channels.
+        filtered, ids = _filter_xmltv(self.raw_xml, channel_map)
+        self.export_xml = _build_export_xml(filtered, channel_map, ids, False)
 
-def load_xmltv(xmltv_file: Optional[str], xmltv_url: Optional[str], channel_map: Dict[str, M3UChannel]) -> Optional[XMLTVData]:
+
+def load_xmltv(xmltv_file: Optional[str], xmltv_url: Optional[str], channel_map: Dict[str, M3UChannel], include_unmatched: bool = False) -> Optional[XMLTVData]:
     source = ""
     raw_xml = ""
     if xmltv_url:
@@ -34,8 +40,39 @@ def load_xmltv(xmltv_file: Optional[str], xmltv_url: Optional[str], channel_map:
         return None
 
     filtered_xml, matched_ids = _filter_xmltv(raw_xml, channel_map)
-    return XMLTVData(raw_xml=raw_xml, filtered_xml=filtered_xml, source=source, matched_ids=matched_ids)
+    export_xml = _build_export_xml(filtered_xml, channel_map, matched_ids, include_unmatched)
+    return XMLTVData(raw_xml=raw_xml, filtered_xml=filtered_xml, source=source, matched_ids=matched_ids, export_xml=export_xml)
 
+
+
+def _build_export_xml(filtered_xml, channel_map, matched_ids, include_unmatched=False):
+    """LCNs and optional empty channels are HTTP presentation only, not guide matches."""
+    if not matched_ids:
+        return filtered_xml
+    root = ET.fromstring(filtered_xml)
+    nodes = {node.get("id"): node for node in root.findall("channel")}
+    resolved = resolve_channel_xmltv_ids(filtered_xml, channel_map)
+    for node in nodes.values():
+        for old in node.findall("lcn"):
+            node.remove(old)
+    for guide, channel in channel_map.items():
+        xml_id = resolved.get(guide)
+        if xml_id not in matched_ids or xml_id not in nodes:
+            if not include_unmatched:
+                continue
+            xml_id = (channel.tvg_id or "").strip()
+            if not xml_id or xml_id in nodes:
+                xml_id = "__proxy_{}".format(guide)
+                while xml_id in nodes:
+                    xml_id += "_"
+            node = ET.Element("channel", {"id": xml_id})
+            ET.SubElement(node, "display-name").text = channel.name
+            # XMLTV requires channels before programme elements.
+            index = next((i for i, e in enumerate(root) if _local_name(e.tag) == "programme"), len(root))
+            root.insert(index, node)
+            nodes[xml_id] = node
+        ET.SubElement(nodes[xml_id], "lcn").text = str(guide)
+    return '<?xml version="1.0" encoding="UTF-8"?>\n' + ET.tostring(root, encoding="unicode")
 
 def _xmltv_log_label(url):
     # Never log userinfo, query tokens or fragments. Keep only the origin.

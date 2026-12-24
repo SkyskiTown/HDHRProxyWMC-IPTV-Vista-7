@@ -20,14 +20,14 @@ FILES = (
     'hdhr_proxy/mxf.py', 'hdhr_proxy/parent_watchdog.py',
     'hdhr_proxy/probe.py', 'hdhr_proxy/streamer.py',
     'hdhr_proxy/tuner_types.py', 'hdhr_proxy/vista_guide.py',
-    'hdhr_proxy/xmltv.py',
+    'hdhr_proxy/xmltv.py', 'hdhr_proxy/dsmcc.py', 'hdhr_proxy/dvb_eit.py', 'hdhr_proxy/ts_probe.py',
 )
 
 def build(root, output):
     root = Path(root).resolve()
     output = Path(output).resolve()
     config = json.loads((root / 'config.example.json').read_text(encoding='utf-8'))
-    if any(config.get(k) for k in ('m3u_url','xmltv_url','channel_mapping','hls_base_url')) or config.get('m3u_file') != 'playlists/channels.m3u':
+    if any(config.get(k) for k in ('m3u_url','xmltv_url','channel_mapping','hls_base_url','m3u_files','m3u_urls')) or config.get('m3u_file') != 'playlists/channels.m3u':
         raise ValueError('Non-generic sample config')
     for name in FILES:
         source = root / name

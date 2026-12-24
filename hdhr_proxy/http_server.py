@@ -194,7 +194,7 @@ class HDHRRequestHandler(BaseHTTPRequestHandler):
         if not self.xmltv_data:
             self.send_error(404, "XMLTV not configured")
             return
-        self._send_xml(self.xmltv_data.filtered_xml)
+        self._send_xml(getattr(self.xmltv_data, "export_xml", self.xmltv_data.filtered_xml))
 
     def _handle_logo(self, logo_name: str):
         logo_id = logo_name.rsplit(".", 1)[0]
@@ -324,6 +324,7 @@ class HDHRRequestHandler(BaseHTTPRequestHandler):
                 vista_mode=bool(getattr(self.config, "force_vista_mode", False)),
                 copy_video=self.config.get("ffmpeg_copy_video", "off"),
                 ffprobe_path=self.config.get("ffprobe_path", "ffprobe"),
+                raw_ts_passthrough=bool(getattr(self.config, "raw_ts_passthrough", False)),
             )
 
             self._send_stream_headers()
