@@ -1,0 +1,52 @@
+name: Shared HDHRProxy source consistency
+
+on:
+  push:
+    branches:
+      - develop
+      - compat/windows-7
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  common-code:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Ensure shared source stays identical across develop and Windows 7
+        shell: bash
+        run: |
+          set -euo pipefail
+          git fetch origin             +refs/heads/develop:refs/remotes/origin/develop             +refs/heads/compat/windows-7:refs/remotes/origin/compat/windows-7
+          for file in epg/mxf_names.py channel_list/open_channel_list.ps1 channel_list/validate_current.py tests/test_http_api.py tests/test_channel_list_validate.py; do
+            dev=$(git show "refs/remotes/origin/develop:$file" | sha256sum | awk '{print $1}')
+            win7=$(git show "refs/remotes/origin/compat/windows-7:$file" | sha256sum | awk '{print $1}')
+            if [ "$dev" != "$win7" ]; then
+              echo "::error file=$file::Shared HDHRProxy source diverged. Update both develop and compat/windows-7."
+              exit 1
+            fi
+            echo "OK: $file"
+          done
+          echo "Shared core compatibility fixes are identical."
+
+      - name: Reject unreviewed divergence outside Windows 7 specific files
+        shell: bash
+        run: |
+          set -euo pipefail
+          git fetch origin             +refs/heads/develop:refs/remotes/origin/develop             +refs/heads/compat/windows-7:refs/remotes/origin/compat/windows-7
+          changed=$(git diff --name-only refs/remotes/origin/develop refs/remotes/origin/compat/windows-7)
+          while IFS= read -r file; do
+            [ -z "$file" ] && continue
+            case "$file" in
+              .github/workflows/win7-compat.yml|docs/WINDOWS7*|docs/WIN7_VERSION_BASELINE.md|README*|installer/README*|installer/install.ps1|installer/package_files.json|installer/win7_tasks.ps1|installer/win7_install_data.py|tests/test_win7_install_data.py|epg/install_task.ps1|epg/install_extra_update_times.ps1|hdhr_proxy/hardware.py|requirements.txt|tests/test_win7_compat.py|tools/build_full_package.py|unified_runtime.py|win7_job.py|win7_preflight.py)
+                echo "Windows 7-specific difference allowed: $file" ;;
+              *)
+                echo "::error file=$file::Unexpected code difference between develop and compat/windows-7. Sync both branches."
+                exit 1 ;;
+            esac
+          done <<< "$changed"

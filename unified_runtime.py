@@ -1,6 +1,5 @@
 """One interactive logon task owns proxy and EPG; do not kill an active import."""
 import contextlib,datetime as dt,hashlib,json,logging,os,pathlib,socket,subprocess,sys,time,urllib.request,uuid
-from epg.legacy_compat import unlink_if_exists
 from logging.handlers import RotatingFileHandler
 from runtime_common import atomic,read,pid_live,marker_live
 from epg_schedule import action, slot, PENDING_RETRY_SECONDS
@@ -38,6 +37,14 @@ def runtime_lock():
         try:yield
         finally:f.seek(0);msvcrt.locking(f.fileno(),msvcrt.LK_UNLCK,1)
 def own_process_tree():
+    import win7_job
+    if win7_job.legacy_windows():
+        mode = win7_job.policy(win7_job.current_job_flags())
+        if mode == 'reuse':
+            logger.info('Using existing protected Windows 7 Job Object')
+            return None
+        if mode != 'new':
+            raise RuntimeError('Windows 7 supervisor lacks a protected process tree')
     import ctypes as c
     from ctypes import wintypes as w
     class Basic(c.Structure):
@@ -67,6 +74,8 @@ def main():
     if not python.is_file():raise RuntimeError('python.exe missing beside pythonw.exe')
     if not all((ROOT/x).is_file() for x in ('main.py','ffmpeg.exe','ffprobe.exe','quiet_run.py','epg/auto_epg.py')):raise RuntimeError('Required project files missing')
     runtime_token=uuid.uuid4().hex;atomic(ROOT/'unified_runtime.json',{'pid':os.getpid(),'token':runtime_token})
+    import win7_job
+    win7_job.watch_launcher(lambda: atomic(ROOT/'unified_stop.json',{'token':runtime_token}))
     proxy=epg=None;previous=proxy_token=None;was_ready=False;retry=0;start_time=wait_logged=0
     last_launch=None; launch_after=0; probe_after=0
     logger.info('Unified runtime started; waiting for owned proxy readiness')
@@ -128,12 +137,15 @@ def main():
                     break
             except auto_epg.Busy:time.sleep(2)
         logger.info('Unified runtime stopped')
-        unlink_if_exists(ROOT/'unified_runtime.json')
+        (ROOT/'unified_runtime.json').unlink(missing_ok=True)
 
 if __name__=='__main__':
     logging.basicConfig(level=logging.INFO,format='%(asctime)s %(levelname)s %(message)s',handlers=[RotatingFileHandler(ROOT/'unified_runtime.log',maxBytes=2*1024*1024,backupCount=2,encoding='utf-8')])
     try:
         if os.name!='nt':raise RuntimeError('Windows only')
+        import win7_job
+        launcher_rc=win7_job.legacy_launcher(pathlib.Path(__file__).resolve(),logger)
+        if launcher_rc is not None:sys.exit(launcher_rc)
         with runtime_lock():
             job_handle=own_process_tree();main()
     except Exception:logger.exception('Supervisor stopped');sys.exit(1)

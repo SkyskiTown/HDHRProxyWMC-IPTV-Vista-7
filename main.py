@@ -31,8 +31,6 @@ from hdhr_proxy.tuner_types import DVBT, normalize_tuner_type
 from hdhr_proxy.m3u_parser import M3UParser, build_lineup
 from hdhr_proxy.discovery import DiscoveryServer, normalize_device_id
 from hdhr_proxy.http_server import HDHRHTTPServer
-from hdhr_proxy.ts_probe import probe_lineup_mpegts
-from hdhr_proxy.dvb_eit import DvbEitService
 from hdhr_proxy.parent_watchdog import install_parent_watchdog
 from hdhr_proxy.guide_match import (
     GUIDE_MATCH_CSV_PATH,
@@ -44,7 +42,6 @@ from hdhr_proxy.guide_match import (
     write_wmc_auto_match_mxf,
 )
 from hdhr_proxy.mxf import (
-    Epg123NoTunersError,
     latest_programme_end,
     write_mxf,
     import_mxf,
@@ -80,27 +77,6 @@ class _SafeRotatingFileHandler(RotatingFileHandler):
 
     def handleError(self, record):
         pass
-
-
-def load_playlist_sources(cfg):
-    channels = []
-    # Existing single-source precedence, followed by additional files and URLs
-    # in the declared order. A failed source aborts rather than silently pruning.
-    files = list(cfg.m3u_files)
-    urls = list(cfg.m3u_urls)
-    if cfg.m3u_url:
-        channels.extend(M3UParser.parse_url(cfg.m3u_url))
-    elif cfg.m3u_file:
-        channels.extend(M3UParser.parse_file(cfg.m3u_file, hls_base_url=cfg.hls_base_url))
-    for path in files:
-        channels.extend(M3UParser.parse_file(os.path.abspath(os.path.expanduser(os.path.expandvars(path))), hls_base_url=cfg.hls_base_url))
-    for url in urls:
-        channels.extend(M3UParser.parse_url(url))
-    if cfg.jiotv_hls_rewrite:
-        from hdhr_proxy.m3u_parser import rewrite_jiotv_hls
-        for ch in channels:
-            ch.url = rewrite_jiotv_hls(ch.url)
-    return channels
 
 
 def acquire_single_instance_guard(cfg: Config):
@@ -413,23 +389,6 @@ def resolve_listen_ip(cfg: Config) -> str:
     return ip
 
 
-def _import_wmc_auto_match(path):
-    """Only reindex after a successful import; do not retry an empty tuner database."""
-    try:
-        import_and_map_mxf_with_epg123(path)
-    except Epg123NoTunersError:
-        logger.error("Complete WMC TV Setup and channel scan before importing EPG; skipping fallback.")
-        return False
-    except FileNotFoundError:
-        logger.warning("EPG123 client unavailable; importing without automatic channel mapping.")
-        import_mxf(path)
-    except Exception as exc:
-        logger.warning("EPG123 failed (%s); trying loadmxf.", type(exc).__name__)
-        import_mxf(path)
-    run_wmc_post_import_tasks()
-    return True
-
-
 def run_proxy(cfg: Config):
     acquire_single_instance_guard(cfg)
     apply_wmc_video_codec_policy(cfg)
@@ -464,9 +423,16 @@ def run_proxy(cfg: Config):
     logger.info(f"Base URL: {base_url}")
 
     # --- Load M3U ---
-    channels = load_playlist_sources(cfg)
-    if not channels:
-        logger.error("No channels loaded; existing layout left unchanged.")
+    channels = []
+    if cfg.m3u_url:
+        channels = M3UParser.parse_url(cfg.m3u_url)
+    elif cfg.m3u_file:
+        m3u_path = cfg.m3u_file
+        if not os.path.isabs(m3u_path):
+            m3u_path = os.path.abspath(m3u_path)
+        channels = M3UParser.parse_file(m3u_path, hls_base_url=cfg.hls_base_url)
+    else:
+        logger.error("No M3U source configured. Use --m3u-file, --m3u-url, or config.")
         sys.exit(1)
 
     lineup, channel_map = build_lineup(
@@ -483,31 +449,13 @@ def run_proxy(cfg: Config):
         dvb_start_frequency=cfg.dvb_start_frequency,
         stable_layout_path=os.path.join(os.path.dirname(os.path.abspath(cfg.get("config_file") or __file__)), "channel_layout.json"),
         stable_device_id=cfg.device_id,
-        atsc_expand_rf=cfg.atsc_expand_rf,
     )
-    logger.info("Stable layout active; source entry point: %s", os.path.abspath(__file__))
-    if cfg.probe_ts_on_startup:
-        probed_count = probe_lineup_mpegts(lineup, channel_map)
-        logger.info("TS PSI startup probe updated %s/%s lineup channels", probed_count, len(lineup))
-    xmltv_data = None
-    if cfg.xmltv_file or cfg.xmltv_url:
-        try:
-            xmltv_data = load_xmltv(cfg.xmltv_file, cfg.xmltv_url, channel_map, include_unmatched=cfg.include_unmatched_channels)
-        except Exception as exc:
-            if (not cfg.dvb_eit_enabled or normalize_tuner_type(cfg.tuner_type) != DVBT
-                    or cfg.write_mxf or cfg.import_mxf or cfg.write_auto_match_mxf or cfg.import_auto_match_mxf):
-                raise
-            logger.warning(
-                "Initial XMLTV load failed (%s); continuing startup and retrying in background for DVB-T EIT.",
-                type(exc).__name__,
-            )
+    logger.info("Stable layout patch V1 active; source entry point: %s", os.path.abspath(__file__))
+    xmltv_data = load_xmltv(cfg.xmltv_file, cfg.xmltv_url, channel_map)
     xmltv_is_fresh = True
     if xmltv_data:
-        latest_end = latest_programme_end(xmltv_data.filtered_xml, xmltv_data.matched_ids)
-        if latest_end is None:
-            xmltv_is_fresh = False
-            logger.error("XMLTV guide has no valid programme times; refusing automatic import.")
-        elif latest_end <= datetime.now(timezone.utc) - timedelta(minutes=1):
+        latest_end = latest_programme_end(xmltv_data.filtered_xml)
+        if latest_end and latest_end <= datetime.now(timezone.utc) - timedelta(minutes=1):
             xmltv_is_fresh = False
             logger.error(
                 "XMLTV guide is stale: its newest programme ended at %s UTC. "
@@ -583,7 +531,15 @@ def run_proxy(cfg: Config):
             elif cfg.import_auto_match_mxf:
                 if use_epg123_map:
                     logger.info("Importing lineup-matched guide into the WMC internal database via EPG123 auto-match when available")
-                    _import_wmc_auto_match(auto_match_mxf_path)
+                    try:
+                        import_and_map_mxf_with_epg123(auto_match_mxf_path)
+                    except FileNotFoundError:
+                        logger.warning("EPG123 client not found; falling back to loadmxf.exe without automatic channel mapping.")
+                        import_mxf(auto_match_mxf_path)
+                    except Exception as exc:
+                        logger.warning("EPG123 auto-match import failed; falling back to loadmxf.exe. %s", exc)
+                        import_mxf(auto_match_mxf_path)
+                    run_wmc_post_import_tasks()
                 else:
                     if vista_mode and not vista_guide_xml_path:
                         vista_guide_xml_path = write_vista_guide_xml(
@@ -610,7 +566,6 @@ def run_proxy(cfg: Config):
         logger.info("Wrote WMC guide-only mapping list: %s", guide_only_mapping)
         if cfg.guide_only_lineup:
             lineup, channel_map = filter_lineup_to_matched_channels(lineup, channel_map, guide_rows)
-            xmltv_data.restrict_export(channel_map)
             logger.info("Guide-only lineup mode enabled: advertising %s matched channels to WMC scan", len(lineup))
     elif cfg.import_mxf and cfg.mxf_file and os.path.exists(cfg.mxf_file):
         if epg_import_supported:
@@ -647,18 +602,6 @@ def run_proxy(cfg: Config):
     def get_lineup():
         return lineup
 
-    dvb_eit_enabled = bool(getattr(cfg, "dvb_eit_enabled", False))
-    eit_service = None
-    if dvb_eit_enabled and normalize_tuner_type(cfg.tuner_type) == DVBT and (xmltv_data or cfg.xmltv_url or cfg.xmltv_file):
-        eit_service = DvbEitService(
-            lineup=lineup,
-            channel_map=channel_map,
-            xmltv_data=xmltv_data,
-            xmltv_file=cfg.xmltv_file,
-            xmltv_url=cfg.xmltv_url,
-            refresh_interval_seconds=int(getattr(cfg, "dvb_eit_refresh_seconds", 3600)),
-        )
-
     discovery = DiscoveryServer(
         device_id=cfg.device_id,
         base_url=base_url,
@@ -673,7 +616,6 @@ def run_proxy(cfg: Config):
         lineup=lineup,
         ffmpeg_path=cfg.ffmpeg_path,
         ffmpeg_enabled=cfg.ffmpeg_enabled,
-        raw_ts_passthrough=bool(getattr(cfg, "raw_ts_passthrough", False)),
         output_codec=cfg.ffmpeg_output_codec,
         audio_codec=cfg.ffmpeg_audio_codec,
         bitrate=cfg.ffmpeg_bitrate,
@@ -688,9 +630,6 @@ def run_proxy(cfg: Config):
         dvb_bandwidth=cfg.dvb_bandwidth,
         dvb_start_frequency=cfg.dvb_start_frequency,
         max_physical_channel=cfg.get("max_physical_channel", 59),
-        vista_insecure_tls=cfg.vista_insecure_tls,
-        eit_service=eit_service,
-        dvb_eit_enabled=dvb_eit_enabled,
     )
     discovery.start()
 
@@ -701,7 +640,7 @@ def run_proxy(cfg: Config):
         )
         discovery.stop()
         http_server.stop()
-        sys.exit(1)
+        return
 
     compiled = globals().get("__compiled__")
     nuitka_onefile = bool(compiled is not None and getattr(compiled, "onefile", False))
@@ -762,10 +701,7 @@ def run_proxy(cfg: Config):
         from runtime_common import read
         marker_path = Path(__file__).resolve().parent / "unified_ready.json"
         if read(marker_path).get("token") == ready_token:
-            try:
-                marker_path.unlink()
-            except FileNotFoundError:
-                pass
+            marker_path.unlink(missing_ok=True)
     logger.info("Proxy stopped.")
 
 
@@ -779,7 +715,7 @@ def main():
         epilog="""
 Examples:
   python main.py --m3u-file playlists/channels.m3u --port 5004
-  python main.py --m3u-url "http://provider.com/playlist.m3u8" --port 5004
+  python main.py --m3u-url "https://example.invalid/playlist.m3u8" --port 5004
   python main.py install     # Install as Windows service
   python main.py remove      # Remove Windows service
         """,
@@ -837,8 +773,6 @@ Examples:
     parser.add_argument("--dvb-last-channel", type=int, default=None, help="Last DVB-T physical channel (default: 69)")
     parser.add_argument("--dvb-bandwidth", type=int, default=None, help="DVB-T channel bandwidth in MHz: 6, 7 or 8 (default: 8)")
     parser.add_argument("--dvb-start-frequency", type=int, default=None, help="DVB-T centre frequency for the first channel in Hz (default: 474000000)")
-    parser.add_argument("--dvb-eit", action="store_true", help="Enable experimental DVB-T EIT injection")
-    parser.add_argument("--no-dvb-eit", action="store_true", help="Disable live DVB-T EIT (PID 0x0012) injection from XMLTV")
 
     # Network
     parser.add_argument("--port", type=int, default=None, help="HTTP server port (default: from config or 5004)")
@@ -847,16 +781,6 @@ Examples:
     # Transcoding
     parser.add_argument("--ffmpeg", default=None, help="Path to ffmpeg (empty=disable)")
     parser.add_argument("--no-ffmpeg", action="store_true", help="Disable ffmpeg transcoding")
-    parser.add_argument(
-        "--raw-ts-passthrough",
-        action="store_true",
-        help="Experimental: stream MPEG-TS HTTP/file URLs directly over HDHR UDP/RTP without ffmpeg, preserving DSM-CC/MHEG-5 data PIDs",
-    )
-    parser.add_argument(
-        "--probe-ts",
-        action="store_true",
-        help="Experimental: probe MPEG-TS streams on startup to populate real ProgramNumber/PMT/AV/DSM-CC PIDs",
-    )
     parser.add_argument("--output-codec", default=None, help="ffmpeg output video codec (default: from config or mpeg2video)")
     parser.add_argument("--audio-codec", default=None, help="ffmpeg output audio codec (default: from config or ac3)")
     parser.add_argument("--bitrate", default=None, help="ffmpeg output bitrate (default: from config or 8000k)")
@@ -911,10 +835,8 @@ Examples:
         cfg.hls_base_url = args.hls_base_url
     if args.xmltv_file:
         cfg.xmltv_file = args.xmltv_file
-        cfg.xmltv_url = None
     if args.xmltv_url:
         cfg.xmltv_url = args.xmltv_url
-        cfg.xmltv_file = None
     if args.mxf_file is not None:
         cfg.mxf_file = args.mxf_file
     if args.auto_match_mxf_file is not None:
@@ -958,19 +880,11 @@ Examples:
         cfg.dvb_bandwidth = args.dvb_bandwidth
     if args.dvb_start_frequency is not None:
         cfg.dvb_start_frequency = args.dvb_start_frequency
-    if args.dvb_eit:
-        cfg.dvb_eit_enabled = True
-    if args.no_dvb_eit:
-        cfg.dvb_eit_enabled = False
 
     if args.ffmpeg is not None:
         cfg.ffmpeg_path = args.ffmpeg
     if args.no_ffmpeg:
         cfg.ffmpeg_enabled = False
-    if args.raw_ts_passthrough:
-        cfg.raw_ts_passthrough = True
-    if args.probe_ts:
-        cfg.probe_ts_on_startup = True
     if args.output_codec is not None:
         cfg.ffmpeg_output_codec = args.output_codec
     if args.audio_codec is not None:
@@ -1001,7 +915,7 @@ Examples:
         _handle_service_command(args.command, cfg)
         return
 
-    if cfg.import_mxf and isinstance(args.import_mxf, str) and not cfg.m3u_file and not cfg.m3u_url and not cfg.m3u_files and not cfg.m3u_urls and not cfg.xmltv_file and not cfg.xmltv_url:
+    if cfg.import_mxf and isinstance(args.import_mxf, str) and not cfg.m3u_file and not cfg.m3u_url and not cfg.xmltv_file and not cfg.xmltv_url:
         if not wmc_epg_import_supported():
             logger.error(
                 "EPG import is Windows-only. On %s, copy the MXF to a Windows Media Center "

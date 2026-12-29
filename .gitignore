@@ -45,7 +45,7 @@ config.json
 *.zip
 *.bak
 *.bak.*
-*.py.local-*.bak
+*.py.th67-*.bak
 *.exe
 !vista_helper/bin/HDHRProxyWMC-VistaGuideImport.exe
 dist/
@@ -94,28 +94,3 @@ channel_list/current.json
 channel_list/View_Channel_List.cmd
 channel_list/Print_Channel_List.cmd
 channel_list/.channel-list-*.tmp
-
-# Keep all user-provided EPG mapping data private
-/epg/*.csv
-/epg/*_targets.json
-/epg/verified_backups.json
-/epg/source_preferences.csv
-/epg/sources.local.json
-/playlists/*.m3u
-/playlists/*.m3u8
-/config.local.json
-
-# Reviewed EPG-only data; continue excluding local subscriptions and generated state.
-!/epg/mapping_1959.csv
-!/epg/initial_matches.csv
-!/epg/id_overrides.csv
-!/epg/source_preferences.csv
-!/epg/verified_backups.json
-!/epg/shandong_targets.json
-!/epg/short_targets.json
-!/epg/supplement_targets.json
-!/epg/timezone_policy.json
-/epg/*.xml
-/epg/epg_*.xml*
-/epg/*.tmp
-/proxy_stop.json

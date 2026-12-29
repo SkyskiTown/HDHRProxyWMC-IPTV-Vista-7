@@ -24,10 +24,6 @@ MCEPG_PUBLIC_KEY = "002400000480000094000000060200000024000052534131000400000100
 _EPG123_STATION_ID_CACHE: Optional[Dict[str, str]] = None
 _EPG123_INCLUDED_LINEUPS_CACHE: Optional[List[str]] = None
 
-class Epg123NoTunersError(RuntimeError):
-    """WMC TV setup must be completed before a guide can be attached."""
-
-
 ROVI_STYLE_KEYWORDS = [
     ("k1", "Educational"),
     ("k1000", "All"),
@@ -386,16 +382,7 @@ def import_and_map_mxf_with_epg123(output_path: str, verbose: bool = True) -> No
     if verbose:
         cmd.append("-VERBOSE")
     logger.info("Importing and auto-mapping guide with EPG123 client: %s", output_path)
-    result = subprocess.run(cmd, stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
-    output = (result.stdout or b"").decode("utf-8", errors="replace")
-    if result.returncode:
-        diagnostic = output.lower()
-        if "no devices/tuners configured" in diagnostic or "perform wmc tv setup" in diagnostic:
-            raise Epg123NoTunersError(
-                "No WMC tuners configured; complete TV Setup and channel scan before importing EPG."
-            )
-        raise subprocess.CalledProcessError(result.returncode, cmd, output=output)
-    logger.info("EPG123 import completed successfully")
+    subprocess.run(cmd, check=True)
 
 
 def _find_epg123_client() -> Optional[str]:
@@ -463,7 +450,7 @@ def _build_channel_metadata(
     return meta_by_service
 
 
-def latest_programme_end(xmltv_xml: str, allowed_ids=None) -> Optional[datetime]:
+def latest_programme_end(xmltv_xml: str) -> Optional[datetime]:
     """Return the newest XMLTV programme stop time, or None if unavailable."""
     if not xmltv_xml:
         return None
@@ -473,11 +460,8 @@ def latest_programme_end(xmltv_xml: str, allowed_ids=None) -> Optional[datetime]
         return None
     latest: Optional[datetime] = None
     for programme in root.findall("programme"):
-        if allowed_ids is not None and programme.get("channel", "").strip() not in allowed_ids:
-            continue
-        start_dt = _parse_xmltv_datetime(programme.attrib.get("start"))
         stop_dt = _parse_xmltv_datetime(programme.attrib.get("stop"))
-        if start_dt and stop_dt and stop_dt > start_dt and (latest is None or stop_dt > latest):
+        if stop_dt and (latest is None or stop_dt > latest):
             latest = stop_dt
     return latest
 
@@ -1310,11 +1294,8 @@ def _parse_xmltv_datetime(value: Optional[str]) -> Optional[datetime]:
             dt = datetime.strptime(stamp[:width], fmt)
         except ValueError:
             continue
-        try:
-            tz = _parse_xmltv_offset(offset)
-            return dt.replace(tzinfo=tz).astimezone(timezone.utc)
-        except (ValueError, OverflowError):
-            return None
+        tz = _parse_xmltv_offset(offset)
+        return dt.replace(tzinfo=tz).astimezone(timezone.utc)
     return None
 
 
@@ -1324,12 +1305,10 @@ def _parse_xmltv_offset(value: str) -> timezone:
         return timezone.utc
     sign = -1 if text.startswith("-") else 1
     digits = text.lstrip("+-")
-    if len(digits) != 4 or not digits.isdigit():
-        raise ValueError("Invalid XMLTV offset")
+    if len(digits) < 4:
+        return timezone.utc
     hours = int(digits[:2])
     minutes = int(digits[2:4])
-    if hours > 23 or minutes > 59:
-        raise ValueError("Invalid XMLTV offset")
     return timezone(sign * timedelta(hours=hours, minutes=minutes))
 
 

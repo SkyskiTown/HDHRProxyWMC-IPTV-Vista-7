@@ -2,7 +2,6 @@ import copy
 import logging
 import re
 import urllib.error
-import urllib.parse
 import urllib.request
 import xml.etree.ElementTree as ET
 from typing import Dict, Iterable, Optional, Set, Tuple
@@ -14,24 +13,18 @@ logger = logging.getLogger(__name__)
 
 
 class XMLTVData:
-    def __init__(self, raw_xml: str, filtered_xml: str, source: str, matched_ids: Optional[Set[str]] = None, export_xml: Optional[str] = None):
+    def __init__(self, raw_xml: str, filtered_xml: str, source: str, matched_ids: Optional[Set[str]] = None):
         self.raw_xml = raw_xml
         self.filtered_xml = filtered_xml
-        self.export_xml = export_xml if export_xml is not None else filtered_xml
         self.source = source
         self.matched_ids = matched_ids or set()
 
-    def restrict_export(self, channel_map):
-        # Guide-only advertisement must not export entries for hidden channels.
-        filtered, ids = _filter_xmltv(self.raw_xml, channel_map)
-        self.export_xml = _build_export_xml(filtered, channel_map, ids, False)
 
-
-def load_xmltv(xmltv_file: Optional[str], xmltv_url: Optional[str], channel_map: Dict[str, M3UChannel], include_unmatched: bool = False) -> Optional[XMLTVData]:
+def load_xmltv(xmltv_file: Optional[str], xmltv_url: Optional[str], channel_map: Dict[str, M3UChannel]) -> Optional[XMLTVData]:
     source = ""
     raw_xml = ""
     if xmltv_url:
-        source = _xmltv_log_label(xmltv_url)
+        source = xmltv_url
         raw_xml = _fetch_xmltv_url(xmltv_url)
     elif xmltv_file:
         source = xmltv_file
@@ -40,88 +33,32 @@ def load_xmltv(xmltv_file: Optional[str], xmltv_url: Optional[str], channel_map:
         return None
 
     filtered_xml, matched_ids = _filter_xmltv(raw_xml, channel_map)
-    export_xml = _build_export_xml(filtered_xml, channel_map, matched_ids, include_unmatched)
-    return XMLTVData(raw_xml=raw_xml, filtered_xml=filtered_xml, source=source, matched_ids=matched_ids, export_xml=export_xml)
-
-
-
-def _build_export_xml(filtered_xml, channel_map, matched_ids, include_unmatched=False):
-    """LCNs and optional empty channels are HTTP presentation only, not guide matches."""
-    if not matched_ids:
-        return filtered_xml
-    root = ET.fromstring(filtered_xml)
-    nodes = {node.get("id"): node for node in root.findall("channel")}
-    resolved = resolve_channel_xmltv_ids(filtered_xml, channel_map)
-    for node in nodes.values():
-        for old in node.findall("lcn"):
-            node.remove(old)
-    for guide, channel in channel_map.items():
-        xml_id = resolved.get(guide)
-        if xml_id not in matched_ids or xml_id not in nodes:
-            if not include_unmatched:
-                continue
-            xml_id = (channel.tvg_id or "").strip()
-            if not xml_id or xml_id in nodes:
-                xml_id = "__proxy_{}".format(guide)
-                while xml_id in nodes:
-                    xml_id += "_"
-            node = ET.Element("channel", {"id": xml_id})
-            ET.SubElement(node, "display-name").text = channel.name
-            # XMLTV requires channels before programme elements.
-            index = next((i for i, e in enumerate(root) if _local_name(e.tag) == "programme"), len(root))
-            root.insert(index, node)
-            nodes[xml_id] = node
-        ET.SubElement(nodes[xml_id], "lcn").text = str(guide)
-    return '<?xml version="1.0" encoding="UTF-8"?>\n' + ET.tostring(root, encoding="unicode")
-
-def _xmltv_log_label(url):
-    # Never log userinfo, query tokens or fragments. Keep only the origin.
-    parsed = urllib.parse.urlsplit(url)
-    return "{}://{}".format(parsed.scheme, parsed.netloc.rsplit("@", 1)[-1])
-
-
-def _xmltv_request(url):
-    parsed = urllib.parse.urlsplit(url)
-    opener = urllib.request.urlopen
-    if parsed.username is not None or parsed.password is not None:
-        if parsed.scheme.lower() not in ("http", "https") or not parsed.hostname:
-            raise ValueError("XMLTV URL credentials require HTTP or HTTPS")
-        # Register credentials for the original server only. Let the server
-        # challenge for Basic or Digest instead of adding a redirectable header.
-        netloc = parsed.netloc.rsplit("@", 1)[-1]
-        url = urllib.parse.urlunsplit(parsed._replace(netloc=netloc))
-        manager = urllib.request.HTTPPasswordMgrWithDefaultRealm()
-        manager.add_password(None, url,
-                             urllib.parse.unquote(parsed.username or ""),
-                             urllib.parse.unquote(parsed.password or ""))
-        opener = urllib.request.build_opener(
-            urllib.request.HTTPBasicAuthHandler(manager),
-            urllib.request.HTTPDigestAuthHandler(manager),
-        ).open
-    request = urllib.request.Request(url, headers={
-        "User-Agent": "VirtualHDHR/1.0",
-        "Accept": "application/xml,text/xml,*/*",
-        "Accept-Encoding": "gzip",
-    })
-    return opener, request
+    return XMLTVData(raw_xml=raw_xml, filtered_xml=filtered_xml, source=source, matched_ids=matched_ids)
 
 
 def _fetch_xmltv_url(url: str) -> str:
-    label = _xmltv_log_label(url)
-    logger.info("Fetching XMLTV guide from %s", label)
-    opener, request = _xmltv_request(url)
+    logger.info("Fetching XMLTV guide from URL: %s", url)
+    req = urllib.request.Request(
+        url,
+        headers={
+            "User-Agent": "VirtualHDHR/1.0",
+            "Accept": "application/xml,text/xml,*/*",
+            "Accept-Encoding": "gzip",
+        },
+    )
     try:
-        with opener(request, timeout=60) as response:
-            data = response.read()
-            headers = response.headers
+        with urllib.request.urlopen(req, timeout=60) as resp:
+            data = resp.read()
+            headers = resp.headers
     except urllib.error.HTTPError as exc:
-        logger.error("XMLTV fetch failed (HTTP %s) at %s", exc.code, label)
+        logger.error("XMLTV guide fetch failed (HTTP %s) for URL: %s", exc.code, url)
         raise
-    except urllib.error.URLError:
-        logger.error("XMLTV connection failed at %s", label)
+    except urllib.error.URLError as exc:
+        logger.error("XMLTV guide fetch failed (%s) for URL: %s", exc.reason, url)
         raise
-    return decode_http_body(data, headers=headers, name=request.full_url,
-                            context="remote XMLTV guide").decode("utf-8-sig", errors="replace")
+    return decode_http_body(data, headers=headers, name=url, context="remote XMLTV guide").decode(
+        "utf-8-sig", errors="replace"
+    )
 
 
 def _read_xmltv_file(path: str) -> str:

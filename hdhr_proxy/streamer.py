@@ -9,9 +9,7 @@ import re
 from typing import Optional, Dict, List
 
 from .hardware import hw_decode_args, hw_encoder_args, select_hw_encoder
-from .http_utils import open_http_url
 from .m3u_parser import M3UParser
-from .probe import is_wmc_compatible_h264, probe_stream, resolve_ffprobe_path
 
 logger = logging.getLogger(__name__)
 
@@ -178,11 +176,6 @@ def _resolve_hls_source_url(source_url: str) -> str:
 
     def remember(resolved_url: str) -> str:
         with _FFMPEG_CAPS_LOCK:
-            for key, entry in list(_HLS_RESOLUTION_CACHE.items()):
-                if entry[1] <= now:
-                    _HLS_RESOLUTION_CACHE.pop(key, None)
-            if len(_HLS_RESOLUTION_CACHE) >= 1024:
-                _HLS_RESOLUTION_CACHE.pop(next(iter(_HLS_RESOLUTION_CACHE)))
             _HLS_RESOLUTION_CACHE[source_url] = (resolved_url, now + HLS_RESOLUTION_TTL_SECONDS)
         return resolved_url
 
@@ -294,13 +287,13 @@ def video_encoder_args(
 
 def ffmpeg_available(ffmpeg_path: str = "ffmpeg") -> bool:
     try:
-        result = subprocess.run(
+        subprocess.run(
             [ffmpeg_path, "-version"],
             stdout=subprocess.DEVNULL,
             stderr=subprocess.DEVNULL,
             timeout=10,
         )
-        return result.returncode == 0
+        return True
     except (FileNotFoundError, subprocess.TimeoutExpired, OSError):
         return False
 
@@ -313,15 +306,14 @@ def resolve_stream_url(channel_id: str, channel_map: Dict[str, object]) -> Optio
 
 
 def direct_stream(source_url: str):
-    with open_http_url(
+    req = urllib.request.Request(
         source_url,
         headers={
             "User-Agent": "VLC/3.0.20 LibVLC/3.0.20",
             "Accept": "*/*",
         },
-        timeout=30,
-        urlopen_fn=urllib.request.urlopen,
-    ) as resp:
+    )
+    with urllib.request.urlopen(req, timeout=30) as resp:
         while True:
             chunk = resp.read(STREAM_READ_CHUNK)
             if not chunk:
@@ -348,18 +340,15 @@ def ffmpeg_transcode_stream(
     vista_mode: bool = False,
     hw_accel: str = "auto",
     hw_decode: str = "off",
-    copy_video: str = "off",
-    ffprobe_path: str = "ffprobe",
 ):
     source_url = _resolve_hls_source_url(source_url)
+
+    if _is_transport_stream_source(source_url) and _is_network_media_source(source_url):
+        yield from direct_stream(source_url)
+        return
+
     use_hls_profile = _is_hls_like_source(source_url)
-    # Do not infer compatibility from the .ts extension. Vista requires
-    # encoding; only a probed, compatible H.264 input can use stream copy.
-    video_copy = False
-    if (not vista_mode and str(copy_video).lower() in ("auto", "on", "true", "1", "always", "yes")
-            and output_codec.lower() in ("h264", "libx264", "mpeg4_h264", "mpeg4-avc", "avc")):
-        info = probe_stream(source_url, resolve_ffprobe_path(ffmpeg_path, ffprobe_path))
-        video_copy = bool(info and is_wmc_compatible_h264(info))
+    video_copy = True
     hw_encoder = None if video_copy or vista_mode else select_hw_encoder(ffmpeg_path, hw_accel)
     effective_bitrate = _vista_profile_bitrate(bitrate) if vista_mode else (
         _hls_profile_bitrate(bitrate) if use_hls_profile else bitrate
@@ -375,13 +364,12 @@ def ffmpeg_transcode_stream(
         "-probesize", FFMPEG_COPY_PROBE_BYTES,
         "-protocol_whitelist", "file,http,https,tcp,tls,crypto,udp,rtp",
     ]
-    if _is_network_media_source(source_url):
-        reconnect = _ffmpeg_reconnect_args(ffmpeg_path)
-        if use_hls_profile and "-reconnect_at_eof" in reconnect:
-            reconnect[reconnect.index("-reconnect_at_eof") + 1] = "0"
-        cmd.extend(reconnect)
-        cmd.extend(["-rw_timeout", "15000000", "-user_agent", "VLC/3.0.20 LibVLC/3.0.20"])
-    cmd.extend(["-thread_queue_size", "1024"])
+    cmd.extend(_ffmpeg_reconnect_args(ffmpeg_path))
+    cmd.extend([
+        "-rw_timeout", "15000000",
+        "-thread_queue_size", "1024",
+        "-user_agent", "VLC/3.0.20 LibVLC/3.0.20",
+    ])
     if _needs_pluto_headers(source_url):
         cmd.extend([
             "-headers", "Accept: application/vnd.apple.mpegurl,application/x-mpegURL,*/*\r\nOrigin: https://pluto.tv\r\nReferer: https://pluto.tv/\r\n",
@@ -396,8 +384,7 @@ def ffmpeg_transcode_stream(
         "-i", source_url,
         "-map", "0:v:0?",
         "-map", "0:a:0?",
-        *(["-fps_mode", "passthrough" if video_copy else "cfr"] if "-fps_mode" in _ffmpeg_help_text(ffmpeg_path)
-          else ["-vsync", "0" if video_copy else "1"]),
+        "-fps_mode", "passthrough",
         "-dn",
         "-sn",
     ])
@@ -419,8 +406,8 @@ def ffmpeg_transcode_stream(
         "-mpegts_pmt_start_pid", "48",
         "-mpegts_service_id", "3",
         "-mpegts_service_type", "digital_tv",
-        "-streamid", "0:49",
-        "-streamid", "1:50",
+        "-streamid", "v:0:49",
+        "-streamid", "a:0:50",
         "-metadata", "service_provider=VirtualHDHR",
         "-metadata", "service_name=VirtualHDHR",
         "-muxrate", "19392658",
@@ -454,11 +441,10 @@ def ffmpeg_transcode_stream(
             if not chunk:
                 break
             yield chunk
+    except GeneratorExit:
+        _terminate_ffmpeg(proc)
     finally:
         _terminate_ffmpeg(proc)
-        proc.stdout.close()
-        stderr_thread.join(timeout=2)
-        proc.stderr.close()
 
 
 def _terminate_ffmpeg(proc: subprocess.Popen):
@@ -494,12 +480,7 @@ class StreamSession:
         hw_accel: str = "auto",
         hw_decode: str = "off",
         vista_mode: bool = False,
-        copy_video: str = "off",
-        ffprobe_path: str = "ffprobe",
-        raw_ts_passthrough: bool = False,
     ):
-        self.copy_video = copy_video
-        self.ffprobe_path = ffprobe_path
         self.channel_id = channel_id
         self.channel_map = channel_map
         self.ffmpeg_enabled = ffmpeg_enabled
@@ -510,7 +491,6 @@ class StreamSession:
         self.hw_accel = hw_accel
         self.hw_decode = hw_decode
         self.vista_mode = vista_mode
-        self.raw_ts_passthrough = raw_ts_passthrough
         self._generator = None
 
     def stream(self):
@@ -520,17 +500,14 @@ class StreamSession:
             return
 
         source_url = ch.url
-        bypass_ffmpeg = not self.ffmpeg_enabled or (
-            self.raw_ts_passthrough and not _is_hls_like_source(source_url)
-        )
         logger.info(
             "Starting %s for channel %s: %s",
-            "raw TS passthrough" if (self.raw_ts_passthrough and bypass_ffmpeg) else ("direct stream" if bypass_ffmpeg else "transcode"),
+            "transcode" if self.ffmpeg_enabled else "direct stream",
             self.channel_id,
             source_url,
         )
 
-        if bypass_ffmpeg:
+        if not self.ffmpeg_enabled:
             yield from direct_stream(source_url)
             return
 
@@ -543,6 +520,4 @@ class StreamSession:
             hw_accel=self.hw_accel,
             hw_decode=self.hw_decode,
             vista_mode=self.vista_mode,
-            copy_video=self.copy_video,
-            ffprobe_path=self.ffprobe_path,
         )

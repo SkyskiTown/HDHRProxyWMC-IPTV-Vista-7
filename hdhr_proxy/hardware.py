@@ -107,7 +107,7 @@ def _windows_gpu_names() -> List[str]:
             "powershell",
             "-NoProfile",
             "-Command",
-            "Get-CimInstance Win32_VideoController | Select-Object -ExpandProperty Name",
+            "Get-WmiObject Win32_VideoController | Select-Object -ExpandProperty Name",
         ],
     ):
         text = _run_probe(cmd)

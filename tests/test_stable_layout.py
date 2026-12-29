@@ -21,7 +21,7 @@ class StableLayoutTests(unittest.TestCase):
         self.tmp=tempfile.TemporaryDirectory(); self.addCleanup(self.tmp.cleanup)
         self.path=os.path.join(self.tmp.name,'channel_layout.json')
     def build(self, channels, **kwargs):
-        return build_lineup(channels,'http://127.0.0.1:5004',stable_layout_path=self.path,stable_device_id='104FFFFF',**kwargs)
+        return build_lineup(channels,'http://127.0.0.1:5004',stable_layout_path=self.path,stable_device_id='104ABCDA',**kwargs)
     def test_initial_large_lineup_exactly_matches_upstream(self):
         cs=[channel('ch'+str(i)) for i in range(2539)]
         a,_=build_lineup(cs,'http://127.0.0.1:5004'); b,_=self.build(cs)

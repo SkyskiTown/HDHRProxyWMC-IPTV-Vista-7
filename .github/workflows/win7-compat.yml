@@ -1,0 +1,48 @@
+name: Windows 7 compatibility regression
+on:
+  push:
+    branches: ['compat/windows-7']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  python38:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-22.04, windows-2022]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.8'
+      - name: Check Python version and compile all sources
+        run: python -m compileall -q .
+      - name: Run all regressions (Windows 2022 is not Windows 7)
+        run: python -m unittest discover -s tests -v
+      - name: Parse Windows PowerShell scripts
+        if: runner.os == 'Windows'
+        shell: powershell
+        run: |
+          foreach ($file in Get-ChildItem -Recurse -Filter *.ps1) {
+            $tokens=$null; $errors=$null
+            [void][System.Management.Automation.Language.Parser]::ParseFile($file.FullName,[ref]$tokens,[ref]$errors)
+            if ($errors.Count) { $errors | Format-List; throw "Invalid script: $($file.FullName)" }
+          }
+      - name: Verify Task Scheduler 2.0 registration without running task
+        if: runner.os == 'Windows'
+        shell: powershell
+        run: |
+          . (Join-Path (Get-Location) 'installer\win7_tasks.ps1')
+          $name='HDHRProxy-CI-'+[guid]::NewGuid().ToString('N')
+          $user=[Security.Principal.WindowsIdentity]::GetCurrent().Name
+          try {
+            Register-ProjectTask -Name $name -Pythonw (Get-Command python.exe).Source -Root (Get-Location).Path -User $user
+            $task=$script:taskRoot.GetTask($name)
+            if ($task.Definition.Principal.LogonType -ne 3 -or $task.Definition.Principal.RunLevel -ne 1) { throw 'Wrong security settings' }
+            if ($task.Definition.Settings.MultipleInstances -ne 2 -or $task.Definition.Settings.ExecutionTimeLimit -ne 'PT0S') { throw 'Wrong scheduler settings' }
+          } finally {
+            try { $script:taskRoot.DeleteTask($name,0) } catch { Write-Warning $_ }
+          }

@@ -1,0 +1,14 @@
+--- a/hdhr_proxy/discovery.py
++++ b/hdhr_proxy/discovery.py
+@@ -3122,6 +3122,11 @@
+         if self._is_network_media_source(source_url):
+             input_args.extend(["-rw_timeout", "15000000"])
+             reconnect_args = self._ffmpeg_reconnect_args(self.ffmpeg_path)
++            # TH67 EOF compatibility trial
++            reconnect_args = list(reconnect_args)
++            if "-reconnect_at_eof" in reconnect_args:
++                eof_index = reconnect_args.index("-reconnect_at_eof")
++                reconnect_args[eof_index + 1] = "0"
+             input_args.extend(reconnect_args)
+             input_args.extend(["-user_agent", "VLC/3.0.20 LibVLC/3.0.20"])
+             parsed = urllib.parse.urlparse(source_url or "")

@@ -1,6 +1,5 @@
 #!/usr/bin/env python3
 import urllib.error, functools, difflib, zipfile, subprocess, argparse, collections, copy, csv, datetime as dt, gzip, json, os, pathlib, re, sys, tempfile, time, unicodedata, urllib.request, xml.etree.ElementTree as ET
-from legacy_compat import parse_iso
 BASE = pathlib.Path(__file__).resolve().parent
 REGIONS = ('CN','HK','TW')
 EXTRA_URLS = {
@@ -92,7 +91,7 @@ def simplified(s):
         import ctypes
         from ctypes import wintypes
         api=ctypes.WinDLL('kernel32',use_last_error=True).LCMapStringEx
-        api.argtypes=[wintypes.LPCWSTR,wintypes.DWORD,wintypes.LPCWSTR,ctypes.c_int,wintypes.LPWSTR,ctypes.c_int,ctypes.c_void_p,ctypes.c_void_p,ctypes.c_ssize_t]
+        api.argtypes=[wintypes.LPCWSTR,wintypes.DWORD,wintypes.LPCWSTR,ctypes.c_int,wintypes.LPWSTR,ctypes.c_int,ctypes.c_void_p,ctypes.c_void_p,ctypes.c_longlong]
         api.restype=ctypes.c_int
         # -1 uses null-terminated UTF-16, including supplementary characters correctly.
         size=api('zh-CN',0x02000000,s,-1,None,0,None,None,0)
@@ -105,7 +104,7 @@ def simplified(s):
 @functools.lru_cache(maxsize=1)
 def _linux_table():
     chars=''.join(chr(i) for i in range(0x3400,0xa000))
-    proc=subprocess.run(['uconv','-x','Traditional-Simplified'],input='\n'.join(chars),encoding='utf-8',stdout=subprocess.PIPE,stderr=subprocess.PIPE,check=True)
+    proc=subprocess.run(['uconv','-x','Traditional-Simplified'],input='\n'.join(chars),text=True,encoding='utf-8',capture_output=True,check=True)
     mapped=proc.stdout.split('\n')
     if len(mapped)!=len(chars): raise RuntimeError('Chinese conversion table length mismatch')
     return {ord(a):b for a,b in zip(chars,mapped) if a!=b}
@@ -316,7 +315,7 @@ def run(stage):
     ap=argparse.ArgumentParser(); ap.add_argument('--source-dir',type=pathlib.Path); ap.add_argument('--output-dir',type=pathlib.Path,default=BASE); ap.add_argument('--allow-drop',action='store_true'); ap.add_argument('--as-of',help='UTC ISO test time; only with --source-dir'); args=ap.parse_args()
     if args.as_of and not args.source_dir: ap.error('--as-of requires --source-dir')
     out=args.output_dir.resolve(); out.mkdir(parents=True,exist_ok=True)
-    data=rows(); now=parse_iso(args.as_of) if args.as_of else dt.datetime.now(dt.timezone.utc); prior=load_prior(out)
+    data=rows(); now=dt.datetime.fromisoformat(args.as_of) if args.as_of else dt.datetime.now(dt.timezone.utc); prior=load_prior(out)
     overrides={}
     for r in read_records(BASE/'id_overrides.csv'):
         n=r['channel_number'].strip(); sid=r['source_xmltv_id'].strip(); reg=r.get('source_region','').strip().upper()

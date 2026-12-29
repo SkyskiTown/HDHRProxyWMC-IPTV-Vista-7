@@ -1,6 +1,6 @@
 @echo off
 cd /d "%~dp0"
-python "%~dp0auto_epg.py" manual
+call "%~dp0..\project_python.cmd" "%~dp0auto_epg.py" manual
 set "rc=%errorlevel%"
 pause
 exit /b %rc%
