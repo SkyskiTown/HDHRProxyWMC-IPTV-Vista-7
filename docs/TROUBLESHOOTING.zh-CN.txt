@@ -5,7 +5,7 @@
 启动、发现与调谐器
 
 现象: Startup failed
-  排查: 查看上方具体错误；确认 Python 3.9+、config.json、ffmpeg.exe、ffprobe.exe 在正确位置
+  排查: 查看上方具体错误；确认实际系统兼容的 Python 版本（Windows 7 原安装器基线为 3.8.10）、config.json、ffmpeg.exe、ffprobe.exe 在正确位置
 
 现象: Configuration file not found / invalid JSON
   排查: 确认文件名、目录和 JSON 格式；用模板，不覆盖私人配置
@@ -88,3 +88,10 @@ EPG
 升级前保留旧目录、config.json、channel_layout.json、mxf_service_ids.json 与 EPG 状态和已导入 MXF。回退时考虑本机指南数据库已发生的更改，单纯替换源码不能自动恢复指南数据库。必要时使用事先建立的 EPG123 备份，而不是盲目导入。
 
 旧版独立补丁若提示 Unexpected local version, no files changed，说明源码版本保护拒绝覆盖；不要强制替换未知 main.py。现行仓库已集成修订源码，通常不再重复打入历史补丁。
+
+依赖版本报错与 AI 辅助修复
+
+1. 如果 EPG123、Python、FFmpeg/FFprobe、.NET 等版本不匹配或运行失败，先停止当前安装或更新操作，保留完整 CMD 错误提示、运行命令和实际已安装版本。不要直接跳过预检或强行导入。
+2. 将已脱敏的 CMD 提示（截图或文本）、实际依赖版本与本仓库当前提交交给 AI 编程助手分析。要求它定位版本检查、路径、调用参数或第三方接口差异，并根据实际错误修改相应代码及测试，而不是盲目降级或更换版本。当前版本检查主要位于 installer/install.ps1、project_python.cmd 和 win7_preflight.py；EPG 导入问题还需检查 epg/import_mce_v21.py。
+3. 修改前备份安装目录、配置、频道布局和 EPG 状态；修复后复测安装预检、播放、频道匹配和节目单导入。保留 WMC/EPG123 导入安全检查，不能只凭退出码判定成功；确认修复与回归测试通过后再部署。
+4. 分享日志前删除真实 M3U/M3U8 订阅地址、访问令牌、用户名、密码以及私人配置。不要将原始日志或订阅文件提交到公开仓库。
