@@ -1,5 +1,7 @@
 Windows 7 + HDHRProxy - Deployment and Compatibility
 
+IMPORTANT: If a dependency version causes a compatibility error (for example, EPG123), provide the AI coding assistant with the complete CMD error screenshot or text and the actual installed version. Ask the AI to rewrite the affected code based on the error. Redact private M3U URLs and credentials before sharing.
+
 Hardware acceptance: December 28, 2026. The user confirmed Windows 7 installation, tuner detection, TV signal detection, channel playback, and EPG123 guide import. Unattended import was authorized for the current lineup; later scheduled runs still require log verification.
 Version note: The versions below are the original installer reference baseline. Actual dependency versions were adjusted; exact final versions were not recorded. The source still contains version checks, so alternative versions may require code changes.
 Troubleshooting: On EPG123, Python, FFmpeg/FFprobe, or other version errors, give an AI coding assistant the complete redacted CMD output, installed versions, and repository revision. Ask it to adapt the relevant check or invocation and add tests. Back up the installation, retain safety checks, and verify the fix on the actual machine. Remove real M3U URLs, tokens, and passwords before sharing logs.

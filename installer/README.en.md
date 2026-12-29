@@ -1,5 +1,7 @@
 # Windows 7 + HDHRProxy Deployment and Compatibility
 
+> **IMPORTANT:** If a dependency version causes a compatibility error (for example, EPG123), provide the AI coding assistant with the complete CMD error screenshot or text and the actual installed version. Ask the AI to rewrite the affected code based on the error. Redact private M3U URLs and credentials before sharing.
+
 Target: Windows 7 Professional SP1 x64 with native Windows Media Center. This repository's main branch is based on deployed source snapshot `0c9a178`. **Windows 7 hardware acceptance passed on December 28, 2026 (user-confirmed):** installation, tuner and TV signal detection, channel playback, EPG123 guide import, and manual guide verification. Unattended import was authorized for the current lineup; subsequent scheduled runs still require log verification.
 
 ## Original installer reference versions
